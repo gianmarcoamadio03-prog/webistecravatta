@@ -217,7 +217,7 @@ export default async function ItemPage({
 
   const related = seller ? await getRelatedItems(seller, rowNumber, 6).catch(() => []) : [];
   const sellerHref = seller
-    ? `/spreadsheet?order=default&seller=${encodeURIComponent(seller)}`
+    ? `/spreadsheet?seller=${encodeURIComponent(seller)}`
     : "/spreadsheet";
 
   const favoriteProps = {

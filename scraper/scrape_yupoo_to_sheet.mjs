@@ -48,7 +48,7 @@ dotenv.config({ path: path.join(PROJECT_ROOT, ".env.local") });
 // VERSION
 // =====================
 const VERSION =
-  "2026-12-19f | Multi-agent links U-X + prezzo base unico in S (agent: VigorBuy > USFans > BBDBuy, poi Yupoo) + --backfill-agents + --refresh-prices | 2026-10-18b | VigorBuy Taobao+Weidian: header di sessione (client-id/token) + verifica link corto + token scaduto | Yupoo safe mode (1 worker) + serialized Restricted rescue + cooldown + photo cleanup";
+  "2026-12-22a | short link youshop10/m.tb.cn: cache + retry + lettura itemID dalla pagina | 2026-12-21a | colonna T: tag del sito preservati | Multi-agent links U-X + prezzo base unico in S (agent: VigorBuy > USFans > BBDBuy, poi Yupoo) + --backfill-agents + --refresh-prices | 2026-10-18b | VigorBuy Taobao+Weidian: header di sessione (client-id/token) + verifica link corto + token scaduto | Yupoo safe mode (1 worker) + serialized Restricted rescue + cooldown + photo cleanup";
 
 // =====================
 // ENV HELPERS
@@ -914,11 +914,39 @@ function decodeYupooExternalUrl(href) {
  * HEAD prima di GET: per seguire un redirect non serve scaricare il body.
  * Alcuni server cinesi non supportano HEAD, quindi resta il fallback.
  */
-async function resolveFinalUrl(context, url) {
+// Stato degli short link (youshop10 / m.tb.cn): molti album dello stesso
+// seller puntano allo STESSO short link. Risolverlo ogni volta, in parallelo,
+// faceva rallentare/bloccare Weidian e alcune righe restavano senza source_url.
+const SHORT_LINK_RETRIES = Math.max(1, Number(process.env.SCRAPER_SHORT_LINK_RETRIES || 3) || 3);
+const shortLinkInflight = new Map();
+const shortLinkStats = { ok: 0, cache: 0, shared: 0, retry: 0, fail: 0, failed: [] };
+
+function isResolvedItemUrl(u) {
+  const s = String(u || "");
+  return isWeidianItemUrl(s) || s.includes("v.weidian.com/item.html") || isTaobaoItemUrl(s) || is1688OfferUrl(s);
+}
+
+/** Se il redirect è fatto in JavaScript, l'ID del prodotto è comunque nel testo della pagina. */
+function itemUrlFromText(text, fromUrl = "") {
+  const t = String(text || "");
+  if (!t) return "";
+  const wd = t.match(/weidian\.com\/item\.html\?[^"'\s<>]*?itemI[Dd]=(\d{6,})/) || t.match(/["']?itemI[Dd]["']?\s*[:=]\s*["']?(\d{6,})/);
+  if (wd) return `https://weidian.com/item.html?itemID=${wd[1]}`;
+  const tb = t.match(/item\.taobao\.com\/item\.htm\?[^"'\s<>]*?\bid=(\d{6,})/) || t.match(/detail\.tmall\.com\/item\.htm\?[^"'\s<>]*?\bid=(\d{6,})/);
+  if (tb) return `https://item.taobao.com/item.htm?id=${tb[1]}`;
+  if (/m\.tb\.cn/i.test(fromUrl)) {
+    const any = t.match(/[?&]id=(\d{8,})/);
+    if (any) return `https://item.taobao.com/item.htm?id=${any[1]}`;
+  }
+  return "";
+}
+
+async function resolveFinalUrlRaw(context, url) {
   const start = String(url || "").trim();
   if (!start) return "";
 
   let final = start;
+  let bodyText = "";
   const host = hostOf(start);
 
   await hostGate.run(host, async () => {
@@ -926,25 +954,37 @@ async function resolveFinalUrl(context, url) {
       const res = await context.request.head(start, { maxRedirects: 10, timeout: 15000 });
       const u = res.url();
       if (u) final = u;
-    } catch {
+    } catch {}
+    if (!isResolvedItemUrl(final)) {
       try {
         const res = await context.request.get(start, { maxRedirects: 10, timeout: 20000 });
         const u = res.url();
         if (u) final = u;
+        if (!isResolvedItemUrl(final)) bodyText = await res.text().catch(() => "");
       } catch {
         // lasciamo l'url originale
       }
     }
   });
 
+  if (!isResolvedItemUrl(final)) {
+    const fromBody = itemUrlFromText(bodyText, start);
+    if (fromBody) return fromBody;
+  }
+
   // Alcuni short link risolvono solo lato client (JS redirect).
-  if (isShortRedirectUrl(final)) {
+  if (!isResolvedItemUrl(final)) {
     let p = null;
     try {
       p = await context.newPage();
-      await safeGoto(p, final, { retries: 1, timeout: 30000, allowRestricted: true });
-      await p.waitForTimeout(900);
+      await safeGoto(p, start, { retries: 1, timeout: 30000, allowRestricted: true });
+      await p.waitForTimeout(1500);
       final = p.url() || final;
+      if (!isResolvedItemUrl(final)) {
+        const html = await p.content().catch(() => "");
+        const fromPage = itemUrlFromText(html, start);
+        if (fromPage) final = fromPage;
+      }
     } catch {
       // ignoriamo: torniamo comunque il best-effort
     } finally {
@@ -957,6 +997,52 @@ async function resolveFinalUrl(context, url) {
   }
 
   return final;
+}
+
+async function resolveFinalUrl(context, url) {
+  const start = String(url || "").trim();
+  if (!start) return "";
+  if (!isShortRedirectUrl(start)) return resolveFinalUrlRaw(context, start);
+
+  // 1) cache persistente: ogni short link si risolve una volta sola
+  const cacheKey = `short::${start}`;
+  const cached = String(getAiCache(cacheKey) || "");
+  if (cached && isResolvedItemUrl(cached)) {
+    shortLinkStats.cache += 1;
+    return cached;
+  }
+
+  // 2) stesso short link già in risoluzione da un altro worker: aspettiamo quello
+  if (shortLinkInflight.has(start)) {
+    shortLinkStats.shared += 1;
+    return shortLinkInflight.get(start);
+  }
+
+  const job = (async () => {
+    for (let attempt = 1; attempt <= SHORT_LINK_RETRIES; attempt++) {
+      const r = await resolveFinalUrlRaw(context, start);
+      if (isResolvedItemUrl(r)) {
+        setAiCache(cacheKey, r);
+        shortLinkStats.ok += 1;
+        return r;
+      }
+      if (attempt < SHORT_LINK_RETRIES) {
+        shortLinkStats.retry += 1;
+        await sleep(2000 * attempt + Math.floor(Math.random() * 800));
+      }
+    }
+    shortLinkStats.fail += 1;
+    if (shortLinkStats.failed.length < 20) shortLinkStats.failed.push(start);
+    console.log(`   ⚠️ short link non risolto dopo ${SHORT_LINK_RETRIES} tentativi: ${start}`);
+    return start;
+  })();
+
+  shortLinkInflight.set(start, job);
+  try {
+    return await job;
+  } finally {
+    shortLinkInflight.delete(start);
+  }
 }
 
 // =====================
@@ -5429,10 +5515,16 @@ async function runBackfillAgents({ dryRun = false, force = false, pricesOnly = f
     if (SCRAPER_PRICE_PRIORITY === "agent" || sEmpty) agentPrice = await fetchAgentBasePrice(links);
     const prices = { base: agentPrice };
     if (agentPrice && (SCRAPER_PRICE_PRIORITY === "agent" || sEmpty)) {
-      pending.push({
-        range: `${tab}!S${rowNumber}:T${rowNumber}`,
-        values: [[String(agentPrice.cny), buildPriceMeta(agentPriceToInfo(agentPrice))]],
-      });
+      // La colonna T è usata dal sito anche per i tag (es. WEEKLY BEST):
+      // la riscriviamo solo se è vuota o contiene già un nostro metadato prezzo.
+      const tNow = String(row[COL.PRICE_META] || "").trim();
+      const tIsOurs = !tNow || /^(CNY|USD|EUR)\s+\d/i.test(tNow);
+      const meta = buildPriceMeta(agentPriceToInfo(agentPrice));
+      pending.push(
+        tIsOurs && meta
+          ? { range: `${tab}!S${rowNumber}:T${rowNumber}`, values: [[String(agentPrice.cny), meta]] }
+          : { range: `${tab}!S${rowNumber}`, values: [[String(agentPrice.cny)]] }
+      );
       st.mainPriceFilled += 1;
     }
 
@@ -5874,6 +5966,10 @@ async function main() {
               if (String(prev[COL.ID] || "").trim()) next[COL.ID] = prev[COL.ID];
               if (String(prev[COL.SLUG] || "").trim()) next[COL.SLUG] = prev[COL.SLUG];
 
+              // Colonna T: se contiene tag del sito (non un nostro metadato prezzo), la conserviamo.
+              const prevT = String(prev[COL.PRICE_META] || "").trim();
+              if (prevT && !/^(CNY|USD|EUR)\s+\d/i.test(prevT)) next[COL.PRICE_META] = prevT;
+
               const updItem = {
                 key,
                 range: sheetRange(existing.rowNumber, existing.rowNumber),
@@ -5965,6 +6061,8 @@ async function main() {
     console.log(
       `Altri agent             : boonbuy=${agentStats.boonbuy} | usfans=${agentStats.usfans} | bbdbuy=${agentStats.bbdbuy}`
     );
+    console.log(`Short link (youshop10/tb) : ok=${shortLinkStats.ok} | cache=${shortLinkStats.cache} | condivisi=${shortLinkStats.shared} | retry=${shortLinkStats.retry} | fail=${shortLinkStats.fail}`);
+    if (shortLinkStats.failed.length) console.log("   non risolti:", shortLinkStats.failed.join("  "));
     console.log(
       `USFans parser (Taobao)  : ok=${agentStats.usfansParserOk} | cache=${agentStats.usfansParserCache} | fail=${agentStats.usfansParserFail}${
         agentStats.usfansDisabled ? " | DISATTIVATO" : ""

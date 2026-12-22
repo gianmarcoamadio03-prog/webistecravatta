@@ -239,7 +239,18 @@ function GhostCard({ i }: { i: number }) {
 }
 
 function Showcase({ data, onOpen, leaving }: { data: HomeData; onOpen: () => void; leaving: boolean }) {
-  const cards = data.cards;
+  // Rimescola nel browser: a ogni ricarica della home, 9 articoli diversi.
+  const [cards, setCards] = useState(() => data.cards.slice(0, 9));
+  const [ready, setReady] = useState(data.cards.length <= 9);
+  useEffect(() => {
+    const a = [...data.cards];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    setCards(a.slice(0, 9));
+    setReady(true);
+  }, [data.cards]);
   // la griglia è sempre piena (9 posti): se gli articoli sono pochi, il resto sono carte sfumate
   const ghosts = Math.max(0, 9 - cards.length);
   const fadeMask =
@@ -259,7 +270,7 @@ function Showcase({ data, onOpen, leaving }: { data: HomeData; onOpen: () => voi
           </span>
           <div className="leading-tight">
             <div className="text-[15px] font-bold text-white">Spreadsheet</div>
-            <div className="text-[12px] text-white/50">{data.byViews ? "🔥 Più visti questa settimana" : "🔥 Selezione della settimana"}</div>
+            <div className="text-[12px] text-white/50">{data.byViews ? "🔥 Più visti questa settimana" : "🎲 Articoli a caso dal catalogo"}</div>
           </div>
         </div>
         <button
@@ -297,7 +308,10 @@ function Showcase({ data, onOpen, leaving }: { data: HomeData; onOpen: () => voi
             maskComposite: "intersect",
           }}
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 p-6 sm:p-8 transition-transform duration-700 group-hover/vt:translate-x-2">
+          <div
+            className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 p-6 sm:p-8 transition-[transform,opacity] duration-700 group-hover/vt:translate-x-2"
+            style={{ opacity: ready ? 1 : 0 }}
+          >
             {cards.map((c, i) => (
               <div
                 key={c.slug + i}
@@ -384,10 +398,10 @@ export default function HomeVetrina({ data }: { data: HomeData }) {
   const [q, setQ] = useState("");
 
   useEffect(() => {
-    router.prefetch("/spreadsheet?order=default");
+    router.prefetch("/spreadsheet");
   }, [router]);
 
-  function openSheet(href = "/spreadsheet?order=default") {
+  function openSheet(href = "/spreadsheet") {
     if (leaving) return;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
@@ -406,7 +420,7 @@ export default function HomeVetrina({ data }: { data: HomeData }) {
   function onSearch(e: React.FormEvent) {
     e.preventDefault();
     const s = q.trim();
-    openSheet(s ? `/spreadsheet?order=default&q=${encodeURIComponent(s)}` : "/spreadsheet?order=default");
+    openSheet(s ? `/spreadsheet?q=${encodeURIComponent(s)}` : "/spreadsheet");
   }
 
   const stats = [

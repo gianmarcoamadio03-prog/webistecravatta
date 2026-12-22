@@ -681,6 +681,15 @@ async function getMeta(): Promise<{ rows: MetaRow[]; facets: Facets }> {
       setMetaCache({ at: Date.now(), data });
       return data;
     })
+    .catch((err) => {
+      // Sheet non raggiungibile (es. limite letture Google): meglio dati di qualche
+      // minuto fa che una pagina vuota.
+      if (cached) {
+        console.warn("[itemsFromSheet] lettura Sheet fallita, uso la copia precedente:", String(err?.message || err));
+        return cached.data;
+      }
+      throw err;
+    })
     .finally(() => {
       gg.__CRAVATTA_META_INFLIGHT = null;
     });
@@ -817,6 +826,8 @@ export async function getSpreadsheetPage(
     seed?: string;
     /** Ordina per visualizzazioni (globale, su tutte le pagine). */
     sortByViews?: boolean;
+    /** Ordine alfabetico per nome (globale, su tutte le pagine). */
+    sortByName?: "asc" | "desc";
   }
 ): Promise<PageResult & { facets: Facets; order: "default" | "random" }> {
   const p  = Math.max(1, Math.floor(Number(page) || 1));
@@ -864,6 +875,18 @@ export async function getSpreadsheetPage(
     }
     const vb = viewsByRow;
     orderedRowNumbers = [...filteredRowNumbers].sort((a, b) => (vb.get(b) ?? 0) - (vb.get(a) ?? 0));
+  }
+
+  // Ordine alfabetico A→Z / Z→A sul nome, su tutto il catalogo filtrato.
+  if (opts?.sortByName) {
+    const titleByRow = new Map(meta.rows.map((r) => [r.rowNumber, r.title || ""]));
+    const coll = new Intl.Collator("it", { sensitivity: "base", numeric: true });
+    const dir = opts.sortByName === "desc" ? -1 : 1;
+    orderedRowNumbers = [...filteredRowNumbers].sort((a, b) => {
+      const ta = titleByRow.get(a) || "", tb = titleByRow.get(b) || "";
+      if (!ta !== !tb) return ta ? -1 : 1; // senza nome sempre in fondo
+      return dir * coll.compare(ta, tb);
+    });
   }
 
   const totalItems = orderedRowNumbers.length;

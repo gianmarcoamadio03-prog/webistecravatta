@@ -112,7 +112,7 @@ export default function SellerCards({ cards }: { cards: SellerCardData[] }) {
   const go = useCallback((d: number) => setIdx((i) => (n ? (i + d + n) % n : 0)), [n]);
 
   const cur = cards[idx];
-  const sheetHref = cur ? `/spreadsheet?order=default&seller=${encodeURIComponent(cur.sheetSeller)}` : "/spreadsheet";
+  const sheetHref = cur ? `/spreadsheet?seller=${encodeURIComponent(cur.sheetSeller)}` : "/spreadsheet";
 
   // posizione di ogni carta rispetto a quella centrale (ventaglio)
   function layout(i: number): CSSProperties {
@@ -198,7 +198,7 @@ export default function SellerCards({ cards }: { cards: SellerCardData[] }) {
                   <button
                     key={c.sheetSeller + i}
                     type="button"
-                    onClick={() => (active ? router.push(`/spreadsheet?order=default&seller=${encodeURIComponent(c.sheetSeller)}`) : setIdx(i))}
+                    onClick={() => (active ? router.push(`/spreadsheet?seller=${encodeURIComponent(c.sheetSeller)}`) : setIdx(i))}
                     aria-label={active ? `Vedi gli articoli di ${c.name}` : `Mostra la carta di ${c.name}`}
                     className="cc-card absolute left-1/2 top-0 w-[220px] text-left outline-none transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] focus-visible:ring-2 focus-visible:ring-sky-300/60 rounded-[22px] sm:w-[260px]"
                     style={layout(i)}

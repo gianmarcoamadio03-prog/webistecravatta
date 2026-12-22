@@ -57,8 +57,8 @@ export default async function Page({
 }) {
   const sp = await unwrapSearchParams(searchParams);
 
-  const order: "default" | "random" =
-    cleanStr(sp.order) === "default" ? "default" : "random";
+  // La spreadsheet è sempre mescolata a caso: l'ordine si cambia con "Ordina".
+  const order: "default" | "random" = "random";
 
   const q        = cleanStr(sp.q);
   const seller   = cleanFilter(sp.seller);
@@ -87,6 +87,7 @@ export default async function Page({
       q, seller, brand, category, order,
       seed: order === "random" ? shuffle : undefined,
       sortByViews: viewsEnabled() && cleanStr(sp.sort) === "views",
+      sortByName: cleanStr(sp.sort) === "name_asc" ? "asc" : cleanStr(sp.sort) === "name_desc" ? "desc" : undefined,
     });
 
     const page = clamp(res.page, 1, res.totalPages);

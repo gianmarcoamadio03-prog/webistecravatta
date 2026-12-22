@@ -12,7 +12,7 @@ export default function NotFound() {
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <HomeButton />
           <Link
-            href="/spreadsheet?order=default"
+            href="/spreadsheet"
             className="inline-flex h-10 items-center rounded-full px-5 text-[13px] font-bold text-white transition hover:brightness-110"
             style={{ background: "linear-gradient(110deg,#8b5cf6,#38bdf8)" }}
           >

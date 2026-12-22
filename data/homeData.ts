@@ -1,7 +1,6 @@
 // data/homeData.ts
 // Dati per la home "Vetrina": articoli più visti + numeri veri dallo Sheet.
 import { getSpreadsheetPage, getItemsHead, type SheetItem } from "@/data/itemsFromSheet";
-import { viewsEnabled } from "@/src/lib/views";
 import { toProxyIfNeeded } from "@/src/lib/imgProxy";
 
 export type ShowcaseCard = {
@@ -19,12 +18,9 @@ export type HomeData = {
   byViews: boolean;
   totalItems: number;
   totalSellers: number;
+  /** false = lo Sheet non ha risposto (es. limite di letture Google superato). */
+  ok: boolean;
 };
-
-const SHOWCASE_TAGS = (process.env.HOME_SHOWCASE_TAGS || process.env.HOME_SHOWCASE_TAG || "WEEKLY BEST")
-  .split(/[,;|]+/g)
-  .map((x) => x.trim().toLowerCase().replace(/\s+/g, "_"))
-  .filter(Boolean);
 
 function toCard(it: SheetItem): ShowcaseCard | null {
   const raw = String(it.cover || it.images?.[0] || "").trim();
@@ -40,44 +36,38 @@ function toCard(it: SheetItem): ShowcaseCard | null {
   };
 }
 
-export async function getHomeData(limit = 9): Promise<HomeData> {
+/**
+ * Vetrina: un gruppo di articoli presi A CASO da tutto il catalogo.
+ * Il server ne prepara `pool` (diversi a ogni aggiornamento della pagina),
+ * poi il browser li rimescola e ne mostra `limit`: a ogni ricarica foto diverse.
+ */
+export async function getHomeData(limit = 9, pool = 40): Promise<HomeData> {
   let totalItems = 0;
   let totalSellers = 0;
   let cards: ShowcaseCard[] = [];
-  let byViews = false;
+  let ok = true;
 
   try {
-    const useViews = viewsEnabled();
-    const res = await getSpreadsheetPage(1, limit * 2, { order: "default", sortByViews: useViews });
+    const seed = `home-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const res = await getSpreadsheetPage(1, Math.max(limit, pool), { order: "random", seed });
     totalItems = res.totalItems;
     totalSellers = res.facets.sellers.length;
-
-    if (useViews) {
-      const withViews = res.items.filter((it) => (it.views ?? 0) > 0);
-      // Usa i "più visti" solo se ci sono abbastanza dati reali.
-      if (withViews.length >= Math.min(6, limit)) {
-        cards = withViews.map(toCard).filter(Boolean) as ShowcaseCard[];
-        byViews = true;
-      }
-    }
+    cards = res.items.map(toCard).filter(Boolean) as ShowcaseCard[];
   } catch (e) {
+    ok = false;
     console.error("[homeData] getSpreadsheetPage failed:", e);
   }
 
   if (!cards.length) {
     try {
       const head = await getItemsHead(Math.max(limit * 8, 120));
-      const tagged = head.filter((it) =>
-        (it.tags || []).some((t) => SHOWCASE_TAGS.includes(String(t).trim().toLowerCase().replace(/\s+/g, "_")))
-      );
-      const pool = tagged.length >= Math.min(6, limit) ? tagged : head;
-      cards = pool.map(toCard).filter(Boolean) as ShowcaseCard[];
+      cards = head.map(toCard).filter(Boolean) as ShowcaseCard[];
     } catch (e) {
       console.error("[homeData] getItemsHead failed:", e);
     }
   }
 
-  return { cards: cards.slice(0, limit), byViews, totalItems, totalSellers };
+  return { cards, byViews: false, totalItems, totalSellers, ok: ok && totalItems > 0 };
 }
 
 /* ---------------- 02 · carte dei seller ---------------- */

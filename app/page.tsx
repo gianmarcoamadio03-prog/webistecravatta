@@ -38,6 +38,13 @@ export default async function HomePage() {
     }),
   ]);
 
+  // Se lo Sheet non risponde (spesso perché lo scraper sta usando tutte le letture
+  // Google), NON salviamo una home vuota: lanciando l'errore durante l'aggiornamento,
+  // Next.js continua a mostrare l'ultima versione buona e riprova alla visita successiva.
+  if (!homeData.ok && process.env.NODE_ENV === "production") {
+    throw new Error("Sheet non raggiungibile: mantengo l'ultima home valida");
+  }
+
   return (
     <main className="cc-home">
       <LanguageMenu />

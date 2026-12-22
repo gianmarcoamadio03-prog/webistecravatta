@@ -26,7 +26,7 @@ type SheetItemLite = {
   [key: string]: any;
 };
 
-type SortMode = "default" | "price_desc" | "price_asc" | "views";
+type SortMode = "default" | "price_desc" | "price_asc" | "views" | "name_asc" | "name_desc";
 type PickerKind = "sort" | "seller" | "brand" | "category";
 
 function norm(s: string) {
@@ -324,7 +324,7 @@ export default function SpreadsheetClient({
   const [categoryFilter, setCategoryFilter] = useState<string>(cleanFilter(initialFilters?.category));
   const [sortMode, setSortMode] = useState<SortMode>(() => {
   const s = searchParams?.get("sort");
-  return s === "price_desc" || s === "price_asc" || s === "views" ? s : "default";
+  return s === "price_desc" || s === "price_asc" || s === "views" || s === "name_asc" || s === "name_desc" ? s : "default";
 });
   const [showTop, setShowTop] = useState(false);
 
@@ -355,7 +355,7 @@ export default function SpreadsheetClient({
     return unsub;
   }, []);
 
-  const order: "default" | "random" = searchParams?.get("order") === "default" ? "default" : "random";
+  const order: "default" | "random" = "random";
   const shuffleKey = searchParams?.get("shuffle") ?? "";
 
   const composingRef = useRef(false);
@@ -566,7 +566,11 @@ export default function SpreadsheetClient({
         ? "Prezzo crescente"
         : sortMode === "views"
           ? "Più visti"
-          : "";
+          : sortMode === "name_asc"
+            ? "Nome A → Z"
+            : sortMode === "name_desc"
+              ? "Nome Z → A"
+              : "";
 
   const container = "mx-auto w-full max-w-[1700px] px-4 sm:px-5";
 
@@ -704,7 +708,9 @@ export default function SpreadsheetClient({
       return {
         title: "Ordina",
         options: [
-          { value: "default", label: "Consigliati" },
+          { value: "default", label: "🎲 Casuale" },
+          { value: "name_asc", label: "Nome A → Z" },
+          { value: "name_desc", label: "Nome Z → A" },
           { value: "price_asc", label: "Prezzo crescente" },
           { value: "price_desc", label: "Prezzo decrescente" },
           ...(viewsEnabled ? [{ value: "views", label: "Più visti" }] : []),
@@ -1134,7 +1140,9 @@ export default function SpreadsheetClient({
                   value={sortMode}
                   neutralValue="default"
                   options={[
-                    { value: "default", label: "Consigliati" },
+                    { value: "default", label: "🎲 Casuale" },
+                    { value: "name_asc", label: "Nome A → Z" },
+                    { value: "name_desc", label: "Nome Z → A" },
                     { value: "price_asc", label: "Prezzo crescente" },
                     { value: "price_desc", label: "Prezzo decrescente" },
                     ...(viewsEnabled ? [{ value: "views", label: "Più visti" }] : []),

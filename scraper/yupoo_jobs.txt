@@ -1,2 +1,2143 @@
-https://rainbowreps.x.yupoo.com/albums/267136296?uid=1|seller=RainbowReps|brand=AUTO|category=AUTO|maxPages=0|ai=off|shoeName=off
-https://huskyreps.x.yupoo.com/albums/258286935?uid=1|seller=HuskyReps|brand=AUTO|category=AUTO|maxPages=0|ai=off|shoeName=off
+# ==========================================================
+# yolo66 · tutto il negozio (https://yolo66.x.yupoo.com/categories)
+# Generato categoria per categoria: un job per ogni sottocategoria (Batch).
+# Formato: URL | seller | brand | category   (brand=AUTO / category=AUTO = decide lo scraper)
+# Righe già nello Sheet (stesso seller + stesso album) vengono aggiornate, non duplicate.
+# Per lanciare solo una parte, commenta le sezioni con # davanti.
+#
+# ESCLUSE di proposito (non sono articoli o sono duplicati):
+#   Product Catalog（商品目录） 5412258 · Product Catalog 5188236 (Clothes Yupoo / Luxury shoes)
+#   Contact information 4512859 · How to order 4747421 · Uncategorized 0 · MM6 '※More batch information' 944212
+# ==========================================================
+
+# --- Alexander Mcqueen (7) · https://yolo66.x.yupoo.com/categories/4623256
+# JS Batch
+https://yolo66.x.yupoo.com/categories/414138?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# WX Batch
+https://yolo66.x.yupoo.com/categories/762938?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/763880?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# XC Batch
+https://yolo66.x.yupoo.com/categories/929750?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/941811?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# YO Batch
+https://yolo66.x.yupoo.com/categories/985291?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+# OT Batch Alexander McQueen
+https://yolo66.x.yupoo.com/categories/1087340?isSubCate=true | seller=yolo66 | brand=Alexander McQueen | category=SNEAKERS
+
+# --- AD Ultraboost (13) · https://yolo66.x.yupoo.com/categories/4634383
+# RS Batch Ub2022
+https://yolo66.x.yupoo.com/categories/420837?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Ub2021
+https://yolo66.x.yupoo.com/categories/420838?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Ultraboost 5
+https://yolo66.x.yupoo.com/categories/773863?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Ultraboost 5X
+https://yolo66.x.yupoo.com/categories/773864?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Ultraboost LIGHT
+https://yolo66.x.yupoo.com/categories/773866?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Ultraboost u
+https://yolo66.x.yupoo.com/categories/777458?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch ULTRABOOST 20
+https://yolo66.x.yupoo.com/categories/777459?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch UltraBOOST
+https://yolo66.x.yupoo.com/categories/777460?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch UltraBOOST x GOT
+https://yolo66.x.yupoo.com/categories/777461?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch UltraBOOST All Terrain
+https://yolo66.x.yupoo.com/categories/777462?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch ultra boost 0G
+https://yolo66.x.yupoo.com/categories/777463?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch ULTRABOOST 4.0 DNA
+https://yolo66.x.yupoo.com/categories/777464?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch ADIZERO BOSTON 13
+https://yolo66.x.yupoo.com/categories/784673?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+
+# --- Bottega Veneta (2) · https://yolo66.x.yupoo.com/categories/4701987
+# M Batch
+https://yolo66.x.yupoo.com/categories/470735?isSubCate=true | seller=yolo66 | brand=Bottega Veneta | category=SNEAKERS
+# XY Batch
+https://yolo66.x.yupoo.com/categories/641875?isSubCate=true | seller=yolo66 | brand=Bottega Veneta | category=SNEAKERS
+
+# --- Bape Sta (4) · https://yolo66.x.yupoo.com/categories/4648764
+# C Batch
+https://yolo66.x.yupoo.com/categories/432973?isSubCate=true | seller=yolo66 | brand=Bape | category=SNEAKERS
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/817257?isSubCate=true | seller=yolo66 | brand=Bape | category=SNEAKERS
+# DG Batch slide 一字拖鞋
+https://yolo66.x.yupoo.com/categories/934605?isSubCate=true | seller=yolo66 | brand=Bape | category=SLIDES
+# NP Batch Sta To Low
+https://yolo66.x.yupoo.com/categories/1071711?isSubCate=true | seller=yolo66 | brand=Bape | category=SNEAKERS
+
+# --- Birkenstock (12) · https://yolo66.x.yupoo.com/categories/4649419
+# DG Batch
+https://yolo66.x.yupoo.com/categories/479522?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# 东莞G Batch
+https://yolo66.x.yupoo.com/categories/479523?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# YX Batch
+https://yolo66.x.yupoo.com/categories/559132?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/707115?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# TOP Batch
+https://yolo66.x.yupoo.com/categories/763531?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# BD Batch slide 二字拖
+https://yolo66.x.yupoo.com/categories/813226?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SLIDES
+# GX2.0 Batch
+https://yolo66.x.yupoo.com/categories/828055?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# GX2.0 Batch Birken
+https://yolo66.x.yupoo.com/categories/834377?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# TO Batch
+https://yolo66.x.yupoo.com/categories/906234?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# OT Batch Birken
+https://yolo66.x.yupoo.com/categories/1075544?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=SANDALS
+# GD Batch Boston clog
+https://yolo66.x.yupoo.com/categories/1083343?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=CLOGS
+# EG Batch Boston clog
+https://yolo66.x.yupoo.com/categories/1090640?isSubCate=true | seller=yolo66 | brand=Birkenstock | category=CLOGS
+
+# --- BROOKS (2) · https://yolo66.x.yupoo.com/categories/5220085
+# WZ Batch Glycerin max
+https://yolo66.x.yupoo.com/categories/879630?isSubCate=true | seller=yolo66 | brand=Brooks | category=SNEAKERS
+# XY Batch Glycerin max
+https://yolo66.x.yupoo.com/categories/1005001?isSubCate=true | seller=yolo66 | brand=Brooks | category=SNEAKERS
+
+# --- BC (1) · https://yolo66.x.yupoo.com/categories/5312817
+# YO Batch
+https://yolo66.x.yupoo.com/categories/978017?isSubCate=true | seller=yolo66 | brand=AUTO | category=SNEAKERS
+
+# --- BBR (2) · https://yolo66.x.yupoo.com/categories/5172919
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/829185?isSubCate=true | seller=yolo66 | brand=Burberry | category=SNEAKERS
+# YO Batch Check
+https://yolo66.x.yupoo.com/categories/988982?isSubCate=true | seller=yolo66 | brand=Burberry | category=SNEAKERS
+
+# --- CNE 香 (9) · https://yolo66.x.yupoo.com/categories/5103409
+# BD Batch
+https://yolo66.x.yupoo.com/categories/760573?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# A+ Batch 26S
+https://yolo66.x.yupoo.com/categories/891101?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# D1 Batch 26S
+https://yolo66.x.yupoo.com/categories/924768?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# MAX Batch 26S
+https://yolo66.x.yupoo.com/categories/947527?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# OT Batch 25K
+https://yolo66.x.yupoo.com/categories/979256?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# OT Batch 22K
+https://yolo66.x.yupoo.com/categories/1068581?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# GC Batch
+https://yolo66.x.yupoo.com/categories/1074405?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# OK Batch 26A
+https://yolo66.x.yupoo.com/categories/1086230?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+# YS Batch 25K
+https://yolo66.x.yupoo.com/categories/1096795?isSubCate=true | seller=yolo66 | brand=Chanel | category=SNEAKERS
+
+# --- CL (1) · https://yolo66.x.yupoo.com/categories/5165186
+# CL (categoria senza sottocategorie)
+https://yolo66.x.yupoo.com/categories/5165186 | seller=yolo66 | brand=Christian Louboutin | category=SNEAKERS
+
+# --- Chrome Hearts (1) · https://yolo66.x.yupoo.com/categories/5352652
+# D1 Batch Corduroy Slipper
+https://yolo66.x.yupoo.com/categories/1022248?isSubCate=true | seller=yolo66 | brand=Chrome Hearts | category=SLIDES
+
+# --- Crocs (2) · https://yolo66.x.yupoo.com/categories/4847696
+# Classic Clog
+https://yolo66.x.yupoo.com/categories/570746?isSubCate=true | seller=yolo66 | brand=Crocs | category=CLOGS
+# XY Batch
+https://yolo66.x.yupoo.com/categories/643614?isSubCate=true | seller=yolo66 | brand=Crocs | category=CLOGS
+
+# --- Converse/Vans (8) · https://yolo66.x.yupoo.com/categories/4512877
+# Converse 1970S
+https://yolo66.x.yupoo.com/categories/421012?isSubCate=true | seller=yolo66 | brand=Converse | category=SNEAKERS
+# TOP Batch Vans
+https://yolo66.x.yupoo.com/categories/763179?isSubCate=true | seller=yolo66 | brand=Vans | category=SNEAKERS
+# MZ Batch CONVERSE 1970S
+https://yolo66.x.yupoo.com/categories/876931?isSubCate=true | seller=yolo66 | brand=Converse | category=SNEAKERS
+# MZ Batch Old Skool 36
+https://yolo66.x.yupoo.com/categories/899156?isSubCate=true | seller=yolo66 | brand=Vans | category=SNEAKERS
+# HP Batch 1970S
+https://yolo66.x.yupoo.com/categories/913378?isSubCate=true | seller=yolo66 | brand=Converse | category=SNEAKERS
+# GOD Batch Old Skool 36
+https://yolo66.x.yupoo.com/categories/950912?isSubCate=true | seller=yolo66 | brand=Vans | category=SNEAKERS
+# GOAT GC Batch Old Skool 36
+https://yolo66.x.yupoo.com/categories/969663?isSubCate=true | seller=yolo66 | brand=Vans | category=SNEAKERS
+# OT Batch MTE Sk8-Hi
+https://yolo66.x.yupoo.com/categories/1083912?isSubCate=true | seller=yolo66 | brand=Vans | category=SNEAKERS
+
+# --- Fendi (2) · https://yolo66.x.yupoo.com/categories/5172969
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/829201?isSubCate=true | seller=yolo66 | brand=Fendi | category=SNEAKERS
+# OK Batch Match
+https://yolo66.x.yupoo.com/categories/903357?isSubCate=true | seller=yolo66 | brand=Fendi | category=SNEAKERS
+
+# --- Gucci (11) · https://yolo66.x.yupoo.com/categories/4709107
+# A+ Batch Stretch
+https://yolo66.x.yupoo.com/categories/891102?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# BD Batch Screener
+https://yolo66.x.yupoo.com/categories/970421?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# YO Batch Chunky
+https://yolo66.x.yupoo.com/categories/973849?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# YO Batch Rhyton
+https://yolo66.x.yupoo.com/categories/973850?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# YO Batch MAC80
+https://yolo66.x.yupoo.com/categories/973851?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# YO Batch Screener
+https://yolo66.x.yupoo.com/categories/973855?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# BD Batch Chunky
+https://yolo66.x.yupoo.com/categories/978615?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# M Batch Cub3d
+https://yolo66.x.yupoo.com/categories/1017506?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# FG Batch Stretch
+https://yolo66.x.yupoo.com/categories/1031617?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# FG Batch 26P
+https://yolo66.x.yupoo.com/categories/1043192?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+# OT Batch ACE
+https://yolo66.x.yupoo.com/categories/1085848?isSubCate=true | seller=yolo66 | brand=Gucci | category=SNEAKERS
+
+# --- Gel-Kayano 14 (12) · https://yolo66.x.yupoo.com/categories/5281348
+# C Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943421?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# ZC Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943423?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TOP Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943426?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943453?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KE Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943454?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Kayano 14 kids 童鞋
+https://yolo66.x.yupoo.com/categories/943456?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# LZ Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943457?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943459?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/943468?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# PP Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/958136?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Kayano 14
+https://yolo66.x.yupoo.com/categories/1030376?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# RL Batch GEL-KAYANO 14
+https://yolo66.x.yupoo.com/categories/1061353?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+
+# --- GGDB (9) · https://yolo66.x.yupoo.com/categories/4622489
+# BD Batch GGDB
+https://yolo66.x.yupoo.com/categories/922309?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# BD Batch Ball Star
+https://yolo66.x.yupoo.com/categories/978414?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# AD Batch GGDB
+https://yolo66.x.yupoo.com/categories/1044285?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# OK Batch GGDB
+https://yolo66.x.yupoo.com/categories/1048370?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# YO Batch Ball Star
+https://yolo66.x.yupoo.com/categories/1055125?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# J Batch GGDB
+https://yolo66.x.yupoo.com/categories/1060065?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# YO Batch Super Star
+https://yolo66.x.yupoo.com/categories/1084611?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# EG Batch Golden Goose
+https://yolo66.x.yupoo.com/categories/1087338?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+# OT Batch Super-Star
+https://yolo66.x.yupoo.com/categories/1096852?isSubCate=true | seller=yolo66 | brand=Golden Goose | category=SNEAKERS
+
+# --- LV (24) · https://yolo66.x.yupoo.com/categories/4615779
+# TG Batch Trainer
+https://yolo66.x.yupoo.com/categories/428583?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# D1 Batch Trainer
+https://yolo66.x.yupoo.com/categories/608478?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# M Batch
+https://yolo66.x.yupoo.com/categories/716519?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# D1 Batch SK8
+https://yolo66.x.yupoo.com/categories/744250?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# WX Batch
+https://yolo66.x.yupoo.com/categories/759041?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# BD Batch Tilted
+https://yolo66.x.yupoo.com/categories/852432?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# FG/SD Batch
+https://yolo66.x.yupoo.com/categories/855026?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# XY Batch Miami
+https://yolo66.x.yupoo.com/categories/897953?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# BD Batch Pool Pillow Comfort slide
+https://yolo66.x.yupoo.com/categories/912687?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SLIDES
+# OK Batch Tatic Runner
+https://yolo66.x.yupoo.com/categories/916088?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# D1 2.0 Batch Trainer
+https://yolo66.x.yupoo.com/categories/930938?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# OK Batch Trainer
+https://yolo66.x.yupoo.com/categories/931480?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# BD Batch Trainer
+https://yolo66.x.yupoo.com/categories/936316?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# BD Batch Luxembourg
+https://yolo66.x.yupoo.com/categories/937238?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# BD Batch Trail Sneaker SK8
+https://yolo66.x.yupoo.com/categories/946241?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# DT Batch Trainer
+https://yolo66.x.yupoo.com/categories/954417?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# VG Batch Tilted Sneaker
+https://yolo66.x.yupoo.com/categories/959001?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# YO Batch LV x Air Force 1 Low
+https://yolo66.x.yupoo.com/categories/975477?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# YO Batch Trainer
+https://yolo66.x.yupoo.com/categories/986650?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# YO Batch Miami
+https://yolo66.x.yupoo.com/categories/1000525?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# JZ Batch Trainer
+https://yolo66.x.yupoo.com/categories/1020465?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# C Batch Buttersoft FW25
+https://yolo66.x.yupoo.com/categories/1021506?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# DG Batch Trail Sneaker SK8
+https://yolo66.x.yupoo.com/categories/1031554?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+# XY Batch LV x Air Force 1 Low
+https://yolo66.x.yupoo.com/categories/1032226?isSubCate=true | seller=yolo66 | brand=Louis Vuitton | category=SNEAKERS
+
+# --- Mihara Yasuhiro (3) · https://yolo66.x.yupoo.com/categories/4640111
+# Z Batch
+https://yolo66.x.yupoo.com/categories/707147?isSubCate=true | seller=yolo66 | brand=Maison Mihara Yasuhiro | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/707148?isSubCate=true | seller=yolo66 | brand=Maison Mihara Yasuhiro | category=SNEAKERS
+# YO Batch Blakey
+https://yolo66.x.yupoo.com/categories/977177?isSubCate=true | seller=yolo66 | brand=Maison Mihara Yasuhiro | category=SNEAKERS
+
+# --- Mercurial Vapor (1) · https://yolo66.x.yupoo.com/categories/4936505
+# RT Batch Mercurial
+https://yolo66.x.yupoo.com/categories/623148?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Miu Miu (1) · https://yolo66.x.yupoo.com/categories/5279081
+# BD Batch Gymnasium/Plume
+https://yolo66.x.yupoo.com/categories/939997?isSubCate=true | seller=yolo66 | brand=Miu Miu | category=SNEAKERS
+
+# --- NB9060 (7) · https://yolo66.x.yupoo.com/categories/4892148
+# TOP Batch 9060
+https://yolo66.x.yupoo.com/categories/578923?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# AY Batch 9060
+https://yolo66.x.yupoo.com/categories/578924?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch 9060
+https://yolo66.x.yupoo.com/categories/578925?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# SM Batch 9060
+https://yolo66.x.yupoo.com/categories/578926?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TG Batch 9060
+https://yolo66.x.yupoo.com/categories/844570?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# EG Batch 9060
+https://yolo66.x.yupoo.com/categories/852400?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# H11 Batch 9060
+https://yolo66.x.yupoo.com/categories/1073217?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+
+# --- NYC (14) · https://yolo66.x.yupoo.com/categories/5281337
+# M Batch NYC
+https://yolo66.x.yupoo.com/categories/943391?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# GX2.0 Batch Gel-NYC
+https://yolo66.x.yupoo.com/categories/943392?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch NYC
+https://yolo66.x.yupoo.com/categories/943393?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# ZC Batch NYC
+https://yolo66.x.yupoo.com/categories/943394?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KE Batch NYC PS kids 童鞋
+https://yolo66.x.yupoo.com/categories/943396?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch NYC
+https://yolo66.x.yupoo.com/categories/943397?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# N01 Batch
+https://yolo66.x.yupoo.com/categories/943398?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY/DXC Batch
+https://yolo66.x.yupoo.com/categories/943399?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch
+https://yolo66.x.yupoo.com/categories/943400?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch GEL-NYC 2.0
+https://yolo66.x.yupoo.com/categories/943402?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# EG Batch GEL-NYC
+https://yolo66.x.yupoo.com/categories/943403?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch GEL-NYC
+https://yolo66.x.yupoo.com/categories/943404?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch GEL-NYC 2.0
+https://yolo66.x.yupoo.com/categories/948478?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KK Batch GEL-NYC
+https://yolo66.x.yupoo.com/categories/1095036?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+
+# --- Rick Owens (5) · https://yolo66.x.yupoo.com/categories/4768472
+# GZ Batch
+https://yolo66.x.yupoo.com/categories/503816?isSubCate=true | seller=yolo66 | brand=Rick Owens | category=SNEAKERS
+# OK Batch Rick Owens
+https://yolo66.x.yupoo.com/categories/643599?isSubCate=true | seller=yolo66 | brand=Rick Owens | category=SNEAKERS
+# XC Batch RO
+https://yolo66.x.yupoo.com/categories/676634?isSubCate=true | seller=yolo66 | brand=Rick Owens | category=SNEAKERS
+# YO Batch
+https://yolo66.x.yupoo.com/categories/764250?isSubCate=true | seller=yolo66 | brand=Rick Owens | category=SNEAKERS
+# M8 Batch Rick Owens
+https://yolo66.x.yupoo.com/categories/784675?isSubCate=true | seller=yolo66 | brand=Rick Owens | category=SNEAKERS
+
+# --- P-6000 (6) · https://yolo66.x.yupoo.com/categories/4651816
+# CS Batch
+https://yolo66.x.yupoo.com/categories/435099?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# OT Batch
+https://yolo66.x.yupoo.com/categories/572078?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# EG Batch
+https://yolo66.x.yupoo.com/categories/597234?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WM Batch P6000
+https://yolo66.x.yupoo.com/categories/907068?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WZ Batch P-6000
+https://yolo66.x.yupoo.com/categories/960396?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PK Batch P-6000
+https://yolo66.x.yupoo.com/categories/1010716?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Puma (13) · https://yolo66.x.yupoo.com/categories/4657098
+# TOP/S2 Batch The Open Product x Puma Speedcat
+https://yolo66.x.yupoo.com/categories/463064?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# CS Batch Puma Speedcat
+https://yolo66.x.yupoo.com/categories/585242?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# TOP/S2 Batch Speedcat Ballet
+https://yolo66.x.yupoo.com/categories/597250?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# YH Batch Speedcat
+https://yolo66.x.yupoo.com/categories/635294?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# ZG Batch Speedcat
+https://yolo66.x.yupoo.com/categories/660909?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# BD Batch Rose x Speedcat
+https://yolo66.x.yupoo.com/categories/667991?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# M Batch Rose x Speedcat
+https://yolo66.x.yupoo.com/categories/755011?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# XY Batch Park Lifestyle SK8
+https://yolo66.x.yupoo.com/categories/804339?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# WW Batch
+https://yolo66.x.yupoo.com/categories/825341?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# TG Batch Speedcat Aere
+https://yolo66.x.yupoo.com/categories/924767?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# TG Batch Bella UT
+https://yolo66.x.yupoo.com/categories/1060059?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# OT Batch Speedcat
+https://yolo66.x.yupoo.com/categories/1070478?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+# OT Batch Suede XL
+https://yolo66.x.yupoo.com/categories/1079667?isSubCate=true | seller=yolo66 | brand=Puma | category=SNEAKERS
+
+# --- Prada (5) · https://yolo66.x.yupoo.com/categories/4857439
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/887216?isSubCate=true | seller=yolo66 | brand=Prada | category=SNEAKERS
+# BD Batch PRAX 1
+https://yolo66.x.yupoo.com/categories/941808?isSubCate=true | seller=yolo66 | brand=Prada | category=SNEAKERS
+# YO Batch America's Cup
+https://yolo66.x.yupoo.com/categories/984462?isSubCate=true | seller=yolo66 | brand=Prada | category=SNEAKERS
+# OT Batch Downtown
+https://yolo66.x.yupoo.com/categories/1055124?isSubCate=true | seller=yolo66 | brand=Prada | category=SNEAKERS
+# DG Batch America's Cup
+https://yolo66.x.yupoo.com/categories/1081005?isSubCate=true | seller=yolo66 | brand=Prada | category=SNEAKERS
+
+# --- Saucony (9) · https://yolo66.x.yupoo.com/categories/5005763
+# YO Batch OMNI9
+https://yolo66.x.yupoo.com/categories/675984?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# EG Batch
+https://yolo66.x.yupoo.com/categories/747213?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# YO Batch ProGrid Triumph 4
+https://yolo66.x.yupoo.com/categories/747972?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# YO Batch KDZ kids 童鞋
+https://yolo66.x.yupoo.com/categories/827177?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# YO Batch PROGRID GUIDE7
+https://yolo66.x.yupoo.com/categories/827188?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# YO Batch RIDE MILLENNIUM
+https://yolo66.x.yupoo.com/categories/935074?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# BD Batch OMNI 9 KDZ
+https://yolo66.x.yupoo.com/categories/942106?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# YO Batch Grid Aura X
+https://yolo66.x.yupoo.com/categories/986651?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+# OT Batch ENDORPHIN
+https://yolo66.x.yupoo.com/categories/1075545?isSubCate=true | seller=yolo66 | brand=Saucony | category=SNEAKERS
+
+# --- Sicko (1) · https://yolo66.x.yupoo.com/categories/5404405
+# S2 Batch Hiking Shoes
+https://yolo66.x.yupoo.com/categories/1081006?isSubCate=true | seller=yolo66 | brand=Sicko | category=SNEAKERS
+
+# --- Timberland (7) · https://yolo66.x.yupoo.com/categories/4699812
+# ZS Batch
+https://yolo66.x.yupoo.com/categories/469426?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+# CAT Caterpillar
+https://yolo66.x.yupoo.com/categories/469427?isSubCate=true | seller=yolo66 | brand=Caterpillar | category=BOOTS
+# XC Batch
+https://yolo66.x.yupoo.com/categories/646439?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+# EG Batch
+https://yolo66.x.yupoo.com/categories/750661?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+# OT Batch
+https://yolo66.x.yupoo.com/categories/979765?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+# OK Batch
+https://yolo66.x.yupoo.com/categories/1046511?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+# XC2.0 Batch
+https://yolo66.x.yupoo.com/categories/1097917?isSubCate=true | seller=yolo66 | brand=Timberland | category=BOOTS
+
+# --- UA (1) · https://yolo66.x.yupoo.com/categories/5178380
+# YO Batch Sola
+https://yolo66.x.yupoo.com/categories/865658?isSubCate=true | seller=yolo66 | brand=Under Armour | category=SNEAKERS
+
+# --- VEJA (2) · https://yolo66.x.yupoo.com/categories/4643304
+# TZ Batch Leather Extra Sneakers
+https://yolo66.x.yupoo.com/categories/431040?isSubCate=true | seller=yolo66 | brand=Veja | category=SNEAKERS
+# TG Batch
+https://yolo66.x.yupoo.com/categories/550192?isSubCate=true | seller=yolo66 | brand=Veja | category=SNEAKERS
+
+# --- Yeezy (13) · https://yolo66.x.yupoo.com/categories/4512889
+# LW Batch 700V3
+https://yolo66.x.yupoo.com/categories/411106?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# LW Batch YEEZY SLIDE
+https://yolo66.x.yupoo.com/categories/411107?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SLIDES
+# LW Batch 350V2
+https://yolo66.x.yupoo.com/categories/411108?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# LW Batch 500
+https://yolo66.x.yupoo.com/categories/411109?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# LW Batch 700
+https://yolo66.x.yupoo.com/categories/411110?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# LW Batch Yeezy Foam Runner clog
+https://yolo66.x.yupoo.com/categories/412089?isSubCate=true | seller=yolo66 | brand=Yeezy | category=CLOGS
+# R Batch 350 V2
+https://yolo66.x.yupoo.com/categories/434058?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# GT Batch 350 Boost V2
+https://yolo66.x.yupoo.com/categories/609979?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# GT Batch 700 V2
+https://yolo66.x.yupoo.com/categories/614885?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# GT Batch YEEZY slide 拖鞋
+https://yolo66.x.yupoo.com/categories/615598?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SLIDES
+# GX2.0 Batch YEEZY SLIDE
+https://yolo66.x.yupoo.com/categories/698651?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SLIDES
+# SJ Batch 350 Boost V2
+https://yolo66.x.yupoo.com/categories/903355?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SNEAKERS
+# TOP Batch Slide
+https://yolo66.x.yupoo.com/categories/943474?isSubCate=true | seller=yolo66 | brand=Yeezy | category=SLIDES
+
+# --- ARC (21) · https://yolo66.x.yupoo.com/categories/4556624
+# Alpha SV 8
+https://yolo66.x.yupoo.com/categories/1086231?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Alpha SV 7
+https://yolo66.x.yupoo.com/categories/421072?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Alpha SV 6
+https://yolo66.x.yupoo.com/categories/421073?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Alpha LT
+https://yolo66.x.yupoo.com/categories/973099?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# BETA
+https://yolo66.x.yupoo.com/categories/421074?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Alpha SV 8 (2)
+https://yolo66.x.yupoo.com/categories/421071?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# GAMMA
+https://yolo66.x.yupoo.com/categories/424069?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Macai
+https://yolo66.x.yupoo.com/categories/469628?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Solano
+https://yolo66.x.yupoo.com/categories/665709?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Cerium
+https://yolo66.x.yupoo.com/categories/720958?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Nodin
+https://yolo66.x.yupoo.com/categories/954752?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# Covert Cardigan
+https://yolo66.x.yupoo.com/categories/979500?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=CARDIGANS
+# XF Batch Hoody softshell jacket
+https://yolo66.x.yupoo.com/categories/991514?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# MX Batch Atom
+https://yolo66.x.yupoo.com/categories/1020719?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# SJ Batch
+https://yolo66.x.yupoo.com/categories/1027017?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=AUTO
+# TZ Batch Gamma MX pants
+https://yolo66.x.yupoo.com/categories/1032372?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=PANTS
+# TZ Batch Hat
+https://yolo66.x.yupoo.com/categories/1046709?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=HATS
+# MX Batch
+https://yolo66.x.yupoo.com/categories/1074382?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=AUTO
+# TZ Batch gloves
+https://yolo66.x.yupoo.com/categories/1082238?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=GLOVES
+# SABRE JACKET
+https://yolo66.x.yupoo.com/categories/1105246?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+# RUSH JACKET
+https://yolo66.x.yupoo.com/categories/1105247?isSubCate=true | seller=yolo66 | brand=Arc'teryx | category=JACKETS
+
+# --- A/L/O (3) · https://yolo66.x.yupoo.com/categories/5200136
+# GC Batch Yoga Runner
+https://yolo66.x.yupoo.com/categories/855003?isSubCate=true | seller=yolo66 | brand=Alo | category=SNEAKERS
+# LW Batch
+https://yolo66.x.yupoo.com/categories/855007?isSubCate=true | seller=yolo66 | brand=Alo | category=SNEAKERS
+# BD Batch Runner
+https://yolo66.x.yupoo.com/categories/950362?isSubCate=true | seller=yolo66 | brand=Alo | category=SNEAKERS
+
+# --- Altra (1) · https://yolo66.x.yupoo.com/categories/5179070
+# EG Batch TIMP 5 BOA
+https://yolo66.x.yupoo.com/categories/834392?isSubCate=true | seller=yolo66 | brand=Altra | category=SNEAKERS
+
+# --- AM (1) · https://yolo66.x.yupoo.com/categories/5407214
+# EG Batch Stars Court
+https://yolo66.x.yupoo.com/categories/1086232?isSubCate=true | seller=yolo66 | brand=AMIRI | category=SNEAKERS
+
+# --- BLCG (95) · https://yolo66.x.yupoo.com/categories/4670799
+# XA Batch Defender Rubber Platform
+https://yolo66.x.yupoo.com/categories/449218?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Balmain Bullet
+https://yolo66.x.yupoo.com/categories/455077?isSubCate=true | seller=yolo66 | brand=Balmain | category=SNEAKERS
+# XA 6XL
+https://yolo66.x.yupoo.com/categories/503803?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA 3XL
+https://yolo66.x.yupoo.com/categories/504286?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA 10XL
+https://yolo66.x.yupoo.com/categories/504702?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/505574?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/505575?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Circuit 12.5
+https://yolo66.x.yupoo.com/categories/505663?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Monday
+https://yolo66.x.yupoo.com/categories/508123?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Track Led
+https://yolo66.x.yupoo.com/categories/508124?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# TG Batch 3XL
+https://yolo66.x.yupoo.com/categories/515242?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch canvas
+https://yolo66.x.yupoo.com/categories/526966?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/529204?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/529205?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Stapler
+https://yolo66.x.yupoo.com/categories/532429?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Cargo
+https://yolo66.x.yupoo.com/categories/532432?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Hike
+https://yolo66.x.yupoo.com/categories/534196?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch 3XL
+https://yolo66.x.yupoo.com/categories/534197?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Platform
+https://yolo66.x.yupoo.com/categories/539975?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Defender
+https://yolo66.x.yupoo.com/categories/545811?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Track 3.0
+https://yolo66.x.yupoo.com/categories/545812?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/546865?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Track 4
+https://yolo66.x.yupoo.com/categories/547014?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch X-Pander 6.0
+https://yolo66.x.yupoo.com/categories/547234?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/554336?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Track 2.0
+https://yolo66.x.yupoo.com/categories/566587?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/600016?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Sneaker Tess 3.0
+https://yolo66.x.yupoo.com/categories/610573?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/613849?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Runner 7 2.0
+https://yolo66.x.yupoo.com/categories/616410?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch 14
+https://yolo66.x.yupoo.com/categories/616416?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch 6XL
+https://yolo66.x.yupoo.com/categories/621682?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch 3XL
+https://yolo66.x.yupoo.com/categories/628739?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/628742?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/629098?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/635295?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Cargo
+https://yolo66.x.yupoo.com/categories/641622?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# G Batch Strike boot 军靴
+https://yolo66.x.yupoo.com/categories/642133?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=BOOTS
+# I8 Batch 3XL
+https://yolo66.x.yupoo.com/categories/656475?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# TG Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/661173?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Track 4.0
+https://yolo66.x.yupoo.com/categories/661956?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Track
+https://yolo66.x.yupoo.com/categories/669860?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/677709?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Runner 2.0
+https://yolo66.x.yupoo.com/categories/682464?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Monday
+https://yolo66.x.yupoo.com/categories/712564?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Basketball
+https://yolo66.x.yupoo.com/categories/720381?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# WX Batch ski boot 滑雪鞋
+https://yolo66.x.yupoo.com/categories/745980?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=BOOTS
+# XA Batch Monday Ultra
+https://yolo66.x.yupoo.com/categories/774423?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Monday Ultra
+https://yolo66.x.yupoo.com/categories/775693?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch The Open Product
+https://yolo66.x.yupoo.com/categories/784683?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Anatomic Runner
+https://yolo66.x.yupoo.com/categories/787459?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Anatomic Runner
+https://yolo66.x.yupoo.com/categories/798336?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Soleless
+https://yolo66.x.yupoo.com/categories/828781?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/831063?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Radar
+https://yolo66.x.yupoo.com/categories/841125?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch Anatomic Runner
+https://yolo66.x.yupoo.com/categories/841756?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch 3XL
+https://yolo66.x.yupoo.com/categories/841763?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Track 3.0
+https://yolo66.x.yupoo.com/categories/843364?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Circuit
+https://yolo66.x.yupoo.com/categories/843366?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/845023?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Monday Ultra
+https://yolo66.x.yupoo.com/categories/850586?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/856296?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/857212?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/871314?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Stapler
+https://yolo66.x.yupoo.com/categories/875082?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Monday
+https://yolo66.x.yupoo.com/categories/875086?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# WHH Batch boot 军靴
+https://yolo66.x.yupoo.com/categories/876171?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=BOOTS
+# VG Batch sock shoes
+https://yolo66.x.yupoo.com/categories/876176?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Jet
+https://yolo66.x.yupoo.com/categories/877950?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# OK Batch Radar
+https://yolo66.x.yupoo.com/categories/879281?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Runner 7.0
+https://yolo66.x.yupoo.com/categories/880088?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/881683?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Radar
+https://yolo66.x.yupoo.com/categories/883078?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Triple S
+https://yolo66.x.yupoo.com/categories/885028?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/885540?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch HET
+https://yolo66.x.yupoo.com/categories/901886?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Hamptons Worn-Out
+https://yolo66.x.yupoo.com/categories/904828?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch 3XL
+https://yolo66.x.yupoo.com/categories/904829?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch HET
+https://yolo66.x.yupoo.com/categories/907052?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# VG Batch Defender
+https://yolo66.x.yupoo.com/categories/924797?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# AC Batch Dumbo
+https://yolo66.x.yupoo.com/categories/927817?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Triple S 2
+https://yolo66.x.yupoo.com/categories/942293?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GO Batch Track 3.0
+https://yolo66.x.yupoo.com/categories/966627?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# BD Batch Radar
+https://yolo66.x.yupoo.com/categories/972956?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# YO Batch Furry
+https://yolo66.x.yupoo.com/categories/976525?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SLIDES
+# OK Batch Paris
+https://yolo66.x.yupoo.com/categories/997069?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# FG Batch Arena
+https://yolo66.x.yupoo.com/categories/1016315?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# GZ Batch Hamptons Worn Out
+https://yolo66.x.yupoo.com/categories/1020990?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# FG Batch Radar
+https://yolo66.x.yupoo.com/categories/1025912?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# H11 Batch Pocket Sneaker
+https://yolo66.x.yupoo.com/categories/1034888?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch Pocket Sneaker
+https://yolo66.x.yupoo.com/categories/1042097?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# I8 Batch Jet
+https://yolo66.x.yupoo.com/categories/1045670?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# XA Batch D'orsay
+https://yolo66.x.yupoo.com/categories/1068586?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=AUTO
+# GZ Batch Runner 7.5
+https://yolo66.x.yupoo.com/categories/1072552?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+# X Batch 3XL
+https://yolo66.x.yupoo.com/categories/1082723?isSubCate=true | seller=yolo66 | brand=Balenciaga | category=SNEAKERS
+
+# --- HERMES (1) · https://yolo66.x.yupoo.com/categories/5312821
+# YO Batch Sandales Chypre
+https://yolo66.x.yupoo.com/categories/978047?isSubCate=true | seller=yolo66 | brand=Hermes | category=SANDALS
+
+# --- KEEN (5) · https://yolo66.x.yupoo.com/categories/5247814
+# EG Batch Zionic ADV
+https://yolo66.x.yupoo.com/categories/906529?isSubCate=true | seller=yolo66 | brand=Keen | category=SNEAKERS
+# GC Batch Hyperport H2
+https://yolo66.x.yupoo.com/categories/922060?isSubCate=true | seller=yolo66 | brand=Keen | category=SANDALS
+# XY Batch Zionic ADV
+https://yolo66.x.yupoo.com/categories/929898?isSubCate=true | seller=yolo66 | brand=Keen | category=SNEAKERS
+# ZC Batch Jasper
+https://yolo66.x.yupoo.com/categories/1004451?isSubCate=true | seller=yolo66 | brand=Keen | category=SNEAKERS
+# XY Batch Seek
+https://yolo66.x.yupoo.com/categories/1033758?isSubCate=true | seller=yolo66 | brand=Keen | category=SNEAKERS
+
+# --- LULU (1) · https://yolo66.x.yupoo.com/categories/5262788
+# GX2.0 Batch Restfeel Slide/Ralph Lauren
+https://yolo66.x.yupoo.com/categories/924159?isSubCate=true | seller=yolo66 | brand=AUTO | category=SLIDES
+
+# --- LP (4) · https://yolo66.x.yupoo.com/categories/5314132
+# YO Batch
+https://yolo66.x.yupoo.com/categories/979250?isSubCate=true | seller=yolo66 | brand=Loro Piana | category=AUTO
+# M Batch Fast Walk
+https://yolo66.x.yupoo.com/categories/1050732?isSubCate=true | seller=yolo66 | brand=Loro Piana | category=AUTO
+# XY Batch
+https://yolo66.x.yupoo.com/categories/1095760?isSubCate=true | seller=yolo66 | brand=Loro Piana | category=AUTO
+# GS Batch
+https://yolo66.x.yupoo.com/categories/1102222?isSubCate=true | seller=yolo66 | brand=Loro Piana | category=AUTO
+
+# --- Off-White (12) · https://yolo66.x.yupoo.com/categories/4512920
+# ODSY 1000
+https://yolo66.x.yupoo.com/categories/403984?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# C/O Virgil Abloh
+https://yolo66.x.yupoo.com/categories/403985?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# C Batch Out Of Office
+https://yolo66.x.yupoo.com/categories/405660?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# LS Batch Gym Shoes Lovers
+https://yolo66.x.yupoo.com/categories/621684?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# KO Batch Be Right Back
+https://yolo66.x.yupoo.com/categories/870836?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# ODSY 2000
+https://yolo66.x.yupoo.com/categories/880861?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# WZ Batch Be Right Back
+https://yolo66.x.yupoo.com/categories/902105?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# LS Batch Out Of Office
+https://yolo66.x.yupoo.com/categories/903892?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# KZ Batch Out Of Office
+https://yolo66.x.yupoo.com/categories/906240?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# LS Batch 3.0 Off Court
+https://yolo66.x.yupoo.com/categories/914328?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# BD Batch Out Of Office
+https://yolo66.x.yupoo.com/categories/925562?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+# LS Batch Out Of Office (2)
+https://yolo66.x.yupoo.com/categories/1073216?isSubCate=true | seller=yolo66 | brand=Off-White | category=SNEAKERS
+
+# --- Mind 001/002 (8) · https://yolo66.x.yupoo.com/categories/5273482
+# YO Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933194?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# TOP Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933196?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GX Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933198?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GC Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933199?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PK Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933205?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# CK Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933208?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PP Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933209?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# EG Batch Mind 001 002
+https://yolo66.x.yupoo.com/categories/933210?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Mizuno (18) · https://yolo66.x.yupoo.com/categories/5050307
+# FG Batch
+https://yolo66.x.yupoo.com/categories/769788?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# M Batch
+https://yolo66.x.yupoo.com/categories/773088?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/778010?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Speed 2K
+https://yolo66.x.yupoo.com/categories/817580?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# BD Batch Racer Trail SE
+https://yolo66.x.yupoo.com/categories/853657?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# BD Batch Sustruck
+https://yolo66.x.yupoo.com/categories/952692?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Astro LS
+https://yolo66.x.yupoo.com/categories/978634?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# FG Batch CT Club
+https://yolo66.x.yupoo.com/categories/982417?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# XY Batch LG 60S Slip-On
+https://yolo66.x.yupoo.com/categories/989922?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Wave Prophecy RB
+https://yolo66.x.yupoo.com/categories/995602?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Halo Mix
+https://yolo66.x.yupoo.com/categories/995611?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Wave Rider 10
+https://yolo66.x.yupoo.com/categories/995612?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch LG 60S 2K
+https://yolo66.x.yupoo.com/categories/995613?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Halo Mix TL
+https://yolo66.x.yupoo.com/categories/999894?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Racer S
+https://yolo66.x.yupoo.com/categories/999895?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Adventure
+https://yolo66.x.yupoo.com/categories/1001661?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Wave Lightning Z8
+https://yolo66.x.yupoo.com/categories/1031212?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+# OT Batch Wave Prophecy 13.2
+https://yolo66.x.yupoo.com/categories/1095035?isSubCate=true | seller=yolo66 | brand=Mizuno | category=SNEAKERS
+
+# --- Numeris (4) · https://yolo66.x.yupoo.com/categories/5281401
+# BD Batch
+https://yolo66.x.yupoo.com/categories/943466?isSubCate=true | seller=yolo66 | brand=Numeris | category=SNEAKERS
+# OT Batch Signet
+https://yolo66.x.yupoo.com/categories/1050232?isSubCate=true | seller=yolo66 | brand=Numeris | category=SNEAKERS
+# OT Batch Eclipse
+https://yolo66.x.yupoo.com/categories/1050233?isSubCate=true | seller=yolo66 | brand=Numeris | category=SNEAKERS
+# FG Batch Numeris
+https://yolo66.x.yupoo.com/categories/1090747?isSubCate=true | seller=yolo66 | brand=Numeris | category=SNEAKERS
+
+# --- NB (43) · https://yolo66.x.yupoo.com/categories/4661556
+# TOP Batch NB1000
+https://yolo66.x.yupoo.com/categories/442986?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch NB2002
+https://yolo66.x.yupoo.com/categories/443624?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch NB992
+https://yolo66.x.yupoo.com/categories/443660?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# DT Batch NB530
+https://yolo66.x.yupoo.com/categories/448213?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# EG Batch NB550
+https://yolo66.x.yupoo.com/categories/448396?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# G Batch NB2002
+https://yolo66.x.yupoo.com/categories/458550?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch NB2002
+https://yolo66.x.yupoo.com/categories/483529?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# VT NB530
+https://yolo66.x.yupoo.com/categories/528930?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TG Batch NB530
+https://yolo66.x.yupoo.com/categories/543289?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch NB740
+https://yolo66.x.yupoo.com/categories/544923?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch NB2010
+https://yolo66.x.yupoo.com/categories/545714?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch Miu Miu x 530
+https://yolo66.x.yupoo.com/categories/580043?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch NB2000
+https://yolo66.x.yupoo.com/categories/643607?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TG Batch NB327
+https://yolo66.x.yupoo.com/categories/687738?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch NB204
+https://yolo66.x.yupoo.com/categories/690239?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB740
+https://yolo66.x.yupoo.com/categories/695681?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch NB990
+https://yolo66.x.yupoo.com/categories/716520?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch 574
+https://yolo66.x.yupoo.com/categories/770649?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# WZ Batch NB530
+https://yolo66.x.yupoo.com/categories/808295?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# ZOK Batch NB992
+https://yolo66.x.yupoo.com/categories/824844?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch NB530
+https://yolo66.x.yupoo.com/categories/853677?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# FG/VP Batch NB410
+https://yolo66.x.yupoo.com/categories/858265?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch FuelCell
+https://yolo66.x.yupoo.com/categories/871685?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# WZ Batch NB740
+https://yolo66.x.yupoo.com/categories/874145?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch MT10
+https://yolo66.x.yupoo.com/categories/876343?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB603
+https://yolo66.x.yupoo.com/categories/886401?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB1890
+https://yolo66.x.yupoo.com/categories/897428?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# EG Batch NB574
+https://yolo66.x.yupoo.com/categories/897429?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB1954
+https://yolo66.x.yupoo.com/categories/903348?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# J Batch Miu Miu x 530
+https://yolo66.x.yupoo.com/categories/906238?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch FuelCell Rebel v5
+https://yolo66.x.yupoo.com/categories/910309?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# VP Batch NB740
+https://yolo66.x.yupoo.com/categories/916089?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# WE Batch Ellipse v1
+https://yolo66.x.yupoo.com/categories/916558?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# VP Batch NB983
+https://yolo66.x.yupoo.com/categories/922051?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch MT410
+https://yolo66.x.yupoo.com/categories/929580?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch Fresh Foam RCVRY Slide
+https://yolo66.x.yupoo.com/categories/932231?isSubCate=true | seller=yolo66 | brand=New Balance | category=SLIDES
+# VP Batch Flat Breeze 2601
+https://yolo66.x.yupoo.com/categories/942298?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch Fresh Foam RCVRY SPT v4
+https://yolo66.x.yupoo.com/categories/944979?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# BD Batch Ellipse v1
+https://yolo66.x.yupoo.com/categories/970116?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# YO Batch Miu Miu x NB530
+https://yolo66.x.yupoo.com/categories/986656?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB750
+https://yolo66.x.yupoo.com/categories/1015934?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# XY Batch NB998 NB999
+https://yolo66.x.yupoo.com/categories/1047272?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# EG Batch NB2000
+https://yolo66.x.yupoo.com/categories/1064798?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+
+# --- SLM (21) · https://yolo66.x.yupoo.com/categories/4512899
+# GX XT-Quest
+https://yolo66.x.yupoo.com/categories/406484?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# GX XT-6
+https://yolo66.x.yupoo.com/categories/406486?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# GX XA Pro 3D
+https://yolo66.x.yupoo.com/categories/406488?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# M XT-6
+https://yolo66.x.yupoo.com/categories/406490?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# M XT-Q
+https://yolo66.x.yupoo.com/categories/595311?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# PK4.0 Batch XA Pro 3D
+https://yolo66.x.yupoo.com/categories/724414?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# YS Batch XT-4
+https://yolo66.x.yupoo.com/categories/897996?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# J Batch XT-4
+https://yolo66.x.yupoo.com/categories/914853?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# PK4.0 Batch XT-6
+https://yolo66.x.yupoo.com/categories/941804?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# PK4.0 XT-4
+https://yolo66.x.yupoo.com/categories/988169?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# PK4.0 XT-Q
+https://yolo66.x.yupoo.com/categories/988215?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# XY Batch Genesis
+https://yolo66.x.yupoo.com/categories/1027016?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# OT Batch XT-6
+https://yolo66.x.yupoo.com/categories/1040438?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# OT Batch XA Pro 3D
+https://yolo66.x.yupoo.com/categories/1046193?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# GX Batch XT-Evo
+https://yolo66.x.yupoo.com/categories/1071668?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# EG Batch XA Pro 3D
+https://yolo66.x.yupoo.com/categories/1072599?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# S Batch XT-Evo/ALP
+https://yolo66.x.yupoo.com/categories/1083351?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# S Batch XA Pro 3D/XT-Quest
+https://yolo66.x.yupoo.com/categories/1083360?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# M Batch XA Pro 3D
+https://yolo66.x.yupoo.com/categories/1096783?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# PK Batch XT-6
+https://yolo66.x.yupoo.com/categories/1097739?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# YS Batch XT-Q
+https://yolo66.x.yupoo.com/categories/1103219?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+
+# --- Factory special offer (13) · https://yolo66.x.yupoo.com/categories/4651182
+# GT Batch
+https://yolo66.x.yupoo.com/categories/914903?isSubCate=true | seller=yolo66 | brand=AUTO | category=SNEAKERS
+# MAX Batch
+https://yolo66.x.yupoo.com/categories/968721?isSubCate=true | seller=yolo66 | brand=AUTO | category=SNEAKERS
+# TOP Batch J3 J4
+https://yolo66.x.yupoo.com/categories/986657?isSubCate=true | seller=yolo66 | brand=Jordan | category=SNEAKERS
+# OG Batch J3 J4 J5 J11
+https://yolo66.x.yupoo.com/categories/986658?isSubCate=true | seller=yolo66 | brand=Jordan | category=SNEAKERS
+# GX Batch J5 J10
+https://yolo66.x.yupoo.com/categories/995573?isSubCate=true | seller=yolo66 | brand=Jordan | category=SNEAKERS
+# PK Batch Samba
+https://yolo66.x.yupoo.com/categories/1034897?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# PK Batch Air Force 1/Max 1
+https://yolo66.x.yupoo.com/categories/1034899?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GX Batch Air Max 95
+https://yolo66.x.yupoo.com/categories/1036417?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PK Batch XT-Q
+https://yolo66.x.yupoo.com/categories/1036442?isSubCate=true | seller=yolo66 | brand=Salomon | category=SNEAKERS
+# DG Batch J1
+https://yolo66.x.yupoo.com/categories/1047458?isSubCate=true | seller=yolo66 | brand=Jordan | category=SNEAKERS
+# YO Batch Ballet Runner 2.0
+https://yolo66.x.yupoo.com/categories/1051915?isSubCate=true | seller=yolo66 | brand=Loewe | category=SNEAKERS
+# MAX Batch Air Max/NOCAT
+https://yolo66.x.yupoo.com/categories/1105153?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# MAX Batch AF1
+https://yolo66.x.yupoo.com/categories/1105154?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Adidas (121) · https://yolo66.x.yupoo.com/categories/4704951
+# PK Batch Evo SL
+https://yolo66.x.yupoo.com/categories/571738?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# Stan Smith
+https://yolo66.x.yupoo.com/categories/641402?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WM Batch Pharrell x Adistar Jellyfish
+https://yolo66.x.yupoo.com/categories/661168?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XL Batch XLG Runner Deluxe
+https://yolo66.x.yupoo.com/categories/704652?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP Originals Campus 00s
+https://yolo66.x.yupoo.com/categories/718741?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Forum Low
+https://yolo66.x.yupoo.com/categories/743286?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Bad Bunny x Response CL
+https://yolo66.x.yupoo.com/categories/759953?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# EG Batch Pharrell x Adistar Jellyfish
+https://yolo66.x.yupoo.com/categories/771245?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Evo SL
+https://yolo66.x.yupoo.com/categories/779212?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero PR SFTM
+https://yolo66.x.yupoo.com/categories/819063?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Prime X3 Strung
+https://yolo66.x.yupoo.com/categories/820490?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Terrex Agravic TT
+https://yolo66.x.yupoo.com/categories/823663?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# EG Batch Drop Step Low 2.0
+https://yolo66.x.yupoo.com/categories/824847?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Terrex Skychaser AX5
+https://yolo66.x.yupoo.com/categories/829221?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# GC Batch Originals Taekwondo
+https://yolo66.x.yupoo.com/categories/829858?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Climacool
+https://yolo66.x.yupoo.com/categories/830521?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adimatic
+https://yolo66.x.yupoo.com/categories/843494?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY/XL Batch Forum Low
+https://yolo66.x.yupoo.com/categories/853683?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Novaflight 2
+https://yolo66.x.yupoo.com/categories/858840?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Originals Drop Step 2.0
+https://yolo66.x.yupoo.com/categories/860155?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Originals Stan Smith
+https://yolo66.x.yupoo.com/categories/864824?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Adios 9
+https://yolo66.x.yupoo.com/categories/866413?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Response CL
+https://yolo66.x.yupoo.com/categories/878495?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# R Batch Ozvenuz
+https://yolo66.x.yupoo.com/categories/884331?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Vento 4.0
+https://yolo66.x.yupoo.com/categories/887358?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero BK
+https://yolo66.x.yupoo.com/categories/888382?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# FG/SP Batch Adizero Evo SL
+https://yolo66.x.yupoo.com/categories/888456?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Velostar
+https://yolo66.x.yupoo.com/categories/890169?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# EG2.0 Batch Adistar Jellyfish
+https://yolo66.x.yupoo.com/categories/891233?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Terrex Agravic 4
+https://yolo66.x.yupoo.com/categories/892904?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch AlphaBounce Beyond
+https://yolo66.x.yupoo.com/categories/896004?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch Ultraboost Light
+https://yolo66.x.yupoo.com/categories/900186?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Hyperboost Edge
+https://yolo66.x.yupoo.com/categories/902840?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Hyperboost
+https://yolo66.x.yupoo.com/categories/903550?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# GOD Batch Taekwondo
+https://yolo66.x.yupoo.com/categories/904041?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# LZ Batch Ubersonic 5
+https://yolo66.x.yupoo.com/categories/906246?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WE Batch Badbo 1.0
+https://yolo66.x.yupoo.com/categories/910571?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Adios 4M
+https://yolo66.x.yupoo.com/categories/911357?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# M Batch Adizero Adios 4M
+https://yolo66.x.yupoo.com/categories/911362?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Adios Pro 4
+https://yolo66.x.yupoo.com/categories/911948?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adizero Adios 9
+https://yolo66.x.yupoo.com/categories/912213?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Hyperboost Edge (2)
+https://yolo66.x.yupoo.com/categories/912231?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Terrex
+https://yolo66.x.yupoo.com/categories/912233?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch SL 72 Pro
+https://yolo66.x.yupoo.com/categories/913915?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch BW Army Kith
+https://yolo66.x.yupoo.com/categories/915312?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XD Batch Originals Campus 00s
+https://yolo66.x.yupoo.com/categories/916095?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# JY Batch Adizero PR SFTM
+https://yolo66.x.yupoo.com/categories/916096?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Purechill V2
+https://yolo66.x.yupoo.com/categories/916913?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XD Batch Forum 84 Low CLW
+https://yolo66.x.yupoo.com/categories/921412?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# S2 Batch Hyperboost Edge
+https://yolo66.x.yupoo.com/categories/923222?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP Batch Adizero Evo SL
+https://yolo66.x.yupoo.com/categories/924136?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adidas
+https://yolo66.x.yupoo.com/categories/924149?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Adios 10
+https://yolo66.x.yupoo.com/categories/926379?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Tokyo MJ
+https://yolo66.x.yupoo.com/categories/927477?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Terrex Daroga 25
+https://yolo66.x.yupoo.com/categories/927480?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Adizero Evo SL
+https://yolo66.x.yupoo.com/categories/928054?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adizero Ubersonic 5
+https://yolo66.x.yupoo.com/categories/929100?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WE Batch Holo Peak
+https://yolo66.x.yupoo.com/categories/929423?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Switch FWD
+https://yolo66.x.yupoo.com/categories/929600?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# CS Batch Changle
+https://yolo66.x.yupoo.com/categories/929749?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adizero Evo SL 2
+https://yolo66.x.yupoo.com/categories/932411?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Originals SL 72
+https://yolo66.x.yupoo.com/categories/932428?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Purechill
+https://yolo66.x.yupoo.com/categories/932457?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch XLG MTW
+https://yolo66.x.yupoo.com/categories/934610?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch Adistar Cushion SFTM
+https://yolo66.x.yupoo.com/categories/934612?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Hyperboost Edge
+https://yolo66.x.yupoo.com/categories/936310?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# YO Batch Y-3 Pure Boost ZG Knit
+https://yolo66.x.yupoo.com/categories/939108?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adipista
+https://yolo66.x.yupoo.com/categories/939561?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# EG Batch Groundflow
+https://yolo66.x.yupoo.com/categories/942297?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Alphabounce Beyond
+https://yolo66.x.yupoo.com/categories/944209?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Outdoor
+https://yolo66.x.yupoo.com/categories/944214?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TG Batch Japan
+https://yolo66.x.yupoo.com/categories/946217?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Court
+https://yolo66.x.yupoo.com/categories/953275?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Barricade 13
+https://yolo66.x.yupoo.com/categories/953843?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch air cushion 气垫
+https://yolo66.x.yupoo.com/categories/957256?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Pureboost Select
+https://yolo66.x.yupoo.com/categories/958135?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Solar Glide 5
+https://yolo66.x.yupoo.com/categories/959002?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# ZG Batch Taekwondo
+https://yolo66.x.yupoo.com/categories/959141?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# LAB Batch Adizero Adios Pro Evo 3
+https://yolo66.x.yupoo.com/categories/961459?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch PW Vario Flat Earther
+https://yolo66.x.yupoo.com/categories/961463?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch JS Forum Money Lo
+https://yolo66.x.yupoo.com/categories/964299?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch XLG Storm Edge
+https://yolo66.x.yupoo.com/categories/964981?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Urban Reverie
+https://yolo66.x.yupoo.com/categories/965794?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP Batch Terrex Free Hiker 3 Low GTX
+https://yolo66.x.yupoo.com/categories/965885?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# CS Batch Adizero PR SFTM
+https://yolo66.x.yupoo.com/categories/981692?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Futro Coupe
+https://yolo66.x.yupoo.com/categories/985901?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Adimule
+https://yolo66.x.yupoo.com/categories/997831?isSubCate=true | seller=yolo66 | brand=Adidas | category=MULES
+# H11 Batch F50
+https://yolo66.x.yupoo.com/categories/1001617?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TK Batch Dreamcushion
+https://yolo66.x.yupoo.com/categories/1003890?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adizero Evo SL 2
+https://yolo66.x.yupoo.com/categories/1006197?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TG Batch Taekwondo
+https://yolo66.x.yupoo.com/categories/1009387?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# DG Batch Barricade 14
+https://yolo66.x.yupoo.com/categories/1023048?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XC Batch Cushion SFTM
+https://yolo66.x.yupoo.com/categories/1029861?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WE Batch Hyperboost Lite
+https://yolo66.x.yupoo.com/categories/1030358?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# 5A Batch Zyrion Pro
+https://yolo66.x.yupoo.com/categories/1034383?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch F50
+https://yolo66.x.yupoo.com/categories/1034386?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Zenboost
+https://yolo66.x.yupoo.com/categories/1048402?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Whisper Glide
+https://yolo66.x.yupoo.com/categories/1049384?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Retropy E5
+https://yolo66.x.yupoo.com/categories/1049685?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Boot 500
+https://yolo66.x.yupoo.com/categories/1050735?isSubCate=true | seller=yolo66 | brand=Adidas | category=BOOTS
+# XL Batch Adiracer Lo
+https://yolo66.x.yupoo.com/categories/1051950?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# 5A Batch Hyperboost 1
+https://yolo66.x.yupoo.com/categories/1055123?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Adistar BYD 2
+https://yolo66.x.yupoo.com/categories/1059502?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP/S2 Batch Adipista
+https://yolo66.x.yupoo.com/categories/1060914?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XL Batch Adizero Adios 5
+https://yolo66.x.yupoo.com/categories/1061826?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Day Jogger
+https://yolo66.x.yupoo.com/categories/1064259?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch Duramo
+https://yolo66.x.yupoo.com/categories/1072574?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Ultraboost 1.0
+https://yolo66.x.yupoo.com/categories/1072597?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Dropset Elite
+https://yolo66.x.yupoo.com/categories/1074408?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TK Batch Adizero Adios Pro 5
+https://yolo66.x.yupoo.com/categories/1076136?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch Adidas
+https://yolo66.x.yupoo.com/categories/1078240?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch Hyperboost Edge
+https://yolo66.x.yupoo.com/categories/1078248?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TK Batch Adizero Evo SL
+https://yolo66.x.yupoo.com/categories/1078271?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# SS Batch WB Samba
+https://yolo66.x.yupoo.com/categories/1080959?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Adizero Evo SL (2)
+https://yolo66.x.yupoo.com/categories/1080974?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch Adistar 5
+https://yolo66.x.yupoo.com/categories/1082684?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WE Batch Adipista
+https://yolo66.x.yupoo.com/categories/1083329?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# RS Batch Adizero Adios 5
+https://yolo66.x.yupoo.com/categories/1095675?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch JS Forum Wings 2.0
+https://yolo66.x.yupoo.com/categories/1097826?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# OT Batch Japan
+https://yolo66.x.yupoo.com/categories/1099525?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# AD Batch Badbo 1.0
+https://yolo66.x.yupoo.com/categories/1105461?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+
+# --- Kobe (9) · https://yolo66.x.yupoo.com/categories/4512864
+# S2 Batch Kobe
+https://yolo66.x.yupoo.com/categories/407518?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GX Batch Kobe
+https://yolo66.x.yupoo.com/categories/407520?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WKB Batch Kobe
+https://yolo66.x.yupoo.com/categories/509587?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# STAR Batch Kobe
+https://yolo66.x.yupoo.com/categories/519023?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# S2 Batch JA
+https://yolo66.x.yupoo.com/categories/779449?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# H12 Batch KB6
+https://yolo66.x.yupoo.com/categories/901894?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GX Batch JA 3
+https://yolo66.x.yupoo.com/categories/1044762?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# OT Batch JA 4 Rise
+https://yolo66.x.yupoo.com/categories/1046516?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# VF Batch KB6
+https://yolo66.x.yupoo.com/categories/1061350?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Lanvin (3) · https://yolo66.x.yupoo.com/categories/4512902
+# KO Batch
+https://yolo66.x.yupoo.com/categories/763989?isSubCate=true | seller=yolo66 | brand=Lanvin | category=SNEAKERS
+# FG Batch
+https://yolo66.x.yupoo.com/categories/942301?isSubCate=true | seller=yolo66 | brand=Lanvin | category=SNEAKERS
+# OK Batch
+https://yolo66.x.yupoo.com/categories/989920?isSubCate=true | seller=yolo66 | brand=Lanvin | category=SNEAKERS
+
+# --- Loewe (3) · https://yolo66.x.yupoo.com/categories/4845145
+# M Batch Ballet Runner 2.0
+https://yolo66.x.yupoo.com/categories/580991?isSubCate=true | seller=yolo66 | brand=Loewe | category=SNEAKERS
+# XY Batch Ballet Runner 2.0
+https://yolo66.x.yupoo.com/categories/826084?isSubCate=true | seller=yolo66 | brand=Loewe | category=SNEAKERS
+# YO Batch Ballet Runner 2.0
+https://yolo66.x.yupoo.com/categories/985293?isSubCate=true | seller=yolo66 | brand=Loewe | category=SNEAKERS
+
+# --- Lacoste (1) · https://yolo66.x.yupoo.com/categories/5265098
+# XY Batch Lacoste
+https://yolo66.x.yupoo.com/categories/940003?isSubCate=true | seller=yolo66 | brand=Lacoste | category=SNEAKERS
+
+# --- Maison Margiela (9) · https://yolo66.x.yupoo.com/categories/4656260
+# LJ Batch MM6
+https://yolo66.x.yupoo.com/categories/601649?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# GOAT Batch MM6
+https://yolo66.x.yupoo.com/categories/799310?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# YO Batch MM6
+https://yolo66.x.yupoo.com/categories/856583?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# OK Batch MM6
+https://yolo66.x.yupoo.com/categories/890167?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# BD Batch MM6
+https://yolo66.x.yupoo.com/categories/892911?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# GC Batch MM Evolution
+https://yolo66.x.yupoo.com/categories/985295?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# F Batch
+https://yolo66.x.yupoo.com/categories/993259?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# OT Batch Evolution
+https://yolo66.x.yupoo.com/categories/1061022?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+# GS Batch MM6
+https://yolo66.x.yupoo.com/categories/1069329?isSubCate=true | seller=yolo66 | brand=Maison Margiela | category=SNEAKERS
+
+# --- Moncler (3) · https://yolo66.x.yupoo.com/categories/4678994
+# OK Batch
+https://yolo66.x.yupoo.com/categories/461647?isSubCate=true | seller=yolo66 | brand=Moncler | category=SNEAKERS
+# XY Batch Pacey
+https://yolo66.x.yupoo.com/categories/877442?isSubCate=true | seller=yolo66 | brand=Moncler | category=SNEAKERS
+# TOP Batch
+https://yolo66.x.yupoo.com/categories/929751?isSubCate=true | seller=yolo66 | brand=Moncler | category=SNEAKERS
+
+# --- Nike (YOLO77) (50) · https://yolo66.x.yupoo.com/categories/4891776
+# TOP Batch Off-White x Blazer
+https://yolo66.x.yupoo.com/categories/580884?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# LJ Batch Sacai
+https://yolo66.x.yupoo.com/categories/580892?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PE Batch ACG
+https://yolo66.x.yupoo.com/categories/580894?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# LW Batch ReactX Rejuven8
+https://yolo66.x.yupoo.com/categories/593447?isSubCate=true | seller=yolo66 | brand=Nike | category=SLIDES
+# EG Batch Vaporfly Next 4
+https://yolo66.x.yupoo.com/categories/651972?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch V5 RNR
+https://yolo66.x.yupoo.com/categories/682463?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# Z Batch V2K
+https://yolo66.x.yupoo.com/categories/750911?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# PK Batch MY3
+https://yolo66.x.yupoo.com/categories/775694?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# CK Batch Air More Uptempo 96
+https://yolo66.x.yupoo.com/categories/785681?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Cortez
+https://yolo66.x.yupoo.com/categories/830840?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Cortez
+https://yolo66.x.yupoo.com/categories/856333?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Structure 26
+https://yolo66.x.yupoo.com/categories/856413?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XL Batch Initiator
+https://yolo66.x.yupoo.com/categories/895975?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Free Metcon 7
+https://yolo66.x.yupoo.com/categories/897078?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch ReactX Wildhorse 10
+https://yolo66.x.yupoo.com/categories/897079?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch VaporWaffle Sacai
+https://yolo66.x.yupoo.com/categories/897940?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# EG Batch Air Huarache Gripp
+https://yolo66.x.yupoo.com/categories/901311?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Vapor Pro 3
+https://yolo66.x.yupoo.com/categories/902104?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GC Batch Free Metcon 7
+https://yolo66.x.yupoo.com/categories/902940?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Free 2025
+https://yolo66.x.yupoo.com/categories/910561?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Air Max Portal
+https://yolo66.x.yupoo.com/categories/913972?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GC Batch Journey Run
+https://yolo66.x.yupoo.com/categories/920094?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# ST Batch AVA X/Free Run 5.0
+https://yolo66.x.yupoo.com/categories/920882?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Gato
+https://yolo66.x.yupoo.com/categories/922450?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# DGC Batch ACG Pegasus Trail
+https://yolo66.x.yupoo.com/categories/923220?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# TOP Batch Jacquemus Moon Shoe
+https://yolo66.x.yupoo.com/categories/924144?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WZ Batch Sprint Sister
+https://yolo66.x.yupoo.com/categories/925205?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch ACG Mountain Fly GTX
+https://yolo66.x.yupoo.com/categories/931226?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# EG Batch Zoom Hyperflight
+https://yolo66.x.yupoo.com/categories/933017?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch V2K Run
+https://yolo66.x.yupoo.com/categories/946657?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Vapor Pro 3 HC
+https://yolo66.x.yupoo.com/categories/947028?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch SB Force 58
+https://yolo66.x.yupoo.com/categories/948115?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XL Batch Pegasus Trail 5 GTX
+https://yolo66.x.yupoo.com/categories/948480?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# FG Batch Motiva
+https://yolo66.x.yupoo.com/categories/950897?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# EG Batch P-9000
+https://yolo66.x.yupoo.com/categories/952701?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch React Hyperset
+https://yolo66.x.yupoo.com/categories/954581?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Comfort Ride EasyOn
+https://yolo66.x.yupoo.com/categories/955090?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Zoom Pegasus Plus
+https://yolo66.x.yupoo.com/categories/964558?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WZ Batch Comfort Ride EasyOn
+https://yolo66.x.yupoo.com/categories/966346?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# H11 Batch Pegasus Premium
+https://yolo66.x.yupoo.com/categories/967397?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Zegama Trail 6
+https://yolo66.x.yupoo.com/categories/973342?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WZ Batch Zegama Dome SP
+https://yolo66.x.yupoo.com/categories/996094?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Zoom Skylon 11
+https://yolo66.x.yupoo.com/categories/1021445?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# RS Batch Structure 26
+https://yolo66.x.yupoo.com/categories/1023067?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch SFB Field 28
+https://yolo66.x.yupoo.com/categories/1031204?isSubCate=true | seller=yolo66 | brand=Nike | category=BOOTS
+# M Batch ACG Ultrafly Trail
+https://yolo66.x.yupoo.com/categories/1031210?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# H11 Batch Hybrid RN
+https://yolo66.x.yupoo.com/categories/1049699?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Savaleos
+https://yolo66.x.yupoo.com/categories/1054334?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# XY Batch Vomero 17
+https://yolo66.x.yupoo.com/categories/1072603?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# OT Batch Air Max 2017
+https://yolo66.x.yupoo.com/categories/1072606?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- Premiata (1) · https://yolo66.x.yupoo.com/categories/5273916
+# BD Batch Steven
+https://yolo66.x.yupoo.com/categories/934607?isSubCate=true | seller=yolo66 | brand=Premiata | category=SNEAKERS
+
+# --- Raf Simons (1) · https://yolo66.x.yupoo.com/categories/5083327
+# Raf Simons (categoria senza sottocategorie)
+https://yolo66.x.yupoo.com/categories/5083327 | seller=yolo66 | brand=Raf Simons | category=SNEAKERS
+
+# --- Samba/Gazelle/Spezial (16) · https://yolo66.x.yupoo.com/categories/4602176
+# S2 Batch
+https://yolo66.x.yupoo.com/categories/404235?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# KZ GOD Batch
+https://yolo66.x.yupoo.com/categories/404236?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XC Batch
+https://yolo66.x.yupoo.com/categories/453275?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# G Batch Samba
+https://yolo66.x.yupoo.com/categories/604929?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Gazelle Bold
+https://yolo66.x.yupoo.com/categories/1039032?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch Gazelle Indoor
+https://yolo66.x.yupoo.com/categories/1039033?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch Samba OG
+https://yolo66.x.yupoo.com/categories/1039034?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Samba OG
+https://yolo66.x.yupoo.com/categories/1039035?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# M Batch Samba OG
+https://yolo66.x.yupoo.com/categories/1039036?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# GOD Batch Samba OG
+https://yolo66.x.yupoo.com/categories/1039042?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# CS Batch Gazelle Bold
+https://yolo66.x.yupoo.com/categories/1039044?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# CS Batch Gazelle Indoor Samba
+https://yolo66.x.yupoo.com/categories/1039045?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP Batch Samba OG Mule
+https://yolo66.x.yupoo.com/categories/1039048?isSubCate=true | seller=yolo66 | brand=Adidas | category=MULES
+# BD Batch Samba/Gazelle
+https://yolo66.x.yupoo.com/categories/1043200?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XD Batch Samba OG
+https://yolo66.x.yupoo.com/categories/1043201?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# LW Batch Gazelle Samba OG
+https://yolo66.x.yupoo.com/categories/1043202?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+
+# --- The Row Hugo Slide (1) · https://yolo66.x.yupoo.com/categories/5139533
+# WM Batch
+https://yolo66.x.yupoo.com/categories/798350?isSubCate=true | seller=yolo66 | brand=The Row | category=SLIDES
+
+# --- UGG (5) · https://yolo66.x.yupoo.com/categories/4679819
+# TOP Batch snow boots
+https://yolo66.x.yupoo.com/categories/660149?isSubCate=true | seller=yolo66 | brand=UGG | category=BOOTS
+# YO Batch snow boots
+https://yolo66.x.yupoo.com/categories/969688?isSubCate=true | seller=yolo66 | brand=UGG | category=BOOTS
+# OT Batch snow boots
+https://yolo66.x.yupoo.com/categories/1015406?isSubCate=true | seller=yolo66 | brand=UGG | category=BOOTS
+# ZS Batch snow boots
+https://yolo66.x.yupoo.com/categories/1059504?isSubCate=true | seller=yolo66 | brand=UGG | category=BOOTS
+# QH Batch snow boots
+https://yolo66.x.yupoo.com/categories/1105469?isSubCate=true | seller=yolo66 | brand=UGG | category=BOOTS
+
+# --- Vibram (3) · https://yolo66.x.yupoo.com/categories/5173954
+# WZ Batch Five Fingers
+https://yolo66.x.yupoo.com/categories/829808?isSubCate=true | seller=yolo66 | brand=Vibram | category=SNEAKERS
+# FG Batch Five Fingers
+https://yolo66.x.yupoo.com/categories/1011781?isSubCate=true | seller=yolo66 | brand=Vibram | category=SNEAKERS
+# MC Batch Five Fingers
+https://yolo66.x.yupoo.com/categories/1048393?isSubCate=true | seller=yolo66 | brand=Vibram | category=SNEAKERS
+
+# --- Zegna (2) · https://yolo66.x.yupoo.com/categories/5343721
+# YO Batch
+https://yolo66.x.yupoo.com/categories/1010717?isSubCate=true | seller=yolo66 | brand=Zegna | category=SNEAKERS
+# FG Batch 232
+https://yolo66.x.yupoo.com/categories/1051937?isSubCate=true | seller=yolo66 | brand=Zegna | category=SNEAKERS
+
+# --- AD Originals Superstar (14) · https://yolo66.x.yupoo.com/categories/4674232
+# DT Batch Superstar
+https://yolo66.x.yupoo.com/categories/451775?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# GX Batch Superstar
+https://yolo66.x.yupoo.com/categories/452590?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# G/DT Batch Superstar
+https://yolo66.x.yupoo.com/categories/726446?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Superstar
+https://yolo66.x.yupoo.com/categories/866376?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# WZ Batch Superstar
+https://yolo66.x.yupoo.com/categories/939110?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# H11 Batch Superstar
+https://yolo66.x.yupoo.com/categories/1039031?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Superstar II
+https://yolo66.x.yupoo.com/categories/1039038?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# LAB Batch Superstar II
+https://yolo66.x.yupoo.com/categories/1039039?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch Superstar Bonega
+https://yolo66.x.yupoo.com/categories/1039040?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# PP Batch Superstar
+https://yolo66.x.yupoo.com/categories/1039041?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# GOD Batch Superstar
+https://yolo66.x.yupoo.com/categories/1039043?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# DE Batch Superstar II
+https://yolo66.x.yupoo.com/categories/1039046?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XD Batch Superstar II
+https://yolo66.x.yupoo.com/categories/1039047?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# TOP/S2 Batch Superstar
+https://yolo66.x.yupoo.com/categories/1082672?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+
+# --- AS Series (70) · https://yolo66.x.yupoo.com/categories/4870159
+# GX2.0 Gel-Nimbus 10.1
+https://yolo66.x.yupoo.com/categories/591801?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TM Gel-Nimbus 27
+https://yolo66.x.yupoo.com/categories/597607?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# T Gel-1130
+https://yolo66.x.yupoo.com/categories/603157?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Kahana 8
+https://yolo66.x.yupoo.com/categories/647556?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Pickax
+https://yolo66.x.yupoo.com/categories/689658?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KE Gel-1130
+https://yolo66.x.yupoo.com/categories/695318?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Cumulus 16
+https://yolo66.x.yupoo.com/categories/733960?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# EG Batch Gel-Kayano 12.1
+https://yolo66.x.yupoo.com/categories/733961?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Nimbus 10.1
+https://yolo66.x.yupoo.com/categories/741217?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Kayano 20
+https://yolo66.x.yupoo.com/categories/744244?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TOP Batch Gel-Cumulus 16
+https://yolo66.x.yupoo.com/categories/750109?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Court FF 3/5
+https://yolo66.x.yupoo.com/categories/757490?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Cumulus 16
+https://yolo66.x.yupoo.com/categories/770165?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# M Batch Gel-Cumulus 16
+https://yolo66.x.yupoo.com/categories/771247?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Kayano 12.1
+https://yolo66.x.yupoo.com/categories/771248?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Sonoma TR62
+https://yolo66.x.yupoo.com/categories/771893?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# ZC Batch Gel-Kayano 12.1
+https://yolo66.x.yupoo.com/categories/780394?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KE Batch Gel-Kahana TR Nexus
+https://yolo66.x.yupoo.com/categories/787139?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# LZ Batch Gel-Nimbus 10.1
+https://yolo66.x.yupoo.com/categories/805392?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Venture 6 Shield
+https://yolo66.x.yupoo.com/categories/823661?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TM Batch Gel-Nimbus 28
+https://yolo66.x.yupoo.com/categories/827552?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TOP Batch Gel-Kayano 32
+https://yolo66.x.yupoo.com/categories/833526?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# EG Gel-Kahana TR Nexus
+https://yolo66.x.yupoo.com/categories/833890?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Gel-Kahana 8
+https://yolo66.x.yupoo.com/categories/848068?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Kineticfluent
+https://yolo66.x.yupoo.com/categories/866227?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Gel-Quantum Levitrack
+https://yolo66.x.yupoo.com/categories/874021?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# EG Batch Gel-Resolution X
+https://yolo66.x.yupoo.com/categories/883596?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TOP Batch Hypersync
+https://yolo66.x.yupoo.com/categories/887250?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Kayano 12.1
+https://yolo66.x.yupoo.com/categories/888350?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch GT-2000 12
+https://yolo66.x.yupoo.com/categories/889444?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# Factory Batch Hypersync
+https://yolo66.x.yupoo.com/categories/891877?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch UB12-S Gel-SD-Lyte
+https://yolo66.x.yupoo.com/categories/896576?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Superblast 3
+https://yolo66.x.yupoo.com/categories/898555?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Novablast 6
+https://yolo66.x.yupoo.com/categories/904183?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-1130
+https://yolo66.x.yupoo.com/categories/912171?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Kahana 8
+https://yolo66.x.yupoo.com/categories/912209?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Kayano 33
+https://yolo66.x.yupoo.com/categories/913970?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Venture 6
+https://yolo66.x.yupoo.com/categories/914863?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Nimbus 16
+https://yolo66.x.yupoo.com/categories/916094?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-Kayano 20
+https://yolo66.x.yupoo.com/categories/920663?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Trabuco Max 5
+https://yolo66.x.yupoo.com/categories/922064?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# RT Batch Gel-Cumulus 16
+https://yolo66.x.yupoo.com/categories/926377?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Cumulus 16
+https://yolo66.x.yupoo.com/categories/930600?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Trabuco Max 4
+https://yolo66.x.yupoo.com/categories/930725?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch GT-2160 Breeze
+https://yolo66.x.yupoo.com/categories/930944?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch UB12-S Gel-SD-Lyte
+https://yolo66.x.yupoo.com/categories/930945?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# EG Batch Gel-Quantum 360
+https://yolo66.x.yupoo.com/categories/944978?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Sonoma
+https://yolo66.x.yupoo.com/categories/946650?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Court FF3
+https://yolo66.x.yupoo.com/categories/954407?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Swiftace
+https://yolo66.x.yupoo.com/categories/965886?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Nimbus 16 (2)
+https://yolo66.x.yupoo.com/categories/967402?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Sekiran
+https://yolo66.x.yupoo.com/categories/968252?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Nandi NR
+https://yolo66.x.yupoo.com/categories/978636?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Gel-Trabuco MT GTX
+https://yolo66.x.yupoo.com/categories/989218?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Phai Z
+https://yolo66.x.yupoo.com/categories/993257?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Stratus MC
+https://yolo66.x.yupoo.com/categories/1027013?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# MC Batch Gel-Nimbus 16
+https://yolo66.x.yupoo.com/categories/1044287?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# XY Batch Gel-1130
+https://yolo66.x.yupoo.com/categories/1045674?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# OT Batch Gel-Kayano 20
+https://yolo66.x.yupoo.com/categories/1045685?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# BD Batch Gel-Tactic 12
+https://yolo66.x.yupoo.com/categories/1055126?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-AMMG
+https://yolo66.x.yupoo.com/categories/1060068?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# OT Batch Gel-AMMG
+https://yolo66.x.yupoo.com/categories/1068592?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# OT Batch Gel-Nimbus 29
+https://yolo66.x.yupoo.com/categories/1069328?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# TOP Batch Gel-Kayano 20
+https://yolo66.x.yupoo.com/categories/1073214?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# WZ Batch Gel-Kinetic 2.0
+https://yolo66.x.yupoo.com/categories/1078283?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KK Batch Gel-1130
+https://yolo66.x.yupoo.com/categories/1080953?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# KO Batch Gel-DS Trainer 14
+https://yolo66.x.yupoo.com/categories/1087342?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# LAB Batch Gel-Kahana 8
+https://yolo66.x.yupoo.com/categories/1089835?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# E Batch Gel-Kayano 12.1
+https://yolo66.x.yupoo.com/categories/1095165?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+# ZC Batch Gel-1130
+https://yolo66.x.yupoo.com/categories/1104538?isSubCate=true | seller=yolo66 | brand=Asics | category=SNEAKERS
+
+# --- Campus 00s (3) · https://yolo66.x.yupoo.com/categories/4626768
+# XL Batch
+https://yolo66.x.yupoo.com/categories/416236?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/915311?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+# XY Batch Originals Campus 00s
+https://yolo66.x.yupoo.com/categories/1039037?isSubCate=true | seller=yolo66 | brand=Adidas | category=SNEAKERS
+
+# --- Dr. Martens (1) · https://yolo66.x.yupoo.com/categories/4998545
+# WX Batch
+https://yolo66.x.yupoo.com/categories/667993?isSubCate=true | seller=yolo66 | brand=Dr. Martens | category=BOOTS
+
+# --- Dior (31) · https://yolo66.x.yupoo.com/categories/4604167
+# ZC B30
+https://yolo66.x.yupoo.com/categories/509424?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# ZC B33
+https://yolo66.x.yupoo.com/categories/509425?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# GC B30
+https://yolo66.x.yupoo.com/categories/562933?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# GC B30 (2)
+https://yolo66.x.yupoo.com/categories/565784?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# GC Batch B01
+https://yolo66.x.yupoo.com/categories/645234?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# EG Batch B01
+https://yolo66.x.yupoo.com/categories/651409?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# GC B22
+https://yolo66.x.yupoo.com/categories/657256?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# WZ Batch B28
+https://yolo66.x.yupoo.com/categories/827889?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# WZ Batch B33
+https://yolo66.x.yupoo.com/categories/829762?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# BD Batch B25
+https://yolo66.x.yupoo.com/categories/858843?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# EG Batch B27
+https://yolo66.x.yupoo.com/categories/870976?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# EG Batch B30 Microfiber Mesh
+https://yolo66.x.yupoo.com/categories/903352?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# WZ Batch B35 NXT
+https://yolo66.x.yupoo.com/categories/940001?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# BD Batch B30
+https://yolo66.x.yupoo.com/categories/946654?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# BD Batch B22
+https://yolo66.x.yupoo.com/categories/946655?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B30
+https://yolo66.x.yupoo.com/categories/975473?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B22
+https://yolo66.x.yupoo.com/categories/976510?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B9S Oblique
+https://yolo66.x.yupoo.com/categories/976513?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B01 Matchpoint
+https://yolo66.x.yupoo.com/categories/976522?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch Walk'n'Dior Oblique
+https://yolo66.x.yupoo.com/categories/976534?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B23/B101/Oblique
+https://yolo66.x.yupoo.com/categories/979251?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B57
+https://yolo66.x.yupoo.com/categories/982234?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B33
+https://yolo66.x.yupoo.com/categories/982235?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B27
+https://yolo66.x.yupoo.com/categories/982237?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch B23
+https://yolo66.x.yupoo.com/categories/983551?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# YO Batch Aqua
+https://yolo66.x.yupoo.com/categories/984470?isSubCate=true | seller=yolo66 | brand=Dior | category=SANDALS
+# YO Batch Aqua Slide
+https://yolo66.x.yupoo.com/categories/984471?isSubCate=true | seller=yolo66 | brand=Dior | category=SLIDES
+# EG Batch B80 Lounge
+https://yolo66.x.yupoo.com/categories/985902?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# H11 Batch Ribbon
+https://yolo66.x.yupoo.com/categories/1026227?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# OT Batch B9S
+https://yolo66.x.yupoo.com/categories/1095807?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+# OT Batch B27
+https://yolo66.x.yupoo.com/categories/1105443?isSubCate=true | seller=yolo66 | brand=Dior | category=SNEAKERS
+
+# --- Grounds (1) · https://yolo66.x.yupoo.com/categories/5349209
+# M Batch Moopie
+https://yolo66.x.yupoo.com/categories/1018786?isSubCate=true | seller=yolo66 | brand=Grounds | category=SNEAKERS
+
+# --- Hoka (30) · https://yolo66.x.yupoo.com/categories/4575971
+# GX2.0 Batch zip
+https://yolo66.x.yupoo.com/categories/754440?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GX2.0 Batch Bondi 8
+https://yolo66.x.yupoo.com/categories/755017?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GX2.0 Clifton 9
+https://yolo66.x.yupoo.com/categories/421740?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Clifton 9
+https://yolo66.x.yupoo.com/categories/611554?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/625392?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# EG Batch
+https://yolo66.x.yupoo.com/categories/644183?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# LZ Batch Clifton 9 Wide
+https://yolo66.x.yupoo.com/categories/805395?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# WZ Batch ONE9 10
+https://yolo66.x.yupoo.com/categories/820491?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# WZ Batch Mafate Speed 2
+https://yolo66.x.yupoo.com/categories/843807?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Stinson 7
+https://yolo66.x.yupoo.com/categories/847426?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GX Batch Mafate Speed 2
+https://yolo66.x.yupoo.com/categories/886932?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# EG Batch Challenger 8 Wide
+https://yolo66.x.yupoo.com/categories/887262?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GC Batch Infini Hike TC
+https://yolo66.x.yupoo.com/categories/919797?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Bondi 9
+https://yolo66.x.yupoo.com/categories/929601?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Arahi 8
+https://yolo66.x.yupoo.com/categories/935241?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Transport Hike GTX
+https://yolo66.x.yupoo.com/categories/935642?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Mafate X Hike
+https://yolo66.x.yupoo.com/categories/942299?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GX Batch Mafate X
+https://yolo66.x.yupoo.com/categories/943462?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Mafate X
+https://yolo66.x.yupoo.com/categories/948791?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Speedgoat 7
+https://yolo66.x.yupoo.com/categories/950892?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Ora Primo
+https://yolo66.x.yupoo.com/categories/978881?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# GX Batch Speedgoat 7
+https://yolo66.x.yupoo.com/categories/987187?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# XY Batch Hopara 2
+https://yolo66.x.yupoo.com/categories/995197?isSubCate=true | seller=yolo66 | brand=Hoka | category=SANDALS
+# BD Batch Clifton 11
+https://yolo66.x.yupoo.com/categories/1006640?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Clifton Pro
+https://yolo66.x.yupoo.com/categories/1026222?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# BD Batch Bondi 10
+https://yolo66.x.yupoo.com/categories/1065400?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# FG Batch Tor Summit
+https://yolo66.x.yupoo.com/categories/1069327?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# E Batch Stinson 7
+https://yolo66.x.yupoo.com/categories/1083324?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# E Batch Tor Summit
+https://yolo66.x.yupoo.com/categories/1086205?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+# OT Batch Stinson 8
+https://yolo66.x.yupoo.com/categories/1097861?isSubCate=true | seller=yolo66 | brand=Hoka | category=SNEAKERS
+
+# --- Mexico 66 (11) · https://yolo66.x.yupoo.com/categories/4512905
+# TOP Batch
+https://yolo66.x.yupoo.com/categories/404171?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# QC Batch
+https://yolo66.x.yupoo.com/categories/713608?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# EG Batch
+https://yolo66.x.yupoo.com/categories/798907?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# SC Batch
+https://yolo66.x.yupoo.com/categories/813215?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# SZ Batch
+https://yolo66.x.yupoo.com/categories/824845?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# WZ Batch
+https://yolo66.x.yupoo.com/categories/843804?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# BD Batch Mexico 66 Sabot
+https://yolo66.x.yupoo.com/categories/859578?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=MULES
+# BD Batch Mexico 66 Paraty
+https://yolo66.x.yupoo.com/categories/861663?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# PK Batch
+https://yolo66.x.yupoo.com/categories/999893?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# BD Batch Tokuten Chunk
+https://yolo66.x.yupoo.com/categories/1000530?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+# JD Batch Runspark
+https://yolo66.x.yupoo.com/categories/1002245?isSubCate=true | seller=yolo66 | brand=Onitsuka Tiger | category=SNEAKERS
+
+# --- ZC Batch NB (5) · https://yolo66.x.yupoo.com/categories/4615891
+# New Balance 993
+https://yolo66.x.yupoo.com/categories/411094?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# New Balance 992
+https://yolo66.x.yupoo.com/categories/411095?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# ZC Batch NB991
+https://yolo66.x.yupoo.com/categories/411096?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# NB2002
+https://yolo66.x.yupoo.com/categories/411097?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# New Balance 990
+https://yolo66.x.yupoo.com/categories/411098?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+
+# --- Norda (3) · https://yolo66.x.yupoo.com/categories/5116162
+# TOP Batch
+https://yolo66.x.yupoo.com/categories/773099?isSubCate=true | seller=yolo66 | brand=Norda | category=SNEAKERS
+# M Batch
+https://yolo66.x.yupoo.com/categories/875087?isSubCate=true | seller=yolo66 | brand=Norda | category=SNEAKERS
+# Z Batch
+https://yolo66.x.yupoo.com/categories/925999?isSubCate=true | seller=yolo66 | brand=Norda | category=SNEAKERS
+
+# --- NB1906 (3) · https://yolo66.x.yupoo.com/categories/4892150
+# TOP Batch NB1906
+https://yolo66.x.yupoo.com/categories/578921?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# M Batch 1906
+https://yolo66.x.yupoo.com/categories/578922?isSubCate=true | seller=yolo66 | brand=New Balance | category=SNEAKERS
+# TOP Batch 1906 loafer
+https://yolo66.x.yupoo.com/categories/603155?isSubCate=true | seller=yolo66 | brand=New Balance | category=LOAFERS
+
+# --- Nocta x Nike (5) · https://yolo66.x.yupoo.com/categories/4689458
+# EE Batch Nocta Hot Step 2 / Air Terra
+https://yolo66.x.yupoo.com/categories/479338?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# WM Batch Nocta
+https://yolo66.x.yupoo.com/categories/606737?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# BD Batch Nocta
+https://yolo66.x.yupoo.com/categories/669869?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# GOAT Batch Nocta
+https://yolo66.x.yupoo.com/categories/810762?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+# MAX Batch Nocta
+https://yolo66.x.yupoo.com/categories/876606?isSubCate=true | seller=yolo66 | brand=Nike | category=SNEAKERS
+
+# --- On Running (123) · https://yolo66.x.yupoo.com/categories/4512878
+# GC Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/629513?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch On x Loewe Cloudtilt
+https://yolo66.x.yupoo.com/categories/629205?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch On x Loewe Cloudtilt 2.0
+https://yolo66.x.yupoo.com/categories/629206?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloud X1
+https://yolo66.x.yupoo.com/categories/629155?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloud X3
+https://yolo66.x.yupoo.com/categories/629156?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloud X4
+https://yolo66.x.yupoo.com/categories/629153?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloud X5
+https://yolo66.x.yupoo.com/categories/629157?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudswift 4 AD
+https://yolo66.x.yupoo.com/categories/935996?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# EG Batch On
+https://yolo66.x.yupoo.com/categories/556934?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudmonster
+https://yolo66.x.yupoo.com/categories/629512?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudmonster 2
+https://yolo66.x.yupoo.com/categories/629694?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/935094?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XY Batch
+https://yolo66.x.yupoo.com/categories/651453?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch
+https://yolo66.x.yupoo.com/categories/659567?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# M Batch
+https://yolo66.x.yupoo.com/categories/684612?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch (2)
+https://yolo66.x.yupoo.com/categories/725030?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudboom Strike LS
+https://yolo66.x.yupoo.com/categories/745979?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch Cloudtilt Moon
+https://yolo66.x.yupoo.com/categories/749674?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch Cloudnova 2
+https://yolo66.x.yupoo.com/categories/749675?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch Cloudnova Form 2
+https://yolo66.x.yupoo.com/categories/749676?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch The Roger Adv Pro
+https://yolo66.x.yupoo.com/categories/749677?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch The Roger Pro Clay
+https://yolo66.x.yupoo.com/categories/749678?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KC Batch Cloudnova
+https://yolo66.x.yupoo.com/categories/749679?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KO Batch Cloudhorizon
+https://yolo66.x.yupoo.com/categories/755871?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KE Batch Cloudsolo
+https://yolo66.x.yupoo.com/categories/778008?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# EG Batch Cloudsolo
+https://yolo66.x.yupoo.com/categories/821130?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudhorizon
+https://yolo66.x.yupoo.com/categories/829434?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/835840?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch The Roger Adv Pro
+https://yolo66.x.yupoo.com/categories/837427?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudswift 4 AD
+https://yolo66.x.yupoo.com/categories/839601?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudtilt 2.0
+https://yolo66.x.yupoo.com/categories/841079?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TOP Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/842287?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/852666?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/860160?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloud 6
+https://yolo66.x.yupoo.com/categories/860169?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsurfer Max
+https://yolo66.x.yupoo.com/categories/863272?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# 5A Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/866958?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudzone
+https://yolo66.x.yupoo.com/categories/869874?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XY Batch The Roger Pro 2
+https://yolo66.x.yupoo.com/categories/878555?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# EG Batch Cloudboom Strike
+https://yolo66.x.yupoo.com/categories/887312?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# LW Batch Cloud 6
+https://yolo66.x.yupoo.com/categories/888241?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# EG Batch Cloudrock Low WP
+https://yolo66.x.yupoo.com/categories/890286?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# 5A Batch Cloudswift K-Tech 2
+https://yolo66.x.yupoo.com/categories/891872?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsurfer
+https://yolo66.x.yupoo.com/categories/897516?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/899969?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# EG Batch Cloudsurfer
+https://yolo66.x.yupoo.com/categories/901165?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch Cloudtilt Remix
+https://yolo66.x.yupoo.com/categories/903890?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudtilt Remix
+https://yolo66.x.yupoo.com/categories/904827?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudrunner
+https://yolo66.x.yupoo.com/categories/906226?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudtilt Remix
+https://yolo66.x.yupoo.com/categories/907051?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudmonster 2
+https://yolo66.x.yupoo.com/categories/908962?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudmonster 3 Hyper
+https://yolo66.x.yupoo.com/categories/911349?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/911947?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloud 6 Coast
+https://yolo66.x.yupoo.com/categories/914324?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudflyer 5
+https://yolo66.x.yupoo.com/categories/915304?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KO Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/916278?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KO Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/920964?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudmonster Void
+https://yolo66.x.yupoo.com/categories/923659?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudnova Moon
+https://yolo66.x.yupoo.com/categories/927472?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsurfer 3
+https://yolo66.x.yupoo.com/categories/927473?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudnova
+https://yolo66.x.yupoo.com/categories/927750?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch The Roger Pro
+https://yolo66.x.yupoo.com/categories/930335?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudflow 5
+https://yolo66.x.yupoo.com/categories/935060?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# 5A Batch Cloudtilt Moon
+https://yolo66.x.yupoo.com/categories/936253?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# 5A Batch Cloudswift K-Tech 1
+https://yolo66.x.yupoo.com/categories/936255?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch On x Loewe Cloudventure 2.0
+https://yolo66.x.yupoo.com/categories/936679?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudsurfer
+https://yolo66.x.yupoo.com/categories/936681?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudmonster Void
+https://yolo66.x.yupoo.com/categories/936684?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudzone
+https://yolo66.x.yupoo.com/categories/615602?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudnova
+https://yolo66.x.yupoo.com/categories/937056?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudboom Strike
+https://yolo66.x.yupoo.com/categories/937057?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudsurfer Max
+https://yolo66.x.yupoo.com/categories/936620?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KO Batch On x Loewe Cloudtilt
+https://yolo66.x.yupoo.com/categories/939121?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/939127?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudtilt Remix
+https://yolo66.x.yupoo.com/categories/960393?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GC Batch Cloudsurfer (2)
+https://yolo66.x.yupoo.com/categories/960807?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XY/PF Batch On x Loewe Cloudventure 2
+https://yolo66.x.yupoo.com/categories/961461?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch On x Loewe
+https://yolo66.x.yupoo.com/categories/964213?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/964878?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudnova Moon
+https://yolo66.x.yupoo.com/categories/965887?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudrunner 3
+https://yolo66.x.yupoo.com/categories/973112?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloud X4
+https://yolo66.x.yupoo.com/categories/985426?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# YH Batch Cloudleap
+https://yolo66.x.yupoo.com/categories/985877?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloudultra 3
+https://yolo66.x.yupoo.com/categories/987188?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# KO Batch Cloudswift
+https://yolo66.x.yupoo.com/categories/989219?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudsurfer Max
+https://yolo66.x.yupoo.com/categories/995299?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloud X4 AD
+https://yolo66.x.yupoo.com/categories/997782?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudstratus 3
+https://yolo66.x.yupoo.com/categories/997882?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloud X4
+https://yolo66.x.yupoo.com/categories/1000521?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# PK Batch On x Loewe Cloudsolo
+https://yolo66.x.yupoo.com/categories/1003452?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# RS Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/1005730?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# CP Batch Cloud X4
+https://yolo66.x.yupoo.com/categories/1006342?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloud 6 Geo
+https://yolo66.x.yupoo.com/categories/1015917?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/1020970?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# M Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/1020991?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsoma
+https://yolo66.x.yupoo.com/categories/1022236?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch The Roger Pro 3
+https://yolo66.x.yupoo.com/categories/1025629?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# S2 Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/1029172?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Cloudswift Amp
+https://yolo66.x.yupoo.com/categories/1030372?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsoma Moc
+https://yolo66.x.yupoo.com/categories/1031788?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# GX Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/1033743?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# WZ Batch Cloudtilt Remix
+https://yolo66.x.yupoo.com/categories/1039030?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudnova Rift
+https://yolo66.x.yupoo.com/categories/1042235?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloud 6
+https://yolo66.x.yupoo.com/categories/1042248?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# YO Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/1043185?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# RS Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/1044284?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch Cloudtilt
+https://yolo66.x.yupoo.com/categories/1045712?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudtilt Hi Loewe
+https://yolo66.x.yupoo.com/categories/1046515?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# SP Batch Cloud X5
+https://yolo66.x.yupoo.com/categories/1050234?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch Cloudtilt Arc
+https://yolo66.x.yupoo.com/categories/1053059?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch The Roger Pro 3
+https://yolo66.x.yupoo.com/categories/1059501?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch The Roger Pro
+https://yolo66.x.yupoo.com/categories/1060066?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# CP Batch Cloud X5
+https://yolo66.x.yupoo.com/categories/1060839?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TI Batch
+https://yolo66.x.yupoo.com/categories/1062551?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# BD Batch Cloudrock
+https://yolo66.x.yupoo.com/categories/1064269?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloudsoma Hike
+https://yolo66.x.yupoo.com/categories/1064521?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# XP Batch Cloud 6
+https://yolo66.x.yupoo.com/categories/1066934?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TOP Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/1068588?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TK Batch Cloudboom Strike 2
+https://yolo66.x.yupoo.com/categories/1069319?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# SP Batch Cloudmonster 3
+https://yolo66.x.yupoo.com/categories/1074381?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TOP Batch The Roger Pro 3
+https://yolo66.x.yupoo.com/categories/1077379?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# TOP Batch Cloud X5
+https://yolo66.x.yupoo.com/categories/1084589?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
+# OT Batch Cloudboom Strike 2
+https://yolo66.x.yupoo.com/categories/1100710?isSubCate=true | seller=yolo66 | brand=On | category=SNEAKERS
