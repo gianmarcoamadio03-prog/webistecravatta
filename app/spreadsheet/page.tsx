@@ -1,6 +1,7 @@
 // app/spreadsheet/page.tsx
 import SpreadsheetClient from "./SpreadsheetClient";
 import { getSpreadsheetPage } from "@/data/itemsFromSheet";
+import { viewsEnabled } from "@/src/lib/views";
 import { redirect } from "next/navigation";
 
 // FIX: era 60 — allineato con TTL cache (300s)
@@ -85,6 +86,7 @@ export default async function Page({
     const res = await getSpreadsheetPage(requestedPage, PAGE_SIZE, {
       q, seller, brand, category, order,
       seed: order === "random" ? shuffle : undefined,
+      sortByViews: viewsEnabled() && cleanStr(sp.sort) === "views",
     });
 
     const page = clamp(res.page, 1, res.totalPages);
@@ -99,6 +101,7 @@ export default async function Page({
           pageSize={PAGE_SIZE}
           facets={res.facets}
           initialFilters={{ q, seller, brand, category, order }}
+          viewsEnabled={viewsEnabled()}
         />
       </main>
     );

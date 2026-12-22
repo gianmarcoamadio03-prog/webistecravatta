@@ -6,6 +6,7 @@ import { google } from "googleapis";
 import fs from "node:fs/promises";
 import { Buffer } from "node:buffer";
 import { normalizeSlug } from "../src/lib/slug";
+import { getAllViewScores, viewKey } from "../src/lib/views";
 
 export type SheetItem = {
   rowNumber: number;
@@ -21,6 +22,15 @@ export type SheetItem = {
   source_price_cny: string;
   tags: string[];
   price_eur: number | null;
+  // Link agent scritti dallo scraper (colonne R, U, V, W) + link originale (X)
+  vigorbuy_url: string;
+  boonbuy_url: string;
+  usfans_url: string;
+  bbdbuy_url: string;
+  original_url: string;
+  yupoo_url: string;
+  /** Visualizzazioni (presente solo con l'ordinamento "Più visti"). */
+  views?: number;
 };
 
 export type Facets = {
@@ -283,13 +293,32 @@ function parseExtraImages(raw: string): string[] {
     .filter(isLikelyImageUrl);
 }
 
+// La colonna T può contenere anche i metadati prezzo scritti dallo scraper
+// (es. "CNY 191.25 | vigorbuy"): quelli non sono tag e vanno ignorati.
+const PRICE_META_RE = /^(?:CNY|USD|EUR)\s+\d/i;
+const PRICE_SOURCE_WORDS = new Set([
+  "vigorbuy", "usfans", "bbdbuy", "boonbuy", "album-title", "category-card", "dom-price", "album-body",
+  "1688-html", "1688-title", "1688-dom", "1688-body",
+]);
+
 function parseTags(raw: string): string[] {
   const s = (raw || "").trim();
   if (!s) return [];
   return s
     .split(/[\n\r,;|]+/g)
     .map((x) => x.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter((x) => !PRICE_META_RE.test(x) && !PRICE_SOURCE_WORDS.has(x.toLowerCase()));
+}
+
+function pickUrl(v: unknown, hostRe: RegExp): string {
+  const s = String(v ?? "").trim();
+  if (!/^https?:\/\//i.test(s)) return "";
+  try {
+    return hostRe.test(new URL(s).hostname.toLowerCase()) ? s : "";
+  } catch {
+    return "";
+  }
 }
 
 function uniqueKeepOrder(list: string[]) {
@@ -557,6 +586,14 @@ function parseRowFixed(
   const tagsRaw = String(row[19] ?? "").trim();
   const tags = uniqueKeepOrder(parseTags(tagsRaw));
 
+  // Colonne agent (vedi scraper): R VigorBuy, U BoonBuy, V USFans, W BBDBuy, X originale.
+  const vigorbuy_url = pickUrl(row[17], /(^|\.)vigorbuy\.(cc|com)$/);
+  const boonbuy_url  = pickUrl(row[20], /(^|\.)boonbuy\.(cc|com)$/);
+  const usfans_url   = pickUrl(row[21], /(^|\.)usfans\.com$/);
+  const bbdbuy_url   = pickUrl(row[22], /(^|\.)bbdbuy\.com$/);
+  const original_url = pickUrl(row[23], /./);
+  const yupoo_url    = pickUrl(row[16], /yupoo\.com$/);
+
   return {
     rowNumber,
     id,
@@ -571,6 +608,12 @@ function parseRowFixed(
     source_price_cny,
     tags,
     price_eur: priceEur,
+    vigorbuy_url,
+    boonbuy_url,
+    usfans_url,
+    bbdbuy_url,
+    original_url,
+    yupoo_url,
   };
 }
 
@@ -679,7 +722,7 @@ function filterRowNumbers(
 async function batchFetchRows(rowNumbers: number[]) {
   if (!rowNumbers.length) return new Map<number, string[]>();
   const { sheets, spreadsheetId, tab } = await getSheetsClient();
-  const ranges = rowNumbers.map((rn) => `${tab}!A${rn}:T${rn}`);
+  const ranges = rowNumbers.map((rn) => `${tab}!A${rn}:X${rn}`);
 
   const resp = await withBackoff(
     () => sheets.spreadsheets.values.batchGet({ spreadsheetId, ranges }),
@@ -689,11 +732,11 @@ async function batchFetchRows(rowNumbers: number[]) {
   const out = new Map<number, string[]>();
   for (const vr of resp.data.valueRanges || []) {
     const range = String(vr.range || "");
-    const m = range.match(/!A(\d+):T\1$/);
+    const m = range.match(/!A(\d+):X\1$/);
     const rowNumber = m ? Number(m[1]) : NaN;
     const rawRow = (vr.values?.[0] || []) as any[];
     const cells = Array.isArray(rawRow) ? rawRow.map((c) => String(c ?? "")) : [];
-    while (cells.length < 20) cells.push("");
+    while (cells.length < 24) cells.push("");
     if (Number.isFinite(rowNumber)) out.set(rowNumber, cells);
   }
   return out;
@@ -772,6 +815,8 @@ export async function getSpreadsheetPage(
     seller?: string;
     order?: "default" | "random";
     seed?: string;
+    /** Ordina per visualizzazioni (globale, su tutte le pagine). */
+    sortByViews?: boolean;
   }
 ): Promise<PageResult & { facets: Facets; order: "default" | "random" }> {
   const p  = Math.max(1, Math.floor(Number(page) || 1));
@@ -803,10 +848,23 @@ export async function getSpreadsheetPage(
     : meta.facets;
 
   const filteredRowNumbers = filterRowNumbers(meta.rows, { q, brand, category, seller });
-  const orderedRowNumbers =
+  let orderedRowNumbers =
     order === "default"
       ? filteredRowNumbers
       : getOrBuildShuffled(filterSeedKey, filteredRowNumbers);
+
+  // "Più visti": ordine globale per visualizzazioni (a parità, resta l'ordine del foglio).
+  let viewsByRow: Map<number, number> | null = null;
+  if (opts?.sortByViews) {
+    const scores = await getAllViewScores();
+    viewsByRow = new Map();
+    for (const r of meta.rows) {
+      const key = viewKey(slugify(r.slug) || slugify(r.title) || r.id);
+      viewsByRow.set(r.rowNumber, scores.get(key) ?? 0);
+    }
+    const vb = viewsByRow;
+    orderedRowNumbers = [...filteredRowNumbers].sort((a, b) => (vb.get(b) ?? 0) - (vb.get(a) ?? 0));
+  }
 
   const totalItems = orderedRowNumbers.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / ps));
@@ -815,7 +873,10 @@ export async function getSpreadsheetPage(
   const startIdx = (safePage - 1) * ps;
   const slice    = orderedRowNumbers.slice(startIdx, startIdx + ps);
 
-  const items = await fetchItemsByRowNumbers(slice, "list");
+  const itemsRaw = await fetchItemsByRowNumbers(slice, "list");
+  const items = viewsByRow
+    ? itemsRaw.map((it) => ({ ...it, views: viewsByRow!.get(it.rowNumber) ?? 0 }))
+    : itemsRaw;
 
   return {
     items,
@@ -886,6 +947,28 @@ export async function getItemBySlugOrId(slugOrId: string): Promise<SheetItem | n
 
   const items = await fetchItemsByRowNumbers([rowNumber], "full");
   return items[0] || null;
+}
+
+/* ---------------- related items (stesso seller) ---------------- */
+
+/**
+ * Fino a `limit` articoli dello stesso seller, escluso quello aperto.
+ * L'ordine è mescolato in modo stabile per articolo (stessa pagina = stessi suggerimenti).
+ */
+export async function getRelatedItems(
+  seller: string,
+  excludeRowNumber?: number | null,
+  limit = 6
+): Promise<SheetItem[]> {
+  const s = String(seller || "").trim();
+  if (!s) return [];
+  const meta = await getMeta();
+  const rowNumbers = meta.rows
+    .filter((r) => r.seller === s && r.rowNumber !== excludeRowNumber)
+    .map((r) => r.rowNumber);
+  if (!rowNumbers.length) return [];
+  const picked = getOrBuildShuffled(`related|${s}|${excludeRowNumber ?? ""}`, rowNumbers).slice(0, limit);
+  return fetchItemsByRowNumbers(picked, "list");
 }
 
 /* ---------------- safety API ---------------- */

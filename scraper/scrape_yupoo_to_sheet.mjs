@@ -48,7 +48,7 @@ dotenv.config({ path: path.join(PROJECT_ROOT, ".env.local") });
 // VERSION
 // =====================
 const VERSION =
-  "2026-10-07a | VigorBuy: header di sessione (client-id/token) + verifica link corto + token scaduto | Yupoo safe mode (1 worker) + serialized Restricted rescue + cooldown + photo cleanup";
+  "2026-12-19f | Multi-agent links U-X + prezzo base unico in S (agent: VigorBuy > USFans > BBDBuy, poi Yupoo) + --backfill-agents + --refresh-prices | 2026-10-18b | VigorBuy Taobao+Weidian: header di sessione (client-id/token) + verifica link corto + token scaduto | Yupoo safe mode (1 worker) + serialized Restricted rescue + cooldown + photo cleanup";
 
 // =====================
 // ENV HELPERS
@@ -153,6 +153,11 @@ const SCRAPER_USD_CNY_RATE = Math.max(0.1, envNum("SCRAPER_USD_CNY_RATE", 7.1, {
 const SCRAPER_PRICE_DEBUG = envBool("SCRAPER_PRICE_DEBUG", true);
 const SCRAPER_WRITE_PRICE_META = envBool("SCRAPER_WRITE_PRICE_META", true);
 
+// Prezzo base (colonna S):
+// - "agent" (default): prezzo reale dall'agent (VigorBuy > USFans > BBDBuy); se nessuno risponde, Yupoo.
+// - "yupoo": prezzo Yupoo; l'agent solo se Yupoo non ha prezzo.
+const SCRAPER_PRICE_PRIORITY = envStr("SCRAPER_PRICE_PRIORITY", "agent").toLowerCase() === "yupoo" ? "yupoo" : "agent";
+
 // =====================
 // CONFIG: VIGORBUY
 // =====================
@@ -178,12 +183,49 @@ const VIGORBUY_TOKEN = envStr("VIGORBUY_TOKEN");
 // inviteCode richiesti. Un link non verificato non viene scritto nel foglio.
 const VIGORBUY_VERIFY = envBool("VIGORBUY_VERIFY", true);
 
+// Prezzo da /vigorbuy_order/pub/get/goods/info (stessa firma dello shortener).
+const VIGORBUY_PRICE_ENABLED = envBool("VIGORBUY_PRICE_ENABLED", true);
+const VIGORBUY_GOODS_INFO_API = envStr("VIGORBUY_GOODS_INFO_API", "https://api.vigorbuy.com/vigorbuy_order/pub/get/goods/info");
+
 const VIGORBUY_TIMEOUT_MS = Math.max(3000, envNum("VIGORBUY_TIMEOUT_MS", 15000, { min: 3000 }));
 const VIGORBUY_RETRIES = Math.max(1, Math.floor(envNum("VIGORBUY_RETRIES", 3, { min: 1, max: 6 })));
 
 // Dopo N fallimenti consecutivi disattiviamo VigorBuy per il resto della run:
 // se l'API rifiuta tutto, insistere costa solo tempo.
 const VIGORBUY_BREAKER_THRESHOLD = Math.max(1, Math.floor(envNum("VIGORBUY_BREAKER_THRESHOLD", 10, { min: 1 })));
+
+// =====================
+// CONFIG: ALTRI AGENT (link costruiti direttamente, nessuna API)
+// =====================
+// Verificato a mano (2026-12-19):
+// - BoonBuy:  Weidian /product/2/{id}, Taobao /product/1/{id numerico}, ?inviteCode=
+// - BBDBuy:   /goods/WEIDIAN/{id}, /goods/TAOBAO/{id numerico}, ?inviteCode=
+// - USFans:   Weidian /product/3/{id}?ref=
+//             Taobao: ID cifrato ottenuto da POST /api/goods/short-link/parser
+//             {url} -> data.itemNo + data.channelType -> /product/{channelType}/{itemNo}
+const BOONBUY_ENABLED = envBool("BOONBUY_ENABLED", true);
+const BOONBUY_INVITE_CODE = envStr("BOONBUY_INVITE_CODE", "VSDK6222E");
+
+const BBDBUY_ENABLED = envBool("BBDBUY_ENABLED", true);
+const BBDBUY_INVITE_CODE = envStr("BBDBUY_INVITE_CODE", "hmFvDt");
+
+// Prezzo BBDBuy: POST /api/product/search/id con header X-Currency (CNY = prezzo in yuan).
+const BBDBUY_PRICE_ENABLED = envBool("BBDBUY_PRICE_ENABLED", true);
+const BBDBUY_PRODUCT_API = envStr("BBDBUY_PRODUCT_API", "https://www.bbdbuy.com/api/product/search/id");
+const BBDBUY_CURRENCY = envStr("BBDBUY_CURRENCY", "CNY");
+const BBDBUY_TIMEOUT_MS = Math.max(3000, envNum("BBDBUY_TIMEOUT_MS", 15000, { min: 3000 }));
+
+const USFANS_ENABLED = envBool("USFANS_ENABLED", true);
+const USFANS_REF = envStr("USFANS_REF", "R9K9XG");
+const USFANS_PARSER_API = envStr("USFANS_PARSER_API", "https://usfans.com/api/goods/short-link/parser");
+// Opzionale: token "Bearer" del sito, SOLO in .env.local. Si prova prima senza.
+const USFANS_TOKEN = envStr("USFANS_TOKEN");
+const USFANS_TIMEOUT_MS = Math.max(3000, envNum("USFANS_TIMEOUT_MS", 15000, { min: 3000 }));
+const USFANS_RETRIES = Math.max(1, Math.floor(envNum("USFANS_RETRIES", 3, { min: 1, max: 6 })));
+// Prezzo dall'API USFans /api/goods/info (Weidian senza login, Taobao con USFANS_TOKEN).
+const USFANS_PRICE_ENABLED = envBool("USFANS_PRICE_ENABLED", true);
+const USFANS_INFO_API = envStr("USFANS_INFO_API", "https://usfans.com/api/goods/info");
+const USFANS_BREAKER_THRESHOLD = Math.max(1, Math.floor(envNum("USFANS_BREAKER_THRESHOLD", 10, { min: 1 })));
 
 // =====================
 // CONFIG: AI DETECT
@@ -230,12 +272,16 @@ const COL = {
   BUY_URL: 17,       // R  (VigorBuy per Weidian, altrimenti source originale)
   PRICE_CNY: 18,     // S
   PRICE_META: 19,    // T  (es. "USD 32 @7.10" oppure "CNY 208")
+  BOONBUY_URL: 20,   // U
+  USFANS_URL: 21,    // V
+  BBDBUY_URL: 22,    // W
+  ORIGINAL_URL: 23,  // X  (link Weidian/Taobao/1688 originale, prima della conversione agent)
 };
 
 const IMG_COLS = [COL.IMG1, COL.IMG2, COL.IMG3, COL.IMG4, COL.IMG5, COL.IMG6, COL.IMG7, COL.IMG8];
-const ROW_LEN = 20;
+const ROW_LEN = 24;
 const SHEET_FIRST_COL = "A";
-const SHEET_LAST_COL = "T";
+const SHEET_LAST_COL = "X";
 
 // =====================
 // VALIDAZIONI DI AVVIO
@@ -296,6 +342,12 @@ console.log(
         VIGORBUY_TOKEN ? `…${VIGORBUY_TOKEN.slice(-4)}` : "MANCANTE"
       } | verify=${VIGORBUY_VERIFY ? "ON" : "OFF"}`
     : "OFF"
+);
+console.log(
+  "🔗 AGENT:",
+  `BoonBuy=${BOONBUY_ENABLED ? BOONBUY_INVITE_CODE : "OFF"}`,
+  `| USFans=${USFANS_ENABLED ? `${USFANS_REF} (token=${USFANS_TOKEN ? "ok" : "nessuno"})` : "OFF"}`,
+  `| BBDBuy=${BBDBUY_ENABLED ? BBDBUY_INVITE_CODE : "OFF"}`
 );
 if (VIGORBUY_ENABLED && (!VIGORBUY_CLIENT_ID || !VIGORBUY_TOKEN)) {
   console.log("⚠️ VIGORBUY: VIGORBUY_CLIENT_ID / VIGORBUY_TOKEN mancanti in .env.local: lo shortener potrebbe rifiutare le richieste.");
@@ -793,7 +845,13 @@ function isTaobaoItemUrl(url) {
 function canonicalizeTaobaoItemUrl(url) {
   const id = extractTaobaoItemId(url);
   if (!id) return url;
-  return `https://item.taobao.com/item.htm?id=${id}`;
+  // VigorBuy puo usare il mi_id di Taobao come identificativo interno.
+  // Conserviamolo, quando presente, senza portare con noi parametri di tracking.
+  let miId = "";
+  try { miId = new URL(url).searchParams.get("mi_id") || ""; } catch {}
+  const out = new URL(`https://item.taobao.com/item.htm?id=${encodeURIComponent(id)}`);
+  if (miId) out.searchParams.set("mi_id", miId);
+  return out.toString();
 }
 
 function isShortRedirectUrl(url) {
@@ -1887,8 +1945,9 @@ function choosePriceInfo(sources) {
  */
 function buildPriceMeta(info) {
   if (!SCRAPER_WRITE_PRICE_META || !info) return "";
-  if (info.currency === "CNY") return `CNY ${info.amount}`;
-  return `${info.currency} ${info.amount} @${info.rate}`;
+  const src = info.source ? ` | ${info.source}` : "";
+  if (info.currency === "CNY") return `CNY ${info.amount}${src}`;
+  return `${info.currency} ${info.amount} @${info.rate}${src}`;
 }
 
 function logPriceResult(itemUrl, info) {
@@ -2264,6 +2323,8 @@ function buildSheetRow({
   sourceUrl = "",
   buyUrl = "",
   priceInfo = null,
+  agentLinks = null,
+  originalUrl = "",
 }) {
   const row = new Array(ROW_LEN).fill("");
 
@@ -2285,6 +2346,10 @@ function buildSheetRow({
   row[COL.BUY_URL] = String(buyUrl || "");
   row[COL.PRICE_CNY] = priceInfo?.cny ? String(priceInfo.cny) : "";
   row[COL.PRICE_META] = buildPriceMeta(priceInfo);
+  row[COL.BOONBUY_URL] = String(agentLinks?.boonbuy || "");
+  row[COL.USFANS_URL] = String(agentLinks?.usfans || "");
+  row[COL.BBDBUY_URL] = String(agentLinks?.bbdbuy || "");
+  row[COL.ORIGINAL_URL] = String(originalUrl || "");
 
   return row;
 }
@@ -2631,12 +2696,28 @@ const vigorbuyStats = {
   firstError: "",
 };
 
-function buildVigorBuyLongUrlFromWeidian(url) {
-  const itemId = extractWeidianItemId(url);
-  if (!itemId) return "";
+function getVigorBuyProductInfo(url) {
+  const weidianId = extractWeidianItemId(url);
+  if (weidianId) return { itemId: weidianId, platform: "weidian", productType: 2 };
+  const taobaoId = extractTaobaoItemId(url);
+  if (taobaoId) {
+    let miId = "";
+    try { miId = new URL(url).searchParams.get("mi_id") || ""; } catch {}
+    // Preferiamo mi_id solo se gia fornito dal link Taobao reale.
+    // Non va mai inventato a partire dall'ID numerico.
+    const itemId = miId || taobaoId;
+    return { itemId, taobaoId, platform: "taobao", productType: 1 };
+  }
+  return null;
+}
+
+function buildVigorBuyLongUrl(url) {
+  const info = getVigorBuyProductInfo(url);
+  if (!info) return "";
+  const { itemId, productType } = info;
 
   return (
-    `https://vigorbuy.com/product/2/${itemId}` +
+    `https://vigorbuy.com/product/${productType}/${itemId}` +
     `?utm_source=website` +
     `&utm_medium=share` +
     `&utm_campaign=product_details` +
@@ -2715,7 +2796,7 @@ function findVigorBuyProductUrl(candidate, baseUrl, depth = 0) {
  * nostro inviteCode. Ritorna l'URL prodotto trovato, altrimenti lancia.
  * Legge solo l'header Location: non apre la pagina VigorBuy.
  */
-async function verifyVigorBuyShortUrl(shortUrl, itemId) {
+async function verifyVigorBuyShortUrl(shortUrl, itemId, productType) {
   let current = shortUrl;
 
   for (let hop = 0; hop < 4; hop++) {
@@ -2763,7 +2844,7 @@ async function verifyVigorBuyShortUrl(shortUrl, itemId) {
     const product = findVigorBuyProductUrl(next.href, current);
 
     if (product) {
-      const expectedPath = `/product/2/${itemId}`;
+      const expectedPath = `/product/${productType}/${itemId}`;
       const gotPath = product.pathname.replace(/\/+$/, "");
 
       if (gotPath !== expectedPath) {
@@ -2932,20 +3013,21 @@ function disableVigorBuyForAuth(reason) {
   console.log("   VigorBuy disattivato per questa run: i link Weidian originali restano nel foglio.");
 }
 
-async function createVigorBuyShortUrl(weidianUrl) {
+async function createVigorBuyShortUrl(sourceUrl) {
   if (!VIGORBUY_ENABLED || vigorbuyStats.disabled) return "";
 
-  const itemId = extractWeidianItemId(weidianUrl);
-  if (!itemId) return "";
+  const info = getVigorBuyProductInfo(sourceUrl);
+  if (!info) return "";
+  const { itemId, productType, platform } = info;
 
-  const cacheKey = `${itemId}||${VIGORBUY_INVITE_CODE}`;
+  const cacheKey = `${productType}||${itemId}||${VIGORBUY_INVITE_CODE}`;
   const cached = _vigorbuyShortCache.get(cacheKey);
   if (cached) {
     vigorbuyStats.cacheHit += 1;
     return cached;
   }
 
-  const longUrl = buildVigorBuyLongUrlFromWeidian(weidianUrl);
+  const longUrl = buildVigorBuyLongUrl(sourceUrl);
   if (!longUrl) return "";
 
   let lastError = null;
@@ -2959,13 +3041,13 @@ async function createVigorBuyShortUrl(weidianUrl) {
       if (!createdShortUrl) createdShortUrl = await requestVigorBuyShortUrl(longUrl);
 
       // Solo un link verificato entra in cache e nel foglio.
-      if (VIGORBUY_VERIFY) await verifyVigorBuyShortUrl(createdShortUrl, itemId);
+      if (VIGORBUY_VERIFY) await verifyVigorBuyShortUrl(createdShortUrl, itemId, productType);
 
       _vigorbuyShortCache.set(cacheKey, createdShortUrl);
       vigorbuyStats.ok += 1;
       vigorbuyStats.consecutiveFails = 0;
 
-      console.log(`🔗 VigorBuy ${itemId} -> ${createdShortUrl}${VIGORBUY_VERIFY ? " (verificato)" : ""}`);
+      console.log(`🔗 VigorBuy ${platform} ${itemId} -> ${createdShortUrl}${VIGORBUY_VERIFY ? " (verificato)" : ""}`);
       return createdShortUrl;
     } catch (err) {
       lastError = err;
@@ -2983,7 +3065,7 @@ async function createVigorBuyShortUrl(weidianUrl) {
   if (!vigorbuyStats.firstError) vigorbuyStats.firstError = reason;
 
   // Prima l'errore vero dell'item, poi (eventualmente) il messaggio del breaker.
-  console.log(`⚠️ VigorBuy conversion failed item=${itemId}; mantengo Weidian originale. -> ${reason}`);
+  console.log(`⚠️ VigorBuy conversion failed platform=${platform} item=${itemId}; mantengo link originale. -> ${reason}`);
 
   if (lastError?.vigorbuyAuth) {
     disableVigorBuyForAuth(reason);
@@ -2998,17 +3080,518 @@ async function convertExternalSourceToVigorBuy(sourceUrl) {
   const source = String(sourceUrl || "").trim();
   if (!source) return "";
 
-  // La formula /product/2/{itemID} è verificata solo per Weidian.
-  // Taobao e 1688 restano invariati.
-  if (!extractWeidianItemId(source)) {
+  // Weidian /product/2/{id}; Taobao /product/1/{id}; 1688 resta invariato.
+  if (!getVigorBuyProductInfo(source)) {
     vigorbuyStats.skippedNonWeidian += 1;
     return source;
   }
 
   const shortUrl = await createVigorBuyShortUrl(source);
 
-  // Se lo shortener fallisce non perdiamo il prodotto: resta il link Weidian.
+  // Se lo shortener fallisce non perdiamo il prodotto: resta il link originale.
   return shortUrl || source;
+}
+
+// =====================
+// ALTRI AGENT: BoonBuy / USFans / BBDBuy
+// =====================
+const agentStats = {
+  boonbuy: 0,
+  usfans: 0,
+  bbdbuy: 0,
+  usfansParserOk: 0,
+  usfansParserCache: 0,
+  usfansParserFail: 0,
+  usfansConsecutiveFails: 0,
+  usfansDisabled: false,
+  usfansFirstError: "",
+  priceUsfansOk: 0,
+  priceUsfansEmpty: 0,
+  priceUsfansFail: 0,
+  priceUsfansTaobaoAuth: false,
+  priceVigorOk: 0,
+  priceVigorEmpty: 0,
+  priceVigorFail: 0,
+  priceVigorFirstError: "",
+  priceBbdOk: 0,
+  priceBbdEmpty: 0,
+  priceBbdFail: 0,
+  priceBbdFirstError: "",
+};
+
+/**
+ * Per Taobao usiamo sempre l'ID numerico (?id=), mai il mi_id: il mi_id è
+ * cifrato in modo diverso per ogni agente, mentre l'ID numerico funziona su
+ * BoonBuy e BBDBuy (testato).
+ */
+function getAgentSourceInfo(url) {
+  const weidianId = extractWeidianItemId(url);
+  if (weidianId) return { platform: "weidian", id: weidianId };
+  const taobaoId = extractTaobaoItemId(url);
+  if (taobaoId && /^\d+$/.test(taobaoId)) return { platform: "taobao", id: taobaoId };
+  return null;
+}
+
+function buildBoonBuyUrl(info) {
+  if (!BOONBUY_ENABLED || !info) return "";
+  const type = info.platform === "weidian" ? 2 : 1;
+  return `https://boonbuy.com/product/${type}/${info.id}?inviteCode=${encodeURIComponent(BOONBUY_INVITE_CODE)}`;
+}
+
+function usFansError(message, { retryable = true, auth = false } = {}) {
+  const err = new Error(message);
+  err.usfansRetryable = retryable;
+  err.usfansAuth = auth;
+  return err;
+}
+
+/**
+ * Una chiamata al parser USFans: stesso payload del sito ({url}).
+ * Ritorna { itemNo, channelType } oppure lancia.
+ */
+async function requestUsFansParser(taobaoUrl) {
+  const headers = {
+    accept: "application/json, text/plain, */*",
+    "accept-language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+    "cache-control": "no-cache",
+    "content-type": "application/json",
+    currency: "EUR",
+    language: "en_US",
+    origin: "https://usfans.com",
+    pragma: "no-cache",
+    referer: "https://usfans.com/",
+    timezone: "Europe/Rome",
+    "user-agent": REAL_UA,
+    "x-real-host": "usfans.com",
+  };
+  if (USFANS_TOKEN) {
+    headers.authorization = /^bearer\s/i.test(USFANS_TOKEN) ? USFANS_TOKEN : `Bearer ${USFANS_TOKEN}`;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), USFANS_TIMEOUT_MS);
+
+  let status = 0;
+  let raw = "";
+  try {
+    const response = await fetch(USFANS_PARSER_API, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ url: taobaoUrl }),
+      signal: controller.signal,
+    });
+    status = response.status;
+    raw = await response.text();
+  } catch (err) {
+    if (err?.name === "AbortError") throw usFansError(`USFans timeout dopo ${USFANS_TIMEOUT_MS}ms`);
+    throw usFansError(`USFans rete: ${firstLine(err?.message || err)}`);
+  } finally {
+    clearTimeout(timer);
+  }
+
+  let data = null;
+  try {
+    data = JSON.parse(raw);
+  } catch {}
+  const isObj = !!data && typeof data === "object";
+  const msg = isObj ? String(data.msg || data.message || "").trim() : "";
+  const code = isObj ? Number(data.code) : NaN;
+
+  if (!isObj) {
+    const antiBot = /cloudflare|cf-ray|just a moment|attention required|captcha/i.test(raw);
+    throw usFansError(
+      antiBot ? `USFans bloccato da protezione anti-bot (HTTP ${status})` : `USFans risposta non JSON (HTTP ${status})`
+    );
+  }
+
+  if (status === 401 || status === 403 || code === 401 || code === 403 || /token|login|unauthori|expired|登录|未授权/i.test(msg)) {
+    throw usFansError(`USFANS_AUTH: serve/aggiorna USFANS_TOKEN in .env.local (HTTP ${status} code=${data.code} msg=${msg.slice(0, 100)})`, {
+      retryable: false,
+      auth: true,
+    });
+  }
+
+  const itemNo = String(data?.data?.itemNo || "").trim();
+  const channelType = Number(data?.data?.channelType);
+
+  if (status < 200 || status >= 300 || code !== 200 || data.success === false) {
+    throw usFansError(`USFans parser HTTP ${status} code=${data.code} msg=${msg.slice(0, 120)}`);
+  }
+  if (!/^[A-Za-z0-9_-]{8,200}$/.test(itemNo) || !Number.isInteger(channelType) || channelType <= 0) {
+    // Risposta valida ma senza prodotto: ritentare non cambia nulla.
+    throw usFansError(`USFans parser: itemNo/channelType non validi (${itemNo.slice(0, 40)} / ${data?.data?.channelType})`, {
+      retryable: false,
+    });
+  }
+
+  return { itemNo, channelType };
+}
+
+function noteUsFansFailure(reason, { auth = false } = {}) {
+  agentStats.usfansParserFail += 1;
+  if (!agentStats.usfansFirstError) agentStats.usfansFirstError = reason;
+
+  if (auth) {
+    agentStats.usfansDisabled = true;
+    console.log("🚨 USFANS: il parser chiede autenticazione.");
+    console.log("   Aggiungi USFANS_TOKEN in .env.local (valore dopo 'Bearer ' dell'header authorization).");
+    console.log(`   Dettaglio: ${reason}`);
+    console.log("   USFans Taobao disattivato per questa run: colonna V vuota per Taobao.");
+    return;
+  }
+
+  agentStats.usfansConsecutiveFails += 1;
+  if (!agentStats.usfansDisabled && agentStats.usfansConsecutiveFails >= USFANS_BREAKER_THRESHOLD) {
+    agentStats.usfansDisabled = true;
+    console.log(
+      `🔌 USFans Taobao disattivato per questa run dopo ${agentStats.usfansConsecutiveFails} fallimenti consecutivi. Primo errore: ${agentStats.usfansFirstError}`
+    );
+  }
+}
+
+/**
+ * Taobao -> ID cifrato USFans. Il risultato va nella cache persistente
+ * (stesso file JSONL della cache AI), così ogni prodotto si converte una volta sola.
+ */
+async function resolveUsFansTaobao(taobaoId) {
+  const cacheKey = `usfans::taobao::${taobaoId}`;
+  const cached = String(getAiCache(cacheKey) || "");
+  if (cached) {
+    const [ct, ...rest] = cached.split("/");
+    const itemNo = rest.join("/");
+    if (Number(ct) > 0 && itemNo) {
+      agentStats.usfansParserCache += 1;
+      return { channelType: Number(ct), itemNo };
+    }
+  }
+
+  if (agentStats.usfansDisabled) return null;
+
+  const taobaoUrl = `https://item.taobao.com/item.htm?id=${taobaoId}`;
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= USFANS_RETRIES; attempt++) {
+    try {
+      const res = await hostGate.run("usfans.com", () => requestUsFansParser(taobaoUrl));
+      setAiCache(cacheKey, `${res.channelType}/${res.itemNo}`);
+      agentStats.usfansParserOk += 1;
+      agentStats.usfansConsecutiveFails = 0;
+      console.log(`🔗 USFans taobao ${taobaoId} -> ${res.channelType}/${res.itemNo}`);
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (err?.usfansRetryable === false) break;
+      if (attempt < USFANS_RETRIES) await sleep(Math.min(8000, 700 * Math.pow(2, attempt - 1)));
+    }
+  }
+
+  const reason = firstLine(lastError?.message || lastError || "unknown");
+  console.log(`⚠️ USFans conversion failed taobao=${taobaoId}; colonna V vuota. -> ${reason}`);
+  noteUsFansFailure(reason, { auth: !!lastError?.usfansAuth });
+  return null;
+}
+
+/** Ritorna { channel, goodsId } come li usa USFans, oppure null. */
+async function resolveUsFansTarget(info) {
+  if (!USFANS_ENABLED || !info) return null;
+  if (info.platform === "weidian") return { channel: 3, goodsId: info.id };
+  const res = await resolveUsFansTaobao(info.id);
+  return res ? { channel: res.channelType, goodsId: res.itemNo } : null;
+}
+
+function buildUsFansUrlFromTarget(target) {
+  if (!target) return "";
+  return `https://usfans.com/product/${target.channel}/${encodeURIComponent(target.goodsId)}?ref=${encodeURIComponent(USFANS_REF)}`;
+}
+
+/**
+ * Prezzo minimo in CNY da USFans (/api/goods/info).
+ * Usa discountPrice se presente, altrimenti price, su tutte le varianti (skuList).
+ * Ritorna un numero, oppure null se non disponibile.
+ */
+async function fetchUsFansPrice(target) {
+  if (!USFANS_PRICE_ENABLED || !target) return null;
+
+  const isTaobao = Number(target.channel) !== 3;
+  if (isTaobao && agentStats.priceUsfansTaobaoAuth) return null;
+
+  const url =
+    `${USFANS_INFO_API}?channel=${encodeURIComponent(target.channel)}` +
+    `&goodsId=${encodeURIComponent(target.goodsId)}&refresh=false&queryDelivery=false&activityId=`;
+
+  const headers = {
+    accept: "application/json, text/plain, */*",
+    "accept-language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+    currency: "EUR",
+    language: "en_US",
+    referer: "https://usfans.com/",
+    timezone: "Europe/Rome",
+    "user-agent": REAL_UA,
+    "x-real-host": "usfans.com",
+  };
+  if (USFANS_TOKEN) headers.authorization = /^bearer\s/i.test(USFANS_TOKEN) ? USFANS_TOKEN : `Bearer ${USFANS_TOKEN}`;
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), USFANS_TIMEOUT_MS);
+    try {
+      const response = await hostGate.run("usfans.com", () => fetch(url, { headers, signal: controller.signal }));
+      const raw = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(raw);
+      } catch {}
+
+      if (Number(data?.code) === 401 || response.status === 401) {
+        if (isTaobao) {
+          agentStats.priceUsfansTaobaoAuth = true;
+          console.log("⚠️ USFans prezzo Taobao: serve il login. Aggiungi USFANS_TOKEN in .env.local per avere i prezzi Taobao (Weidian continua a funzionare).");
+        }
+        agentStats.priceUsfansFail += 1;
+        return null;
+      }
+
+      if (!data || Number(data.code) !== 200 || !data.data) throw new Error(`HTTP ${response.status} code=${data?.code}`);
+
+      const d = data.data;
+      const prices = [];
+      for (const sku of Array.isArray(d.skuList) ? d.skuList : []) {
+        const p = Number(sku?.discountPrice ?? sku?.price);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+      if (!prices.length) {
+        const p = Number(d.price);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+
+      if (!prices.length) {
+        agentStats.priceUsfansEmpty += 1;
+        return null;
+      }
+
+      agentStats.priceUsfansOk += 1;
+      return roundPrice(Math.min(...prices));
+    } catch (e) {
+      if (attempt === 2) {
+        agentStats.priceUsfansFail += 1;
+        console.log(`⚠️ USFans prezzo fallito (${target.channel}/${String(target.goodsId).slice(0, 20)}): ${firstLine(e?.message || e)}`);
+        return null;
+      }
+      await sleep(800);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+/**
+ * Prezzo minimo in CNY da VigorBuy (/pub/get/goods/info).
+ * Body come il sito: { channel, offerId, taobaoToken: "" }.
+ * channel/offerId = gli stessi usati per il link VigorBuy (Weidian 2, Taobao 1).
+ */
+async function fetchVigorBuyPrice(sourceUrl) {
+  if (!VIGORBUY_PRICE_ENABLED || !sourceUrl) return null;
+  const info = getVigorBuyProductInfo(sourceUrl);
+  if (!info) return null;
+
+  const body = JSON.stringify({ channel: info.productType, offerId: String(info.itemId), taobaoToken: "" });
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const nonce = randomUUID().toLowerCase();
+    const headers = {
+      accept: "application/json",
+      "accept-language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+      "content-type": "application/json",
+      language: "en",
+      origin: "https://vigorbuy.com",
+      referer: "https://vigorbuy.com/",
+      timezone: "Europe/Rome",
+      "user-agent": REAL_UA,
+      "x-nonce": nonce,
+      "x-platform": "web",
+      "x-signature": buildVigorBuySignature(nonce),
+      "x-version": VIGORBUY_SIGN_VERSION,
+    };
+    if (VIGORBUY_CLIENT_ID) headers["x-client-id"] = VIGORBUY_CLIENT_ID;
+    if (VIGORBUY_TOKEN) headers["x-token"] = VIGORBUY_TOKEN;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), VIGORBUY_TIMEOUT_MS);
+    try {
+      const response = await hostGate.run("api.vigorbuy.com", () =>
+        fetch(VIGORBUY_GOODS_INFO_API, { method: "POST", headers, body, signal: controller.signal })
+      );
+      const raw = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(raw);
+      } catch {}
+
+      if (!data || typeof data !== "object") throw new Error(`risposta non JSON (HTTP ${response.status})`);
+      if (Number(data.code) !== 0 || !data.data) {
+        throw new Error(`HTTP ${response.status} code=${data.code} msg=${String(data.msg || "").slice(0, 100)}`);
+      }
+
+      const d = data.data;
+      const prices = [];
+      for (const sku of Array.isArray(d.skus) ? d.skus : []) {
+        const p = Number(sku?.price ?? sku?.orginalPrice);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+      if (!prices.length) {
+        const p = Number(d.beginPrice ?? d.originalPrice);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+
+      if (!prices.length) {
+        agentStats.priceVigorEmpty += 1;
+        return null;
+      }
+      agentStats.priceVigorOk += 1;
+      return roundPrice(Math.min(...prices));
+    } catch (e) {
+      if (attempt === 2) {
+        const reason = firstLine(e?.name === "AbortError" ? `timeout ${VIGORBUY_TIMEOUT_MS}ms` : e?.message || e);
+        agentStats.priceVigorFail += 1;
+        if (!agentStats.priceVigorFirstError) agentStats.priceVigorFirstError = reason;
+        console.log(`⚠️ VigorBuy prezzo fallito (${info.platform} ${String(info.itemId).slice(0, 24)}): ${reason}`);
+        return null;
+      }
+      await sleep(800);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+/**
+ * Prezzo minimo da BBDBuy. Body come il sito: { source: "WEIDIAN"|"TAOBAO", sourceProductId }.
+ * La valuta della risposta segue l'header X-Currency: chiediamo CNY.
+ */
+async function fetchBbdBuyPrice(sourceUrl) {
+  if (!BBDBUY_PRICE_ENABLED || !sourceUrl) return null;
+  const info = getAgentSourceInfo(sourceUrl);
+  if (!info) return null;
+
+  const source = info.platform === "weidian" ? "WEIDIAN" : "TAOBAO";
+  const body = JSON.stringify({ source, sourceProductId: String(info.id) });
+  const headers = {
+    accept: "application/json, text/plain, */*",
+    "accept-language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json",
+    origin: "https://www.bbdbuy.com",
+    referer: `https://www.bbdbuy.com/goods/${source}/${info.id}`,
+    "user-agent": REAL_UA,
+    "x-currency": BBDBUY_CURRENCY,
+    "x-endpoint": "PC",
+    "x-language": "en",
+    "x-timezone": "Asia/Shanghai",
+  };
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), BBDBUY_TIMEOUT_MS);
+    try {
+      const response = await hostGate.run("www.bbdbuy.com", () =>
+        fetch(BBDBUY_PRODUCT_API, { method: "POST", headers, body, signal: controller.signal })
+      );
+      const raw = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(raw);
+      } catch {}
+
+      if (!data || typeof data !== "object") throw new Error(`risposta non JSON (HTTP ${response.status})`);
+      if (Number(data.code) !== 200 || data.success === false || !data.data) {
+        throw new Error(`HTTP ${response.status} code=${data.code} msg=${String(data.msg || "").slice(0, 100)}`);
+      }
+
+      const pi = data.data.productInfo || {};
+      const prices = [];
+      for (const sku of Array.isArray(pi.skuList) ? pi.skuList : []) {
+        const p = Number(sku?.price);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+      if (!prices.length) {
+        const p = Number(pi.price);
+        if (Number.isFinite(p) && p > 0) prices.push(p);
+      }
+
+      if (!prices.length) {
+        agentStats.priceBbdEmpty += 1;
+        return null;
+      }
+      agentStats.priceBbdOk += 1;
+      return roundPrice(Math.min(...prices));
+    } catch (e) {
+      if (attempt === 2) {
+        const reason = firstLine(e?.name === "AbortError" ? `timeout ${BBDBUY_TIMEOUT_MS}ms` : e?.message || e);
+        agentStats.priceBbdFail += 1;
+        if (!agentStats.priceBbdFirstError) agentStats.priceBbdFirstError = reason;
+        console.log(`⚠️ BBDBuy prezzo fallito (${source} ${info.id}): ${reason}`);
+        return null;
+      }
+      await sleep(800);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+/**
+ * Prezzo base dall'agent: prova VigorBuy, poi USFans, poi BBDBuy e si ferma
+ * al primo che risponde (di solito una sola chiamata per prodotto).
+ * Ritorna { cny, source } oppure null.
+ */
+async function fetchAgentBasePrice(agentLinks) {
+  const src = agentLinks?.sourceUrl || "";
+  if (!src) return null;
+
+  const tries = [
+    ["vigorbuy", () => fetchVigorBuyPrice(src)],
+    ["usfans", () => fetchUsFansPrice(agentLinks?.usfansTarget || null)],
+    ["bbdbuy", () => fetchBbdBuyPrice(src)],
+  ];
+
+  for (const [source, fn] of tries) {
+    const v = await fn();
+    if (v && v > 0) return { cny: v, source };
+  }
+  return null;
+}
+
+function agentPriceToInfo(p) {
+  return p ? { amount: p.cny, currency: "CNY", cny: p.cny, rate: 1, raw: "", source: p.source } : null;
+}
+
+/** Sceglie il prezzo base fra Yupoo e agent secondo SCRAPER_PRICE_PRIORITY. */
+function chooseBasePrice(yupooInfo, agentPrice) {
+  const agentInfo = agentPriceToInfo(agentPrice);
+  if (SCRAPER_PRICE_PRIORITY === "yupoo") return yupooInfo || agentInfo;
+  return agentInfo || yupooInfo;
+}
+
+function buildBbdBuyUrl(info) {
+  if (!BBDBUY_ENABLED || !info) return "";
+  const channel = info.platform === "weidian" ? "WEIDIAN" : "TAOBAO";
+  return `https://link.bbdbuy.com/goods/${channel}/${info.id}?inviteCode=${encodeURIComponent(BBDBUY_INVITE_CODE)}`;
+}
+
+async function buildAgentLinks(sourceUrl) {
+  const info = getAgentSourceInfo(String(sourceUrl || "").trim());
+  const usfansTarget = await resolveUsFansTarget(info);
+  const links = {
+    boonbuy: buildBoonBuyUrl(info),
+    usfans: buildUsFansUrlFromTarget(usfansTarget),
+    bbdbuy: buildBbdBuyUrl(info),
+    usfansTarget,
+    sourceUrl: String(sourceUrl || "").trim(),
+  };
+  for (const k of ["boonbuy", "usfans", "bbdbuy"]) if (links[k]) agentStats[k] += 1;
+  return links;
 }
 
 // =====================
@@ -3037,8 +3620,8 @@ function detectSourcePlatform(url) {
 }
 
 /**
- * AUTO preferisce Weidian: è l'unica piattaforma che VigorBuy converte,
- * quindi è quella che genera commissione.
+ * AUTO mantiene la priorità esistente Weidian > Taobao > 1688.
+ * Weidian e Taobao vengono ora entrambi convertiti tramite VigorBuy.
  * source=taobao / source=weidian sono forzature strette: se la piattaforma
  * richiesta non c'è, non ripieghiamo su un'altra.
  */
@@ -4248,6 +4831,7 @@ async function scrape1688OfferOnPage(page, context, offerUrl, opts) {
     sourceUrl: normUrl,
     buyUrl: "",
     priceInfo,
+    originalUrl: normUrl,
   });
 }
 
@@ -4419,7 +5003,7 @@ async function scrapeAlbumOnPage(page, context, albumUrl, opts) {
     cleanedSource = (await resolveFinalUrl(context, cleanedSource)) || cleanedSource;
   }
 
-  cleanedSource = canonicalize1688OfferUrl(canonicalizeWeidianItemUrl(cleanedSource));
+  cleanedSource = canonicalizeTaobaoItemUrl(canonicalize1688OfferUrl(canonicalizeWeidianItemUrl(cleanedSource)));
 
   const selectedPlatform = detectSourcePlatform(cleanedSource);
   console.log(
@@ -4428,11 +5012,18 @@ async function scrapeAlbumOnPage(page, context, albumUrl, opts) {
     }`
   );
 
-  // Weidian -> short link VigorBuy con inviteCode.
-  // Taobao/1688 o fallimento shortener -> resta il source originale.
+  // Weidian e Taobao -> short link VigorBuy con inviteCode.
+  // 1688 o fallimento shortener -> resta il source originale.
   const buyUrl = (await convertExternalSourceToVigorBuy(cleanedSource)) || cleanedSource || "";
 
-  const priceInfo = await resolvePriceInfo(page, { titleRaw, categoryCardText, bodyText });
+  // BoonBuy / BBDBuy: link costruiti dall'ID. USFans Taobao: una chiamata al parser (con cache).
+  const agentLinks = await buildAgentLinks(cleanedSource);
+
+  const yupooPrice = await resolvePriceInfo(page, { titleRaw, categoryCardText, bodyText });
+  // Con priorità "yupoo" chiamiamo l'agent solo se Yupoo non ha il prezzo.
+  const needAgent = SCRAPER_PRICE_PRIORITY === "agent" || !yupooPrice;
+  const agentPrice = needAgent ? await fetchAgentBasePrice(agentLinks) : null;
+  const priceInfo = chooseBasePrice(yupooPrice, agentPrice);
   logPriceResult(normUrl, priceInfo);
 
   const sellerName = seller || "";
@@ -4449,6 +5040,8 @@ async function scrapeAlbumOnPage(page, context, albumUrl, opts) {
     sourceUrl: normUrl,
     buyUrl,
     priceInfo,
+    agentLinks,
+    originalUrl: cleanedSource,
   });
 }
 
@@ -4540,6 +5133,10 @@ function parseArgs(argv) {
     shoeName: "auto",
     source: "auto",
     dryRun: false,
+    testLinks: [],
+    backfillAgents: false,
+    refreshPrices: false,
+    force: false,
   };
 
   const list = [...argv];
@@ -4562,6 +5159,12 @@ function parseArgs(argv) {
     else if (a === "--shoeName") args.shoeName = String(list[++i] || "auto");
     else if (a === "--source") args.source = String(list[++i] || "auto");
     else if (a === "--dry-run" || a === "--dryRun") args.dryRun = true;
+    else if (a === "--backfill-agents") args.backfillAgents = true;
+    else if (a === "--refresh-prices") args.refreshPrices = true;
+    else if (a === "--force") args.force = true;
+    else if (a === "--test-links") {
+      while (list[i + 1] && !String(list[i + 1]).startsWith("--")) args.testLinks.push(String(list[++i]));
+    }
   }
 
   args.ai = normTriState(args.ai);
@@ -4593,13 +5196,284 @@ function printUsage() {
   console.log("  --auth              salva solo la sessione");
   console.log("  --storage <path>    percorso storageState");
   console.log("  --dry-run           nessuna scrittura sul Sheet, output su file JSONL");
+  console.log("  --backfill-agents   compila U/V/W/X sulle righe già presenti, senza riscrapare Yupoo (con --dry-run: solo anteprima)");
+  console.log("  --refresh-prices    aggiorna solo il prezzo base (S/T) su tutte le righe, dall'agent");
+  console.log("  --force             con --backfill-agents: riscrive anche le righe già compilate");
+  console.log('  --test-links "<url>" ["<url>"...]  converte link Taobao/Weidian per tutti gli agent e stampa i risultati (niente Sheet, niente browser)');
 }
 
 // =====================
 // MAIN
 // =====================
+/**
+ * Modalità test: converte i link per tutti gli agent con la STESSA logica
+ * usata dallo scraper, senza Sheet e senza browser. Fa chiamate reali a
+ * VigorBuy (shortener + verifica) e al parser USFans.
+ */
+async function runTestLinks(urls) {
+  console.log("\n🧪 TEST LINK AGENT\n");
+
+  for (const rawUrl of urls) {
+    const src = canonicalizeTaobaoItemUrl(canonicalizeWeidianItemUrl(String(rawUrl || "").trim()));
+    const platform = detectSourcePlatform(src);
+
+    console.log("====================================");
+    console.log("Input    :", String(rawUrl).slice(0, 120) + (String(rawUrl).length > 120 ? "…" : ""));
+    console.log("Canonico :", src);
+    console.log("Platform :", platform || "NON RICONOSCIUTA");
+
+    if (platform !== "taobao" && platform !== "weidian") {
+      console.log("⚠️ Solo Taobao e Weidian sono supportati dagli agent.\n");
+      continue;
+    }
+
+    const vbInfo = getVigorBuyProductInfo(src);
+    console.log("\n[VigorBuy]");
+    console.log("  id usato  :", vbInfo?.itemId, vbInfo?.itemId !== vbInfo?.taobaoId && vbInfo?.taobaoId ? "(mi_id)" : "");
+    console.log("  lungo     :", buildVigorBuyLongUrl(src));
+    const vbShort = await createVigorBuyShortUrl(src);
+    console.log("  corto     :", vbShort || "❌ FALLITO (vedi errore sopra)");
+
+    if (platform === "taobao" && vbInfo?.taobaoId && vbInfo.itemId !== vbInfo.taobaoId) {
+      // Gli album Yupoo di solito hanno link Taobao SENZA mi_id: proviamo anche quel caso.
+      const plain = `https://item.taobao.com/item.htm?id=${vbInfo.taobaoId}`;
+      console.log("  --- variante senza mi_id (caso tipico Yupoo) ---");
+      console.log("  lungo     :", buildVigorBuyLongUrl(plain));
+      const vbShort2 = await createVigorBuyShortUrl(plain);
+      console.log("  corto     :", vbShort2 || "❌ FALLITO (vedi errore sopra)");
+    }
+
+    const links = await buildAgentLinks(src);
+    console.log("\n[BoonBuy] ", links.boonbuy || "❌ vuoto");
+    console.log("[USFans]  ", links.usfans || "❌ vuoto (vedi errore sopra)");
+    console.log("[BBDBuy]  ", links.bbdbuy || "❌ vuoto");
+    // Nel test chiamiamo tutti e tre, per confrontarli; nello scraper ci si ferma al primo.
+    const pv = await fetchVigorBuyPrice(src);
+    const pu = await fetchUsFansPrice(links.usfansTarget || null);
+    const pb = await fetchBbdBuyPrice(src);
+    console.log("\n[Prezzo VigorBuy]", pv ? `${pv} CNY` : "— non disponibile");
+    console.log("[Prezzo USFans]  ", pu ? `${pu} CNY` : "— non disponibile");
+    console.log("[Prezzo BBDBuy]  ", pb ? `${pb} CNY` : "— non disponibile");
+    const base = pv ? ["vigorbuy", pv] : pu ? ["usfans", pu] : pb ? ["bbdbuy", pb] : null;
+    console.log("=> PREZZO BASE (colonna S):", base ? `${base[1]} CNY da ${base[0]}` : "nessun agent: resterebbe il prezzo Yupoo");
+    console.log("");
+  }
+
+  aiStore.flush(true);
+  console.log("Referral attesi: VigorBuy inviteCode=" + VIGORBUY_INVITE_CODE + " | BoonBuy inviteCode=" + BOONBUY_INVITE_CODE + " | USFans ref=" + USFANS_REF + " | BBDBuy inviteCode=" + BBDBUY_INVITE_CODE);
+}
+
+// =====================
+// BACKFILL AGENT SU RIGHE ESISTENTI
+// =====================
+/**
+ * Risolve un link corto VigorBuy (vigorbuy.cc/XXXX) seguendo solo i redirect,
+ * senza aprire la pagina. Ritorna { productType, id } oppure null.
+ */
+async function resolveVigorBuyShortToProduct(shortUrl) {
+  let current = String(shortUrl || "").trim();
+
+  for (let hop = 0; hop < 4; hop++) {
+    const direct = findVigorBuyProductUrl(current, current);
+    if (direct) {
+      const m = direct.pathname.match(/^\/product\/(\d+)\/([^/?#]+)/i);
+      return m ? { productType: Number(m[1]), id: decodeURIComponent(m[2]) } : null;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), VIGORBUY_TIMEOUT_MS);
+    let location = "";
+    try {
+      const response = await fetch(current, {
+        method: "GET",
+        redirect: "manual",
+        headers: { "user-agent": REAL_UA, accept: "text/html,*/*;q=0.8" },
+        signal: controller.signal,
+      });
+      location = String(response.headers.get("location") || "").trim();
+      try {
+        await response.body?.cancel();
+      } catch {}
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!location) return null;
+    try {
+      current = new URL(location, current).href;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+/**
+ * Ricava il link sorgente Weidian/Taobao di una riga già nel foglio.
+ * Ordine: colonna X (original_url) -> colonna R (link originale o VigorBuy).
+ * Ritorna { url, from } oppure { url: "", reason }.
+ */
+async function recoverSourceFromRow(row) {
+  const original = String(row[COL.ORIGINAL_URL] || "").trim();
+  if (original && getAgentSourceInfo(original)) return { url: original, from: "X" };
+
+  const r = String(row[COL.BUY_URL] || "").trim();
+  if (!r) return { url: "", reason: "colonna R vuota" };
+
+  // R contiene già il link originale (VigorBuy era fallito o 1688).
+  const canon = canonicalizeTaobaoItemUrl(canonicalizeWeidianItemUrl(r));
+  if (getAgentSourceInfo(canon)) return { url: canon, from: "R-originale" };
+  if (is1688OfferUrl(r)) return { url: "", reason: "1688 (nessun agent)" };
+
+  let host = "";
+  try {
+    host = new URL(r).hostname.toLowerCase();
+  } catch {
+    return { url: "", reason: "R non è un URL" };
+  }
+  if (!isVigorBuyAnyHost(host)) return { url: "", reason: `R non riconosciuto (${host})` };
+
+  const prod = await resolveVigorBuyShortToProduct(r);
+  if (!prod) return { url: "", reason: "link VigorBuy non risolvibile" };
+
+  if (prod.productType === 2 && /^\d+$/.test(prod.id)) {
+    return { url: `https://weidian.com/item.html?itemID=${prod.id}`, from: "R-vigorbuy" };
+  }
+  if (prod.productType === 1) {
+    if (/^\d+$/.test(prod.id)) return { url: `https://item.taobao.com/item.htm?id=${prod.id}`, from: "R-vigorbuy" };
+    return { url: "", reason: "VigorBuy Taobao con mi_id: ID numerico non ricavabile, serve riscrapare l'album" };
+  }
+  return { url: "", reason: `VigorBuy productType ${prod.productType} non gestito` };
+}
+
+async function runBackfillAgents({ dryRun = false, force = false, pricesOnly = false } = {}) {
+  console.log(
+    `\n🧩 ${pricesOnly ? "REFRESH PREZZO BASE" : "BACKFILL AGENT"}${dryRun ? " (DRY-RUN: nessuna scrittura)" : ""}${force ? " (FORCE)" : ""}\n`
+  );
+
+  const sheets = getSheetsClient();
+  const count = await getSheetRowCount(sheets);
+  if (count <= 0) {
+    console.log("Foglio vuoto, niente da fare.");
+    return;
+  }
+
+  const res = await sheets.spreadsheets.values.get({ spreadsheetId: SHEET_ID, range: sheetRange(2, count + 1) });
+  const values = res.data.values || [];
+  const tab = sheetA1Tab(SHEET_TAB);
+
+  const unresolvedAbs = absPathFromRoot("./scraper/backfill_unresolved.jsonl");
+  const dryAbs = absPathFromRoot(SCRAPER_DRYRUN_FILE);
+  const st = { rows: values.length, alreadyOk: 0, filled: 0, unresolved: 0, noAgent: 0, mainPriceFilled: 0 };
+  let pending = [];
+
+  const flush = async () => {
+    if (!pending.length) return;
+    const batch = pending.splice(0, pending.length);
+    if (dryRun) {
+      ensureDirFor(dryAbs);
+      fs.appendFileSync(dryAbs, batch.map((b) => JSON.stringify({ kind: "backfill", ...b })).join("\n") + "\n", "utf-8");
+      console.log(`🧪 DRY-RUN backfill: ${batch.length} righe scritte in ${dryAbs}`);
+      return;
+    }
+    await batchUpdateRows(sheets, batch, 50);
+  };
+
+  for (let i = 0; i < values.length; i++) {
+    const rowNumber = 2 + i;
+    const row = padToLen(values[i]);
+    if (!String(row[COL.SOURCE_URL] || "").trim() && !String(row[COL.BUY_URL] || "").trim()) continue;
+
+    const hasAll =
+      String(row[COL.BOONBUY_URL] || "").trim() &&
+      String(row[COL.BBDBUY_URL] || "").trim() &&
+      String(row[COL.USFANS_URL] || "").trim() &&
+      String(row[COL.ORIGINAL_URL] || "").trim();
+    if (!pricesOnly && hasAll && !force) {
+      st.alreadyOk += 1;
+      continue;
+    }
+
+    const src = await recoverSourceFromRow(row);
+    if (!src.url) {
+      if (/1688/.test(src.reason || "")) st.noAgent += 1;
+      else {
+        st.unresolved += 1;
+        ensureDirFor(unresolvedAbs);
+        fs.appendFileSync(
+          unresolvedAbs,
+          JSON.stringify({ row: rowNumber, id: row[COL.ID], album: row[COL.SOURCE_URL], r: row[COL.BUY_URL], reason: src.reason, at: new Date().toISOString() }) + "\n",
+          "utf-8"
+        );
+        console.log(`⚠️ riga ${rowNumber}: ${src.reason}`);
+      }
+      continue;
+    }
+
+    const links = await buildAgentLinks(src.url);
+    const original = String(row[COL.ORIGINAL_URL] || "").trim() || src.url;
+    if (!pricesOnly) {
+      pending.push({
+        range: `${tab}!U${rowNumber}:X${rowNumber}`,
+        values: [[links.boonbuy || "", links.usfans || "", links.bbdbuy || "", original]],
+      });
+    }
+
+    // Prezzo base (S/T):
+    // - priorità "agent": lo sovrascriviamo con il prezzo agent, se disponibile;
+    // - priorità "yupoo": lo riempiamo solo se vuoto.
+    const sEmpty = !String(row[COL.PRICE_CNY] || "").trim();
+    let agentPrice = null;
+    if (SCRAPER_PRICE_PRIORITY === "agent" || sEmpty) agentPrice = await fetchAgentBasePrice(links);
+    const prices = { base: agentPrice };
+    if (agentPrice && (SCRAPER_PRICE_PRIORITY === "agent" || sEmpty)) {
+      pending.push({
+        range: `${tab}!S${rowNumber}:T${rowNumber}`,
+        values: [[String(agentPrice.cny), buildPriceMeta(agentPriceToInfo(agentPrice))]],
+      });
+      st.mainPriceFilled += 1;
+    }
+
+    st.filled += 1;
+    console.log(
+      `✅ riga ${rowNumber} (${src.from}) -> boon=${links.boonbuy ? "ok" : "-"} usfans=${links.usfans ? "ok" : "-"} bbd=${links.bbdbuy ? "ok" : "-"} | prezzo=${prices.base ? `${prices.base.cny} (${prices.base.source})` : "-"}`
+    );
+
+    if (pending.length >= 50) await flush();
+    await sleep(120);
+  }
+
+  await flush();
+  aiStore.flush(true);
+
+  console.log("\n================ BACKFILL SUMMARY ================");
+  console.log(`Righe lette          : ${st.rows}`);
+  console.log(`Già complete (skip)  : ${st.alreadyOk}`);
+  console.log(`Compilate            : ${st.filled}${dryRun ? " (DRY-RUN)" : ""}`);
+  console.log(`Prezzo S scritto     : ${st.mainPriceFilled} (priorità: ${SCRAPER_PRICE_PRIORITY})`);
+  console.log(`Prezzi BBDBuy        : ok=${agentStats.priceBbdOk} | senza prezzo=${agentStats.priceBbdEmpty} | fail=${agentStats.priceBbdFail}${agentStats.priceBbdFirstError ? ` | primo errore: ${agentStats.priceBbdFirstError}` : ""}`);
+  console.log(`Prezzi VigorBuy      : ok=${agentStats.priceVigorOk} | senza prezzo=${agentStats.priceVigorEmpty} | fail=${agentStats.priceVigorFail}${agentStats.priceVigorFirstError ? ` | primo errore: ${agentStats.priceVigorFirstError}` : ""}`);
+  console.log(`Prezzi USFans        : ok=${agentStats.priceUsfansOk} | senza prezzo=${agentStats.priceUsfansEmpty} | fail=${agentStats.priceUsfansFail}${agentStats.priceUsfansTaobaoAuth ? " | Taobao: serve USFANS_TOKEN" : ""}`);
+  console.log(`1688 (nessun agent)  : ${st.noAgent}`);
+  console.log(`Non risolte          : ${st.unresolved}${st.unresolved ? ` -> ${unresolvedAbs}` : ""}`);
+  console.log(`USFans parser        : ok=${agentStats.usfansParserOk} | cache=${agentStats.usfansParserCache} | fail=${agentStats.usfansParserFail}`);
+  console.log("==================================================");
+}
+
 async function main() {
   const args = parseArgs(process.argv);
+
+  if (args.backfillAgents || args.refreshPrices) {
+    await runBackfillAgents({ dryRun: args.dryRun, force: args.force, pricesOnly: args.refreshPrices && !args.backfillAgents });
+    return;
+  }
+
+  if (args.testLinks.length) {
+    await runTestLinks(args.testLinks);
+    return;
+  }
   const jobs = args.file ? loadJobsFromFile(args.file) : null;
 
   if (!jobs && !args.url && !args.auth) {
@@ -5088,6 +5962,30 @@ async function main() {
       }`
     );
     if (vigorbuyStats.firstError) console.log(`VigorBuy primo errore   : ${vigorbuyStats.firstError}`);
+    console.log(
+      `Altri agent             : boonbuy=${agentStats.boonbuy} | usfans=${agentStats.usfans} | bbdbuy=${agentStats.bbdbuy}`
+    );
+    console.log(
+      `USFans parser (Taobao)  : ok=${agentStats.usfansParserOk} | cache=${agentStats.usfansParserCache} | fail=${agentStats.usfansParserFail}${
+        agentStats.usfansDisabled ? " | DISATTIVATO" : ""
+      }`
+    );
+    if (agentStats.usfansFirstError) console.log(`USFans primo errore     : ${agentStats.usfansFirstError}`);
+    console.log(
+      `Prezzi BBDBuy           : ok=${agentStats.priceBbdOk} | senza prezzo=${agentStats.priceBbdEmpty} | fail=${agentStats.priceBbdFail}${
+        agentStats.priceBbdFirstError ? ` | primo errore: ${agentStats.priceBbdFirstError}` : ""
+      }`
+    );
+    console.log(
+      `Prezzi VigorBuy         : ok=${agentStats.priceVigorOk} | senza prezzo=${agentStats.priceVigorEmpty} | fail=${agentStats.priceVigorFail}${
+        agentStats.priceVigorFirstError ? ` | primo errore: ${agentStats.priceVigorFirstError}` : ""
+      }`
+    );
+    console.log(
+      `Prezzi USFans           : ok=${agentStats.priceUsfansOk} | senza prezzo=${agentStats.priceUsfansEmpty} | fail=${agentStats.priceUsfansFail}${
+        agentStats.priceUsfansTaobaoAuth ? " | Taobao: serve USFANS_TOKEN" : ""
+      }`
+    );
     console.log(`Skip existing(pre-open) : ${stats.skippedExisting}`);
     console.log(`Skip checkpoint(resume) : ${stats.skippedCheckpoint}`);
     console.log(`Pagine ricreate         : ${stats.pagesRecycled}`);

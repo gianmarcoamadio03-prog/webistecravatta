@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import HomeButton from "@/components/HomeButton";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { imgProxy, type ImgSize } from "@/src/lib/imgProxy";
@@ -93,10 +94,13 @@ export default function FavoritesClient() {
     <div className="min-h-screen w-full">
       <div className="sticky top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
         <div className={`${container} pt-5 pb-4 sm:pt-7 sm:pb-5`}>
-          <div className="relative flex items-center justify-center">
-            <Link href="/spreadsheet" className={`${chipBase} absolute left-0 top-1/2 -translate-y-1/2`} title="Torna allo spreadsheet">
-              ← Spreadsheet
-            </Link>
+          <div className="relative flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-0">
+            <div className="flex items-center gap-2 self-start sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2">
+              <HomeButton />
+              <Link href="/spreadsheet" className={chipBase} title="Torna allo spreadsheet">
+                ← Spreadsheet
+              </Link>
+            </div>
 
             <div className="flex items-center gap-2 text-white/90 font-semibold text-lg">
               <HeartIcon filled className="h-5 w-5 text-rose-300" />

@@ -1,40 +1,45 @@
 "use client";
 
+// Popup Telegram della home.
+// 1) dopo qualche secondo si apre la card grande
+// 2) chiudendola diventa una pillola in basso a destra ("Telegram · Entra →")
+// 3) dopo qualche secondo la pillola si riduce a una bolla con onda luminosa
+//    e badge "1"; passandoci sopra col mouse torna pillola.
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const TG_LINK = "https://t.me/addlist/o6IIDaHApiQ2MzM0";
+const SEEN_KEY = "cc_tg_clicked_v1";
 
-function TelegramIcon({ className = "" }: { className?: string }) {
-  // paper plane (Telegram-like)
+function PlaneIcon({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M22 2L11 13" />
-      <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 2 11 13" />
+      <path d="M22 2 15 22l-4-9-9-4 20-7z" />
     </svg>
   );
 }
 
 function XIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
-      <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+      <path d="M6 6l12 12M18 6 6 18" />
     </svg>
   );
 }
 
+const BENEFITS = [
+  { emoji: "📦", text: "Nuovi drop ogni giorno", tone: "52, 211, 153" },
+  { emoji: "🏷️", text: "Coupon esclusivi per gli agent", tone: "251, 146, 60" },
+  { emoji: "✅", text: "QC e consigli della community", tone: "167, 139, 250" },
+];
+
+const TG_GRAD = "linear-gradient(135deg, #38bdf8 0%, #2563eb 100%)";
+const BORDER_GRAD = "linear-gradient(150deg, #7dd3fc, #3b82f6 45%, rgba(139,92,246,0.7))";
+
 export default function TelegramPopup({
   delayMs = 3000,
-  collapseAfterMs = 3500, // quanto resta “larga” la pill dopo la chiusura
+  collapseAfterMs = 4000,
 }: {
   delayMs?: number;
   collapseAfterMs?: number;
@@ -43,204 +48,216 @@ export default function TelegramPopup({
   const isHome = pathname === "/";
 
   const [open, setOpen] = useState(false);
-
-  // pillVisible: se deve esistere (pill o pallino)
   const [pillVisible, setPillVisible] = useState(false);
+  const [compact, setCompact] = useState(true);
+  const [hover, setHover] = useState(false);
+  const [clicked, setClicked] = useState(false);
 
-  // pillCompact: false = pill larga, true = pallino
-  const [pillCompact, setPillCompact] = useState(true);
-
-  const timerPopupRef = useRef<number | null>(null);
-  const timerCollapseRef = useRef<number | null>(null);
+  const tPopup = useRef<number | null>(null);
+  const tCollapse = useRef<number | null>(null);
 
   const clearTimers = () => {
-    if (timerPopupRef.current) window.clearTimeout(timerPopupRef.current);
-    if (timerCollapseRef.current) window.clearTimeout(timerCollapseRef.current);
-    timerPopupRef.current = null;
-    timerCollapseRef.current = null;
-  };
-
-  const collapseToDotLater = () => {
-    if (timerCollapseRef.current) window.clearTimeout(timerCollapseRef.current);
-    timerCollapseRef.current = window.setTimeout(() => {
-      setPillCompact(true);
-    }, collapseAfterMs);
+    if (tPopup.current) window.clearTimeout(tPopup.current);
+    if (tCollapse.current) window.clearTimeout(tCollapse.current);
+    tPopup.current = null;
+    tCollapse.current = null;
   };
 
   useEffect(() => {
-    clearTimers();
+    try {
+      setClicked(localStorage.getItem(SEEN_KEY) === "1");
+    } catch {}
+  }, []);
 
+  useEffect(() => {
+    clearTimers();
     if (!isHome) {
       setOpen(false);
       setPillVisible(false);
       return;
     }
-
-    // Mostra il popup a ogni nuova apertura/ricaricamento della homepage.
-    timerPopupRef.current = window.setTimeout(() => {
+    tPopup.current = window.setTimeout(() => {
       setOpen(true);
       setPillVisible(false);
     }, delayMs);
-
     return clearTimers;
   }, [isHome, delayMs]);
 
-  const closePopup = () => {
+  // Esc chiude la card grande
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closePopup();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
+  function collapseLater() {
+    if (tCollapse.current) window.clearTimeout(tCollapse.current);
+    tCollapse.current = window.setTimeout(() => setCompact(true), collapseAfterMs);
+  }
+
+  function closePopup() {
     setOpen(false);
-
-    // ✅ dopo chiusura: pill larga per qualche secondo → poi pallino
     setPillVisible(true);
-    setPillCompact(false);
-    collapseToDotLater();
-  };
+    setCompact(false);
+    collapseLater();
+  }
 
-  const join = () => {
-
+  function join() {
     setOpen(false);
     setPillVisible(true);
-    setPillCompact(true);
-
+    setCompact(true);
+    setClicked(true);
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {}
     window.open(TG_LINK, "_blank", "noopener,noreferrer");
-  };
+  }
 
   if (!isHome) return null;
 
-  const tgGradient = "linear-gradient(135deg, #2AABEE 0%, #229ED9 55%, #1E88D3 100%)";
+  const wide = !compact || hover;
 
   return (
     <>
-      {/* POPUP */}
+      <style>{`
+        @keyframes tgIn { from { opacity: 0; transform: translateY(14px) scale(.97) } to { opacity: 1; transform: none } }
+        @keyframes tgFade { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes tgRing { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.65); opacity: 0 } }
+        .tg-in { animation: tgIn .38s cubic-bezier(.2,.8,.2,1) both }
+        .tg-fade { animation: tgFade .3s ease both }
+        .tg-ring { animation: tgRing 2.4s ease-out infinite }
+        @media (prefers-reduced-motion: reduce) { .tg-in, .tg-fade, .tg-ring { animation: none } }
+      `}</style>
+
+      {/* CARD GRANDE */}
       {open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          {/* overlay trasparente (solo click-out) */}
-          <button
-            aria-label="Chiudi popup"
-            className="absolute inset-0 bg-transparent"
-            onClick={closePopup}
-          />
+        <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-label="Gruppo Telegram">
+          <button aria-label="Chiudi popup" className="tg-fade absolute inset-0 bg-black/55 backdrop-blur-[3px]" onClick={closePopup} />
 
-          <div className="relative w-full max-w-[560px] overflow-hidden rounded-[28px] border border-white/12 bg-[#0b0b0c]/55 backdrop-blur-xl shadow-[0_30px_120px_rgba(0,0,0,0.65)]">
+          <div
+            className="tg-in relative w-full max-w-[470px] rounded-[30px] p-px shadow-[0_40px_120px_rgba(37,99,235,0.35)]"
+            style={{ background: BORDER_GRAD }}
+          >
             <div
-              aria-hidden
-              className="pointer-events-none absolute -top-28 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl"
-              style={{
-                background: "radial-gradient(closest-side, rgba(42,171,238,0.18), transparent 70%)",
-              }}
-            />
-
-            <div className="relative flex items-start justify-between gap-4 px-6 pt-6">
-              <div className="flex items-start gap-3">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/12 bg-white/7 text-white">
-                  <TelegramIcon className="h-[22px] w-[22px]" />
-                </div>
-
-                <div className="min-w-0">
-                  <div className="text-[10px] uppercase tracking-[0.32em] text-white/40">
-                    community
-                  </div>
-                  <div className="mt-1 text-[22px] leading-[1.15] font-semibold text-white">
-                    Entra nel gruppo Telegram
-                  </div>
-                </div>
-              </div>
-
+              className="relative overflow-hidden rounded-[29px] p-6"
+              style={{ background: "radial-gradient(520px 260px at 50% -10%, rgba(56,189,248,0.28), transparent 70%), #0b0e16" }}
+            >
               <button
                 onClick={closePopup}
                 aria-label="Chiudi"
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 hover:bg-white/8 hover:text-white/90 transition"
+                className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-white/70 transition hover:bg-white/[0.12] hover:text-white"
               >
-                <XIcon className="h-5 w-5" />
+                <XIcon className="h-[18px] w-[18px]" />
               </button>
-            </div>
 
-            <div className="relative px-6 pb-6 pt-5">
-              <div className="h-px w-full bg-white/10" />
-
-              <div className="mt-5">
-                <button
-                  onClick={join}
-                  className="w-full h-12 rounded-full text-white font-semibold shadow-[0_12px_36px_rgba(0,0,0,0.38)] transition hover:opacity-95 active:opacity-90"
-                  style={{ background: tgGradient }}
-                >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <TelegramIcon className="h-5 w-5 text-white" />
-                    Entra ora →
-                  </span>
-                </button>
+              <div className="grid h-[68px] w-[68px] place-items-center rounded-[22px] text-white shadow-[0_0_40px_rgba(56,189,248,0.6)]" style={{ background: TG_GRAD }}>
+                <PlaneIcon className="h-8 w-8 translate-y-[1px]" />
               </div>
+
+              <div className="mt-5 text-[11px] font-bold uppercase tracking-[0.22em] text-sky-300">Community</div>
+              <div className="mt-1.5 text-[26px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-white">
+                Entra nel gruppo Telegram
+              </div>
+              <p className="mt-2 text-[14px] leading-relaxed text-white/55">
+                Resta aggiornato sugli articoli migliori e chiedi consiglio prima di comprare.
+              </p>
+
+              <div className="mt-5 grid gap-2">
+                {BENEFITS.map((b) => (
+                  <div
+                    key={b.text}
+                    className="flex items-center gap-3 rounded-2xl border px-3 py-2.5"
+                    style={{ background: `rgba(${b.tone},0.08)`, borderColor: `rgba(${b.tone},0.22)` }}
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[16px]" style={{ background: `rgba(${b.tone},0.18)` }}>
+                      {b.emoji}
+                    </span>
+                    <span className="text-[14px] text-white/90">{b.text}</span>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={join}
+                className="group mt-5 flex h-14 w-full items-center justify-center gap-2.5 rounded-full text-[16px] font-extrabold text-white shadow-[0_14px_40px_rgba(59,130,246,0.45)] transition hover:brightness-110 active:scale-[0.99]"
+                style={{ background: "linear-gradient(110deg, #38bdf8, #3b82f6 60%, #6366f1)" }}
+              >
+                <PlaneIcon className="h-5 w-5" />
+                Entra ora — è gratis
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </button>
+              <button onClick={closePopup} className="mt-3 w-full text-center text-[12.5px] text-white/40 transition hover:text-white/70">
+                Più tardi
+              </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* PILL / DOT dopo la chiusura o il clic su Telegram */}
+      {/* PILLOLA / BOLLA */}
       {pillVisible && !open && (
         <div
-          className="fixed z-[9998]"
-          style={{
-            bottom: "calc(16px + env(safe-area-inset-bottom))",
-            right: "calc(16px + env(safe-area-inset-right))",
-          }}
+          className="tg-in fixed z-[9998]"
+          style={{ bottom: "calc(18px + env(safe-area-inset-bottom))", right: "calc(18px + env(safe-area-inset-right))" }}
+          onMouseEnter={() => setHover(true)}
+          onMouseLeave={() => setHover(false)}
         >
+          {/* onde luminose (solo bolla) */}
+          {!wide ? (
+            <>
+              <span aria-hidden="true" className="tg-ring pointer-events-none absolute inset-0 rounded-full border-2 border-sky-400/60" />
+              <span aria-hidden="true" className="tg-ring pointer-events-none absolute inset-0 rounded-full border border-sky-400/40" style={{ animationDelay: "1.2s" }} />
+            </>
+          ) : null}
+
           <button
             onClick={join}
-            aria-label="Apri Telegram"
-            className={[
-              "group relative overflow-hidden border border-white/12 backdrop-blur-xl shadow-[0_20px_70px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out",
-              "text-white", // ✅ importantissimo: l’icona usa currentColor
-              pillCompact ? "h-12 w-12 rounded-full p-0" : "h-14 rounded-full px-4 py-3",
-              "bg-[#0b0b0c]/55 hover:bg-[#0b0b0c]/65",
-            ].join(" ")}
+            aria-label="Entra nel gruppo Telegram"
+            className="relative block rounded-full p-px shadow-[0_20px_60px_rgba(56,189,248,0.3)] transition-all duration-300"
+            style={{ background: "linear-gradient(110deg, #7dd3fc, #3b82f6 60%, #8b5cf6)" }}
           >
-            {/* hover glow */}
             <span
-              aria-hidden
-              className="absolute left-0 top-0 h-full w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              style={{
-                background:
-                  "radial-gradient(circle at 20% 20%, rgba(42,171,238,0.22), transparent 55%)",
-              }}
-            />
+              className={[
+                "flex items-center rounded-full transition-all duration-300 ease-out",
+                wide ? "h-[60px] gap-3 pl-2 pr-2" : "h-[56px] w-[56px] justify-center",
+              ].join(" ")}
+              style={{ background: wide ? "linear-gradient(110deg, #0d1622, #0b0e16)" : TG_GRAD }}
+            >
+              <span
+                className={[
+                  "relative grid shrink-0 place-items-center rounded-full text-white",
+                  wide ? "h-11 w-11 shadow-[0_0_22px_rgba(56,189,248,0.55)]" : "h-[56px] w-[56px] shadow-[0_0_34px_rgba(56,189,248,0.6)]",
+                ].join(" ")}
+                style={{ background: TG_GRAD }}
+              >
+                <PlaneIcon className={wide ? "h-5 w-5 translate-y-[1px]" : "h-6 w-6 translate-y-[1px]"} />
+                {wide ? (
+                  <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-[#0b0e16] bg-emerald-400" />
+                ) : null}
+              </span>
 
-            <span className="relative flex items-center gap-3">
-              {/* ICONA */}
-<span
-  className={[
-    "relative shrink-0 rounded-full border border-white/12",
-    pillCompact ? "h-12 w-12" : "h-9 w-9",
-  ].join(" ")}
-  style={{ background: tgGradient }}
->
-  {/* centra al 100% indipendentemente da line-height */}
-  <span className="absolute inset-0 m-auto grid place-items-center">
-   <TelegramIcon
-  className={[
-    "text-white",
-    pillCompact ? "h-6 w-6" : "h-5 w-5",
-    // ✅ offset ottico più forte: sposta GIÙ e a DESTRA
-    "translate-x-0 translate-y-[1.25px]",
-  ].join(" ")}
-/>
-  </span>
-</span>
-
-
-              {/* TESTO/CTA solo pill larga */}
-              {!pillCompact && (
+              {wide ? (
                 <>
-                  <span className="leading-tight text-left">
-                    <span className="block text-sm font-semibold">Telegram</span>
-                    <span className="block text-[12px] text-white/60">Unisciti al gruppo</span>
+                  <span className="text-left leading-tight">
+                    <span className="block text-[14px] font-bold text-white">Telegram</span>
+                    <span className="block text-[12px] text-white/55">Drop e coupon ogni giorno</span>
                   </span>
-
-                  <span className="ml-2 inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-semibold text-white/95 border border-white/10 bg-white/5 group-hover:bg-white/8 transition">
+                  <span className="ml-1 inline-flex h-11 items-center rounded-full px-4 text-[14px] font-bold text-white" style={{ background: "linear-gradient(110deg, #38bdf8, #3b82f6)" }}>
                     Entra →
                   </span>
                 </>
-              )}
+              ) : null}
             </span>
           </button>
+
+          {/* badge "1" finché non si è mai cliccato */}
+          {!wide && !clicked ? (
+            <span className="pointer-events-none absolute -right-1 -top-1 grid h-[22px] min-w-[22px] place-items-center rounded-full border-2 border-black bg-rose-500 px-1 text-[11px] font-extrabold text-white">
+              1
+            </span>
+          ) : null}
         </div>
       )}
     </>

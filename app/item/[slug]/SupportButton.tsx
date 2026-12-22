@@ -298,7 +298,7 @@ export default function SupportButton(props: Props) {
     <>
       <button
         type="button"
-        className="it-agentbtn it-agentbtn--support"
+        className="inline-flex w-full items-center justify-center gap-2 h-11 px-4 rounded-full border border-white/10 bg-white/[0.03] text-sm font-semibold text-white/70 transition hover:bg-white/[0.07] hover:border-white/20 hover:text-white/90"
         onPointerDownCapture={(e) => {
           blockGalleryOpen();
           stopAll(e);
@@ -309,10 +309,16 @@ export default function SupportButton(props: Props) {
           setOpen(true);
         }}
       >
-        <span className="it-agentbtn-logo" aria-hidden>
-          🆘
-        </span>
-        <span className="it-agentbtn-text">Segnala un problema</span>
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+          <path
+            d="M12 9v4m0 4h.01M10.3 3.9 1.8 18.1A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span>Segnala un problema</span>
       </button>
 
       {/* Portal = modal SEMPRE sopra tutto */}

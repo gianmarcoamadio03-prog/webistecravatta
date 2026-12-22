@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HomeButton from "@/components/HomeButton";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import HaulGallery from "@/components/HaulGallery";
@@ -24,7 +25,7 @@ export default async function HaulDetail({ params }: Props) {
   if (!haul) notFound();
 
   return <main className="mx-auto min-h-screen max-w-6xl px-5 py-10 text-white md:px-8 md:py-14">
-    <Link href="/hauls" className="text-sm text-white/60 transition hover:text-white">← Torna agli haul</Link>
+    <div className="flex items-center gap-2"><HomeButton /><Link href="/hauls" className="inline-flex h-10 items-center rounded-full border border-white/12 bg-white/[0.05] px-4 text-[13px] font-medium text-white/80 transition hover:bg-white/[0.09] hover:text-white">← Tutti gli haul</Link></div>
     <h1 className="mb-6 mt-7 text-3xl font-bold md:text-4xl">{haul.title}</h1>
     <div className="mb-5 flex max-h-[440px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-3 sm:p-5">
       <img src={haul.cover} alt={haul.title} className="block max-h-[390px] max-w-full object-contain" />

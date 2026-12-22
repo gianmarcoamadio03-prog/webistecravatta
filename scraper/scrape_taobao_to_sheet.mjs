@@ -49,7 +49,7 @@ dotenv.config({ path: path.join(PROJECT_ROOT, ".env.local") });
 // ENV / CONFIG
 // =====================
 const VERSION =
-  "2026-03-12 | taobao: gallery debug fix | thumbnails/main/gallery fallback | no image blocking | slug fix | single-item checkpoint fix";
+  "2026-10-20 | Taobao item+shop | sheet-safe columns | dry-run | validated extraction | preserved original URLs";
 
 const SHEET_ID = (process.env.SHEET_ID || "").trim();
 const SHEET_TAB = (process.env.SHEET_TAB || "items").trim();
@@ -74,6 +74,8 @@ const TAO_MAX_ASPECT = Math.max(1.5, Number(process.env.TAO_MAX_ASPECT || "2.6")
 
 // sheet batching
 const FLUSH_EVERY = Math.max(1, Number(process.env.SCRAPER_FLUSH_EVERY || "25"));
+let DRY_RUN = false;
+let ALLOW_INCOMPLETE = false;
 
 // checkpoint
 const CHECKPOINT_FILE = (process.env.TAO_CHECKPOINT_FILE || "./scraper/taobao_checkpoint.json").trim();
@@ -534,7 +536,7 @@ async function loadExistingIndex(sheets) {
 
     const seller = String(row[5] || "").trim().toLowerCase();
 
-    const sourceUrl = String(row[17] || "").trim();
+    const sourceUrl = String(row[17] || row[16] || "").trim();
     const key = sourceUrl ? `${seller}||${canonicalizeTaobaoItemUrl(sourceUrl)}` : "";
     if (key) byKey.set(key, { rowNumber, rowValues: row });
   }
@@ -1065,6 +1067,8 @@ function parseArgs(argv) {
     sellerId: "",
     orderType: "popular",
     keyword: "",
+    dryRun: false,
+    allowIncomplete: false,
   };
 
   const list = [...argv];
@@ -1075,7 +1079,9 @@ function parseArgs(argv) {
 
   for (let i = 2; i < list.length; i++) {
     const a = list[i];
-    if (a === "--file") args.file = String(list[++i] || "");
+    if (a === "--dry-run") args.dryRun = true;
+    else if (a === "--allow-incomplete") args.allowIncomplete = true;
+    else if (a === "--file") args.file = String(list[++i] || "");
     else if (a === "--auth") args.auth = true;
     else if (a === "--storage") args.storage = String(list[++i] || "");
     else if (a === "--prime") args.prime = String(list[++i] || "");
@@ -1130,7 +1136,8 @@ function modeFromUrl(url) {
   const u = String(url || "").trim();
   if (!u) return "UNKNOWN";
   if (isTaobaoItemUrl(u)) return "ITEM";
-  return "SHOP";
+  try { const host = new URL(u).hostname.toLowerCase(); if (host === "taobao.com" || host.endsWith(".taobao.com")) return "SHOP"; } catch {}
+  return "UNKNOWN";
 }
 
 async function upsertRow({ byKey, existingSlugs, pendingAppends, pendingUpdates, seller, itemUrl, row, doneKey }) {
@@ -1162,6 +1169,8 @@ async function upsertRow({ byKey, existingSlugs, pendingAppends, pendingUpdates,
 // =====================
 async function main() {
   const args = parseArgs(process.argv);
+  DRY_RUN = !!args.dryRun;
+  ALLOW_INCOMPLETE = !!args.allowIncomplete;
 
   const storageAbs = absPathFromRoot(args.storage || TAO_STORAGE_STATE);
   const headless = !args.headful && !args.auth;
@@ -1187,8 +1196,10 @@ async function main() {
     process.exit(0);
   }
 
-  const sheets = await getSheetsClient();
-  const { existingSlugs, byKey, nextAppendRow: nextAppendRowInit } = await loadExistingIndex(sheets);
+  const sheets = DRY_RUN ? null : await getSheetsClient();
+  const { existingSlugs, byKey, nextAppendRow: nextAppendRowInit } = DRY_RUN
+    ? { existingSlugs: new Set(), byKey: new Map(), nextAppendRow: 2 }
+    : await loadExistingIndex(sheets);
   let nextAppendRow = nextAppendRowInit;
 
   const checkpoint = loadCheckpoint();
@@ -1211,6 +1222,12 @@ async function main() {
       const upd = pendingUpdates.splice(0);
       const app = pendingAppends.splice(0);
 
+      if (DRY_RUN) {
+        for (const entry of app) console.log("🧪 DRY-RUN APPEND:", JSON.stringify(entry.row));
+        for (const entry of upd) console.log("🧪 DRY-RUN UPDATE:", JSON.stringify(entry.values));
+        return;
+      }
+
       if (upd.length) {
         await batchUpdateRows(
           sheets,
@@ -1231,7 +1248,7 @@ async function main() {
 
       const doneKeys = [...upd.map((x) => x.doneKey), ...app.map((x) => x.doneKey)].filter(Boolean);
       for (const k of doneKeys) checkpoint.done[k] = 1;
-      saveCheckpoint(checkpoint);
+      if (!DRY_RUN) saveCheckpoint(checkpoint);
 
       console.log(`✅ FLUSH OK | updates=${upd.length} appends=${app.length} | nextAppendRow=${nextAppendRow}`);
     });
@@ -1282,6 +1299,7 @@ async function main() {
     console.log("ROOT:", PROJECT_ROOT);
     console.log("SHEET_ID:", SHEET_ID);
     console.log("TAB:", SHEET_TAB);
+    console.log("DRY RUN:", DRY_RUN ? "ON (nessuna scrittura)" : "OFF");
     console.log("storageState:", storageAbs);
     console.log("RPM:", TAO_RPM, "| minDelayMs:", TAO_MIN_DELAY_MS, "| concurrency:", TAO_CONCURRENCY);
     console.log("open item page for price:", TAO_OPEN_ITEM_PAGE ? "ON" : "OFF");
@@ -1301,13 +1319,14 @@ async function main() {
       console.log("📌 Category:", job.category || "OTHER");
       console.log("------------------------------------");
 
+      if (mode === "UNKNOWN") { console.log("❌ URL Taobao non riconosciuto:", urlRaw); continue; }
       const page = await context.newPage();
 
       if (mode === "ITEM") {
         const itemUrl = canonicalizeTaobaoItemUrl(urlRaw);
 
         const checkpointKey = `item||${itemUrl}`;
-        if (RESUME && checkpoint.done[checkpointKey]) {
+        if (RESUME && !DRY_RUN && checkpoint.done[checkpointKey]) {
           console.log("⏩ checkpoint skip:", itemUrl);
           await page.close();
           continue;
@@ -1326,9 +1345,15 @@ async function main() {
 
         let det = null;
         try {
-          det = await scrapeTaobaoItemDetail(page, limiter, itemUrl);
+          det = await scrapeTaobaoItemDetail(page, limiter, urlRaw);
         } catch (e) {
           console.log("❌ item detail fail:", String(e?.message || e).split("\n")[0]);
+        }
+
+        if ((!det || !det.images?.length || (!Number.isFinite(det.priceCny) && !ALLOW_INCOMPLETE)) && !ALLOW_INCOMPLETE) {
+          console.log("⛔ SKIP: dati insufficienti (serve almeno una foto prodotto e un prezzo valido). Nessuna riga scritta:", itemUrl);
+          await page.close();
+          continue;
         }
 
         if (!sellerName) sellerName = String(det?.sellerNick || "").trim();
@@ -1346,7 +1371,9 @@ async function main() {
         const id = buildStableId(sellerName, itemUrl);
         const slugBase = buildUniqueSlug(titleFinal, sellerName, itemUrl);
 
-        const shopForQ = String(job.shop || "").trim() || String(det?.shopUrl || "").trim() || "";
+        // Compatibilità spreadsheet Yupoo: Q = URL origine, R = URL acquisto.
+        // Per Taobao entrambi puntano all’articolo; il link VigorBuy NON viene inventato.
+        const sourceForQ = itemUrl;
 
         const row = padToLen(
           [
@@ -1366,7 +1393,7 @@ async function main() {
             img1to8[7] || "",
             extra.length ? extra.join(", ") : "",
             "ok",
-            shopForQ,
+            sourceForQ,
             itemUrl,
             priceCny != null ? String(priceCny) : "",
             "",
@@ -1457,10 +1484,10 @@ async function main() {
         for (const it of items) {
           const itemId = String(it?.itemId || "").trim();
           const itemUrl = canonicalizeTaobaoItemUrl(String(it?.itemUrl || ""));
-          if (!itemId || !itemUrl) continue;
+          if (!itemId || !itemUrl || !extractTaobaoItemId(itemUrl)) continue;
 
           const doneKey = makeDoneKey(seller, itemUrl);
-          if (RESUME && checkpoint.done[doneKey]) continue;
+          if (RESUME && !DRY_RUN && checkpoint.done[doneKey]) continue;
 
           const key = `${seller.toLowerCase()}||${itemUrl}`;
           if (SKIP_EXISTING && byKey.has(key)) continue;
@@ -1499,13 +1526,17 @@ async function main() {
           }
 
           const goodGallery = pickBestProductImages(gallery, TAO_MAX_IMAGES);
+          if (!goodGallery.length || (priceCny == null && !ALLOW_INCOMPLETE)) {
+            console.log("⛔ SKIP catalog item: immagini o prezzo non affidabili:", itemUrl);
+            continue;
+          }
           const img1to8 = goodGallery.slice(0, 8);
           const extra = goodGallery.slice(8);
 
           const id = buildStableId(seller, itemUrl);
           const slugBase = buildUniqueSlug(titleFinal || "item", seller, itemUrl);
 
-          const shopForQ = String(job.shop || "").trim() || urlRaw;
+          const sourceForQ = itemUrl;
 
           const row = padToLen(
             [
@@ -1525,7 +1556,7 @@ async function main() {
               img1to8[7] || "",
               extra.length ? extra.join(", ") : "",
               "ok",
-              shopForQ,
+              sourceForQ,
               itemUrl,
               priceCny != null ? String(priceCny) : "",
               "",

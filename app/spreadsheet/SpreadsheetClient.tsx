@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toUsFansProductUrl } from "../../data/affiliate";
 import { imgProxy, type ImgSize } from "@/src/lib/imgProxy";
 import { toggleFavorite, isFavorite, getFavoritesCount, subscribeFavorites } from "@/src/lib/favorites";
+import { getPrimaryAgentHref } from "@/src/lib/agents";
+import FilterDropdown from "@/components/FilterDropdown";
+import HomeButton from "@/components/HomeButton";
+import { cardAccentStyle } from "@/src/lib/cardAccent";
 
 type SheetItemLite = {
   id?: string;
@@ -21,7 +26,7 @@ type SheetItemLite = {
   [key: string]: any;
 };
 
-type SortMode = "default" | "price_desc" | "price_asc";
+type SortMode = "default" | "price_desc" | "price_asc" | "views";
 type PickerKind = "sort" | "seller" | "brand" | "category";
 
 function norm(s: string) {
@@ -130,7 +135,7 @@ function buildVigorBuyLink(item: SheetItemLite) {
 }
 
 function formatEur(n: number) {
-  return `€ ${n.toFixed(2)}`;
+  return `${n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 }
 
 function isYupooUrl(raw: string) {
@@ -237,6 +242,32 @@ function ShuffleIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+const FI = { viewBox: "0 0 24 24", fill: "none", className: "h-[17px] w-[17px]", "aria-hidden": true } as const;
+const FS = { stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const SortIcon = () => (
+  <svg {...FI}><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3" {...FS} /></svg>
+);
+const StoreIcon = () => (
+  <svg {...FI}><path d="M4 9.5 5.5 4.5h13L20 9.5M4 9.5c0 1.4 1.1 2.5 2.5 2.5S9 10.9 9 9.5c0 1.4 1.1 2.5 2.5 2.5h1c1.4 0 2.5-1.1 2.5-2.5 0 1.4 1.1 2.5 2.5 2.5S20 10.9 20 9.5M5.5 12v7.5h13V12M10 19.5v-4h4v4" {...FS} /></svg>
+);
+const TagIcon = () => (
+  <svg {...FI}><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0z" {...FS} /><circle cx="8" cy="8" r="1.4" fill="currentColor" /></svg>
+);
+const GridIcon = () => (
+  <svg {...FI}><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" {...FS} /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" {...FS} /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" {...FS} /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" {...FS} /></svg>
+);
+const ResetIcon = ({ className = "h-[17px] w-[17px]" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7" {...FS} /></svg>
+);
+
+
+/* Bordo sfumato viola→smeraldo per il pulsante Shuffle */
+const SHUFFLE_STYLE: CSSProperties = {
+  background:
+    "linear-gradient(180deg, rgba(24,22,32,0.96), rgba(12,12,16,0.96)) padding-box, linear-gradient(110deg, #c4b5fd, #a78bfa 35%, #6ee7b7) border-box",
+  border: "1px solid transparent",
+};
+
 function ChevronDown({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
@@ -266,6 +297,7 @@ export default function SpreadsheetClient({
   pageSize,
   facets,
   initialFilters,
+  viewsEnabled = false,
 }: {
   items: SheetItemLite[];
   page: number;
@@ -280,6 +312,7 @@ export default function SpreadsheetClient({
     seller: string;
     order: "default" | "random";
   };
+  viewsEnabled?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -291,12 +324,23 @@ export default function SpreadsheetClient({
   const [categoryFilter, setCategoryFilter] = useState<string>(cleanFilter(initialFilters?.category));
   const [sortMode, setSortMode] = useState<SortMode>(() => {
   const s = searchParams?.get("sort");
-  return s === "price_desc" || s === "price_asc" ? s : "default";
+  return s === "price_desc" || s === "price_asc" || s === "views" ? s : "default";
 });
   const [showTop, setShowTop] = useState(false);
 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState<PickerKind | null>(null);
+
+  // Ingresso morbido quando si arriva dalla vetrina della home (swipe).
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    try {
+      if (sessionStorage.getItem("cc_swipe_to_sheet") === "1") {
+        sessionStorage.removeItem("cc_swipe_to_sheet");
+        rootRef.current?.classList.add("cc-sheet-in");
+      }
+    } catch {}
+  }, []);
   const [pickerQuery, setPickerQuery] = useState("");
 
   const [favCount, setFavCount] = useState(0);
@@ -447,7 +491,8 @@ export default function SpreadsheetClient({
       const cover = pickCover(it);
 
       const usfans = buildUsFansLink(it);
-      const vigorbuy = buildVigorBuyLink(it);
+      // Link dal foglio (colonna R); fallback sulla logica precedente per righe vecchie.
+      const vigorbuy = getPrimaryAgentHref(it) || buildVigorBuyLink(it);
 
       const priceRaw = (it as any)?.price_eur;
       const price = typeof priceRaw === "number" && Number.isFinite(priceRaw) ? priceRaw : null;
@@ -463,6 +508,7 @@ export default function SpreadsheetClient({
         price,
         usfans,
         vigorbuy,
+        views: typeof (it as any)?.views === "number" ? ((it as any).views as number) : null,
       };
     });
   }, [items]);
@@ -485,7 +531,8 @@ export default function SpreadsheetClient({
   const filtered = useMemo(() => {
     let out = normalized;
 
-    if (sortMode !== "default") {
+    // "Più visti" arriva già ordinato dal server (ordine globale).
+    if (sortMode === "price_desc" || sortMode === "price_asc") {
       out = [...out].sort((a, b) => {
         const pa = a.price;
         const pb = b.price;
@@ -499,6 +546,12 @@ export default function SpreadsheetClient({
     return out;
   }, [normalized, sortMode]);
 
+  const activeFilterCount =
+    (sellerFilter !== "all" ? 1 : 0) +
+    (brandFilter !== "all" ? 1 : 0) +
+    (categoryFilter !== "all" ? 1 : 0) +
+    (sortMode !== "default" ? 1 : 0);
+
   const hasFilters =
     q.trim().length > 0 ||
     sellerFilter !== "all" ||
@@ -506,7 +559,14 @@ export default function SpreadsheetClient({
     categoryFilter !== "all" ||
     sortMode !== "default";
 
-  const sortLabel = sortMode === "price_desc" ? "Prezzo ↓" : sortMode === "price_asc" ? "Prezzo ↑" : "";
+  const sortLabel =
+    sortMode === "price_desc"
+      ? "Prezzo decrescente"
+      : sortMode === "price_asc"
+        ? "Prezzo crescente"
+        : sortMode === "views"
+          ? "Più visti"
+          : "";
 
   const container = "mx-auto w-full max-w-[1700px] px-4 sm:px-5";
 
@@ -573,39 +633,44 @@ export default function SpreadsheetClient({
 
   const totalLabel = hasFilters ? "Risultati" : "Totale";
 
-  const selectClass =
-    "h-9 rounded-full px-3 bg-white/5 border border-white/10 text-[12px] text-white/90 outline-none focus:border-white/25";
   const btnCompact =
     "h-9 px-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/8 text-[12px] text-white/85 transition leading-none whitespace-nowrap";
 
   const noResults = filtered.length === 0;
 
   const shufflePrimaryClass = [
-    "h-10 sm:h-9 px-4 sm:px-3.5 rounded-full inline-flex items-center justify-center gap-2",
-    "border border-white/15",
-    "bg-gradient-to-r from-violet-300/90 to-emerald-200/90",
-    "text-black font-semibold",
-    "hover:brightness-105 active:brightness-95",
-    "shadow-[0_14px_60px_rgba(160,140,255,0.18)]",
-    "transition",
-    "whitespace-nowrap",
+    "group relative h-10 px-4 rounded-full inline-flex items-center justify-center gap-2",
+    "text-[13px] font-semibold tracking-[0.01em] text-white",
+    "shadow-[0_10px_40px_rgba(167,139,250,0.22),inset_0_1px_0_rgba(255,255,255,0.08)]",
+    "hover:shadow-[0_14px_50px_rgba(110,231,183,0.28),inset_0_1px_0_rgba(255,255,255,0.12)]",
+    "hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]",
+    "transition duration-200 whitespace-nowrap",
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300/50",
   ].join(" ");
 
   const favoritesPillClass = [
-    "h-10 sm:h-9 px-3.5 rounded-full inline-flex items-center justify-center gap-2",
-    "border border-white/10 bg-white/5 hover:bg-white/8",
-    "text-[12px] text-white/85 transition whitespace-nowrap",
+    "group h-10 pl-1.5 pr-4 rounded-full inline-flex items-center justify-center gap-2.5",
+    "border border-white/10 bg-white/[0.04] hover:bg-white/[0.07] hover:border-rose-300/30",
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+    "text-[13px] font-medium text-white/85 hover:text-white transition duration-200 whitespace-nowrap",
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/40",
+  ].join(" ");
+
+  const homePillClass = [
+    "group h-10 pl-1.5 pr-4 rounded-full inline-flex items-center gap-2.5",
+    "border border-white/10 bg-white/[0.04] hover:bg-white/[0.07] hover:border-white/20",
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+    "text-[13px] font-medium text-white/80 hover:text-white transition duration-200",
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30",
   ].join(" ");
 
   const pagerClass =
     "flex items-center h-11 rounded-full border border-white/10 bg-black/45 backdrop-blur-xl overflow-hidden shadow-[0_20px_90px_rgba(0,0,0,0.45)]";
 
   const mobileWrap = "sm:hidden mx-auto w-full max-w-[520px]";
-  const navCircle =
-    "h-10 w-10 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.07] text-white/85 inline-flex items-center justify-center transition";
 
   const searchInput =
-    "h-10 w-full rounded-full pl-4 pr-10 bg-white/5 border border-white/10 text-[16px] text-white/90 outline-none focus:border-white/25";
+    "h-10 w-full rounded-full pl-10 pr-10 bg-[linear-gradient(100deg,rgba(139,92,246,0.10),rgba(56,189,248,0.06),rgba(52,211,153,0.08))] border border-violet-300/25 text-[16px] text-white/90 placeholder:text-white/35 outline-none transition focus:border-violet-300/50 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(167,139,250,0.14)]";
 
   const pillSecondary =
     "h-10 w-full rounded-full border border-white/10 bg-white/5 hover:bg-white/8 text-[13px] text-white/85 transition inline-flex items-center justify-center gap-1.5";
@@ -613,7 +678,7 @@ export default function SpreadsheetClient({
     "rounded-3xl border border-white/10 bg-white/[0.03] shadow-[0_20px_90px_rgba(0,0,0,0.45)] overflow-hidden";
   const panelInner = "p-3";
   const pickerBtn =
-    "h-11 w-full rounded-full px-3 bg-white/5 border border-white/10 text-[13px] text-white/90 outline-none hover:bg-white/7 transition flex items-center justify-between";
+    "h-11 w-full rounded-full pl-1.5 pr-3 gap-2 bg-[rgba(var(--tone),0.08)] border border-[rgba(var(--tone),0.3)] text-[13px] text-white/90 outline-none hover:bg-[rgba(var(--tone),0.14)] transition flex items-center justify-between";
   const resetMobile =
     "h-11 w-full rounded-full border border-white/10 bg-white/5 hover:bg-white/8 text-[13px] text-white/85 transition inline-flex items-center justify-center";
 
@@ -639,9 +704,10 @@ export default function SpreadsheetClient({
       return {
         title: "Ordina",
         options: [
-          { value: "default", label: "Ordina" },
-          { value: "price_desc", label: "Prezzo ↓" },
-          { value: "price_asc", label: "Prezzo ↑" },
+          { value: "default", label: "Consigliati" },
+          { value: "price_asc", label: "Prezzo crescente" },
+          { value: "price_desc", label: "Prezzo decrescente" },
+          ...(viewsEnabled ? [{ value: "views", label: "Più visti" }] : []),
         ],
       };
     }
@@ -664,7 +730,7 @@ export default function SpreadsheetClient({
       };
     }
     return base;
-  }, [pickerOpen, sellers, brands, categories]);
+  }, [pickerOpen, sellers, brands, categories, viewsEnabled]);
 
   const pickerNeedsSearch = (pickerData?.options?.length ?? 0) > 12;
 
@@ -776,16 +842,17 @@ export default function SpreadsheetClient({
   }
 
   return (
-    <div className="min-h-screen w-full">
+    <div ref={rootRef} className="min-h-screen w-full">
+      <style>{`@keyframes ccSheetIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}.cc-sheet-in{animation:ccSheetIn .45s cubic-bezier(.2,.7,.2,1) both}`}</style>
       {/* STICKY TOP */}
       <div className="sticky top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
         <div className={`${container} pt-3 pb-3 sm:pt-7 sm:pb-5`}>
           {/* ✅ MOBILE HEADER */}
           <div className={mobileWrap}>
-            <div className="grid grid-cols-[40px_1fr_40px] gap-2 items-center">
-              <Link href="/" className={navCircle} title="Home" aria-label="Home">
-                ←
-              </Link>
+            <div className="mb-2 flex">
+              <HomeButton className="h-9" />
+            </div>
+            <div className="grid grid-cols-[1fr] gap-2 items-center">
 
               <div className="relative">
                 <input
@@ -795,7 +862,7 @@ export default function SpreadsheetClient({
                   onCompositionStart={onSearchCompositionStart}
                   onCompositionEnd={onSearchCompositionEnd}
                   onKeyDown={onSearchKeyDown}
-                  placeholder="Cerca (brand, seller, categoria, titolo)…"
+                  placeholder="Cerca articoli…"
                   className={searchInput}
                   inputMode="search"
                   enterKeyHint="search"
@@ -803,6 +870,11 @@ export default function SpreadsheetClient({
                   autoCapitalize="none"
                   spellCheck={false}
                 />
+
+                <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[17px] w-[17px] text-violet-300" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+                  <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
 
                 {q && (
                   <button
@@ -817,7 +889,6 @@ export default function SpreadsheetClient({
                 )}
               </div>
 
-              <div className="h-10 w-10" aria-hidden="true" />
             </div>
 
             <div className="mt-2 grid grid-cols-3 gap-2">
@@ -827,17 +898,30 @@ export default function SpreadsheetClient({
                 className={pillSecondary}
                 title={filtersOpen ? "Chiudi filtri" : "Apri filtri"}
               >
-                {filtersOpen ? "Chiudi filtri" : "Filtri"}
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+                  <path d="M4 6.5h16M7 12h10M10 17.5h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                {filtersOpen ? "Chiudi" : "Filtri"}
+                {activeFilterCount > 0 ? (
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-violet-400 text-[10px] font-bold text-white tabular-nums">
+                    {activeFilterCount}
+                  </span>
+                ) : null}
               </button>
 
-              <Link href="/favorites" className={pillSecondary} title="I tuoi preferiti">
-                <HeartIcon filled={favCount > 0} className={favCount > 0 ? "h-4 w-4 text-rose-300" : "h-4 w-4"} />
-                {favCount > 0 ? favCount : "Pref."}
+              <Link href="/favorites" className={`${pillSecondary} hover:border-rose-300/30`} title="I tuoi preferiti">
+                <HeartIcon filled={favCount > 0} className="h-4 w-4 text-rose-300" />
+                <span>Preferiti</span>
+                {favCount > 0 ? (
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-400 text-[10px] font-bold text-white tabular-nums">
+                    {favCount}
+                  </span>
+                ) : null}
               </Link>
 
-              <button type="button" onClick={shuffleNow} className={shufflePrimaryClass} title="Mischia articoli">
-                <ShuffleIcon className="h-[18px] w-[18px]" />
-                Shuffle
+              <button type="button" onClick={shuffleNow} className={shufflePrimaryClass} style={SHUFFLE_STYLE} title="Mischia articoli">
+                <ShuffleIcon className="h-[17px] w-[17px] text-emerald-200 transition-transform duration-300 group-hover:rotate-180" />
+                <span className="bg-gradient-to-r from-violet-200 to-emerald-200 bg-clip-text text-transparent">Shuffle</span>
               </button>
             </div>
 
@@ -845,29 +929,33 @@ export default function SpreadsheetClient({
               <div className={`mt-3 ${panel}`}>
                 <div className={panelInner}>
                   <div className="grid grid-cols-2 gap-2">
-                    <button type="button" className={pickerBtn} onClick={() => openPicker("sort")}>
-                      <span className="truncate">{labelFor("sort")}</span>
+                    <button type="button" className={pickerBtn} style={{ ["--tone" as string]: "167, 139, 250" } as CSSProperties} onClick={() => openPicker("sort")}>
+                      <span className="h-8 w-8 shrink-0 rounded-full inline-flex items-center justify-center bg-[rgba(var(--tone),0.18)] text-[rgb(var(--tone))]"><SortIcon /></span>
+                      <span className="flex-1 truncate text-left">{labelFor("sort")}</span>
                       <span className="text-white/55">
                         <ChevronDown />
                       </span>
                     </button>
 
-                    <button type="button" className={pickerBtn} onClick={() => openPicker("seller")}>
-                      <span className="truncate">{labelFor("seller")}</span>
+                    <button type="button" className={pickerBtn} style={{ ["--tone" as string]: "56, 189, 248" } as CSSProperties} onClick={() => openPicker("seller")}>
+                      <span className="h-8 w-8 shrink-0 rounded-full inline-flex items-center justify-center bg-[rgba(var(--tone),0.18)] text-[rgb(var(--tone))]"><StoreIcon /></span>
+                      <span className="flex-1 truncate text-left">{labelFor("seller")}</span>
                       <span className="text-white/55">
                         <ChevronDown />
                       </span>
                     </button>
 
-                    <button type="button" className={pickerBtn} onClick={() => openPicker("brand")}>
-                      <span className="truncate">{labelFor("brand")}</span>
+                    <button type="button" className={pickerBtn} style={{ ["--tone" as string]: "251, 146, 60" } as CSSProperties} onClick={() => openPicker("brand")}>
+                      <span className="h-8 w-8 shrink-0 rounded-full inline-flex items-center justify-center bg-[rgba(var(--tone),0.18)] text-[rgb(var(--tone))]"><TagIcon /></span>
+                      <span className="flex-1 truncate text-left">{labelFor("brand")}</span>
                       <span className="text-white/55">
                         <ChevronDown />
                       </span>
                     </button>
 
-                    <button type="button" className={pickerBtn} onClick={() => openPicker("category")}>
-                      <span className="truncate">{labelFor("category")}</span>
+                    <button type="button" className={pickerBtn} style={{ ["--tone" as string]: "52, 211, 153" } as CSSProperties} onClick={() => openPicker("category")}>
+                      <span className="h-8 w-8 shrink-0 rounded-full inline-flex items-center justify-center bg-[rgba(var(--tone),0.18)] text-[rgb(var(--tone))]"><GridIcon /></span>
+                      <span className="flex-1 truncate text-left">{labelFor("category")}</span>
                       <span className="text-white/55">
                         <ChevronDown />
                       </span>
@@ -943,125 +1031,182 @@ export default function SpreadsheetClient({
             <div className="relative flex items-center justify-center">
               <Link
                 href="/"
-                className={`${chipBase} absolute left-0 top-1/2 -translate-y-1/2 hidden sm:inline-flex`}
-                title="Home"
+                className={`${homePillClass} absolute left-0 top-1/2 -translate-y-1/2 hidden sm:inline-flex`}
+                title="Torna alla home"
               >
-                ← Home
+                <span className="h-7 w-7 rounded-full bg-white/[0.08] ring-1 ring-white/10 inline-flex items-center justify-center transition group-hover:bg-white/[0.14]">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5">
+                    <path d="M12 4.5 6.5 10l5.5 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                Torna alla home
               </Link>
 
-              <div className="relative w-full max-w-[780px] px-10 sm:px-12 md:px-0">
-                <input
-                  ref={inputRef}
-                  value={q}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  onCompositionStart={onSearchCompositionStart}
-                  onCompositionEnd={onSearchCompositionEnd}
-                  onKeyDown={onSearchKeyDown}
-                  placeholder="Cerca (brand, seller, categoria, titolo)…"
-                  className="h-11 w-full rounded-full px-4 pr-10 bg-white/5 border border-white/10 text-sm text-white/90 outline-none focus:border-white/25"
-                  inputMode="search"
-                  enterKeyHint="search"
-                  autoCorrect="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
+              <div className="group/search relative w-full max-w-[780px] px-10 sm:px-12 md:px-0">
+                {/* alone dietro la barra quando è attiva */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-10 sm:inset-x-12 md:inset-x-0 -inset-y-2 rounded-full opacity-40 blur-2xl transition duration-300 group-focus-within/search:opacity-100"
+                  style={{ background: "linear-gradient(90deg, rgba(167,139,250,0.28), rgba(56,189,248,0.18), rgba(244,114,182,0.16), rgba(110,231,183,0.22))" }}
                 />
-
-                {q && (
-                  <button
-                    type="button"
-                    onClick={clearQuery}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 text-sm transition"
-                    title="Svuota"
+                {/* bordo sfumato: si accende quando scrivi */}
+                <div className="relative rounded-full p-px">
+                  {/* bordo sfumato sempre visibile (tenue) */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full opacity-60 transition duration-300 group-hover/search:opacity-90 group-focus-within/search:opacity-0"
+                    style={{ background: "linear-gradient(100deg, rgba(196,181,253,0.7), rgba(56,189,248,0.55) 35%, rgba(244,114,182,0.5) 65%, rgba(110,231,183,0.7))" }}
+                  />
+                  {/* bordo pieno quando scrivi */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full opacity-0 transition duration-300 group-focus-within/search:opacity-100"
+                    style={{ background: "linear-gradient(100deg, #c4b5fd, #38bdf8 35%, #f472b6 65%, #6ee7b7)" }}
+                  />
+                  <div
+                    className="relative rounded-full"
+                    style={{ background: "linear-gradient(100deg, #141320, #0e1117 50%, #0f1614)" }}
                   >
-                    ×
-                  </button>
-                )}
+                    <input
+                      ref={inputRef}
+                      value={q}
+                      onChange={(e) => onSearchChange(e.target.value)}
+                      onCompositionStart={onSearchCompositionStart}
+                      onCompositionEnd={onSearchCompositionEnd}
+                      onKeyDown={onSearchKeyDown}
+                      placeholder="Cerca brand, seller, categoria o titolo…"
+                      className="h-[52px] w-full rounded-full pl-[60px] pr-28 bg-transparent text-[15px] text-white placeholder:text-white/45 outline-none caret-violet-300"
+                      inputMode="search"
+                      enterKeyHint="search"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                    />
+
+                    <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full inline-flex items-center justify-center bg-gradient-to-br from-violet-500/40 via-sky-400/25 to-emerald-400/30 ring-1 ring-white/15 text-white shadow-[0_0_18px_rgba(167,139,250,0.35)] transition duration-300 group-focus-within/search:from-violet-500/70 group-focus-within/search:via-sky-400/50 group-focus-within/search:to-emerald-400/60 group-focus-within/search:shadow-[0_0_24px_rgba(110,231,183,0.45)]">
+                      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+                        <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      </svg>
+                    </span>
+
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                      {q ? (
+                        <button
+                          type="button"
+                          onClick={clearQuery}
+                          className="h-9 pl-2.5 pr-3 rounded-full inline-flex items-center gap-1.5 bg-white/[0.07] hover:bg-white/[0.12] text-[12px] text-white/75 hover:text-white transition"
+                          title="Svuota ricerca"
+                        >
+                          <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+                            <path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                          </svg>
+                          Svuota
+                        </button>
+                      ) : (
+                        <span className="pointer-events-none hidden md:inline-flex items-center gap-1.5 pr-2 text-[11px] text-white/35">
+                          premi
+                          <kbd className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-violet-300/30 border-b-violet-300/50 bg-violet-400/10 px-1.5 text-[11px] text-violet-200 font-sans shadow-[0_1px_0_rgba(196,181,253,0.15)]">
+                            /
+                          </kbd>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="mt-4 flex justify-center">
-              <div className="w-full max-w-[1200px] flex flex-wrap items-center justify-center gap-2">
-                <select
+              <div
+                className="w-full max-w-[1040px] flex items-center gap-1 rounded-[18px] border border-transparent p-1 shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_50px_rgba(139,92,246,0.08)]"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(20,19,26,0.97), rgba(12,12,16,0.97)) padding-box, linear-gradient(90deg, rgba(167,139,250,0.55), rgba(56,189,248,0.45), rgba(251,146,60,0.45), rgba(52,211,153,0.55)) border-box",
+                }}
+              >
+                <FilterDropdown
+                  variant="segment"
+                  icon={<SortIcon />}
+                  className="flex-1 min-w-0"
+                  tone="167, 139, 250"
+                  label="Ordina"
                   value={sortMode}
-                  onChange={(e) => {
-                    const s = e.target.value as SortMode;
+                  neutralValue="default"
+                  options={[
+                    { value: "default", label: "Consigliati" },
+                    { value: "price_asc", label: "Prezzo crescente" },
+                    { value: "price_desc", label: "Prezzo decrescente" },
+                    ...(viewsEnabled ? [{ value: "views", label: "Più visti" }] : []),
+                  ]}
+                  onChange={(v) => {
+                    const s = v as SortMode;
                     setSortMode(s);
                     go(1, { sort: s }, "replace");
                   }}
-                  style={{ colorScheme: "dark" }}
-                  className={`${selectClass} w-[160px] sm:w-[170px] md:w-[190px]`}
-                >
-                  <option value="default">Ordina</option>
-                  <option value="price_desc">Prezzo ↓</option>
-                  <option value="price_asc">Prezzo ↑</option>
-                </select>
+                />
 
-                <select
+                <span aria-hidden="true" className="h-8 w-px shrink-0 bg-white/10" />
+                <FilterDropdown
+                  variant="segment"
+                  icon={<StoreIcon />}
+                  className="flex-1 min-w-0"
+                  tone="56, 189, 248"
+                  label="Seller"
                   value={sellerFilter}
-                  onChange={(e) => {
-                    const v = e.target.value;
+                  neutralValue="all"
+                  options={[{ value: "all", label: "Tutti" }, ...sellers.map((x) => ({ value: x, label: x }))]}
+                  onChange={(v) => {
                     setSellerFilter(v);
                     setBrandFilter("all");
                     setCategoryFilter("all");
                     go(1, { seller: v, brand: "all", category: "all" }, "push");
                   }}
-                  style={{ colorScheme: "dark" }}
-                  className={`${selectClass} w-[160px] sm:w-[170px] md:w-[190px]`}
-                >
-                  <option value="all">Seller: Tutti</option>
-                  {sellers.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                />
 
-                <select
+                <span aria-hidden="true" className="h-8 w-px shrink-0 bg-white/10" />
+                <FilterDropdown
+                  variant="segment"
+                  icon={<TagIcon />}
+                  className="flex-1 min-w-0"
+                  tone="251, 146, 60"
+                  label="Brand"
                   value={brandFilter}
-                  onChange={(e) => {
-                    const v = e.target.value;
+                  neutralValue="all"
+                  options={[{ value: "all", label: "Tutti" }, ...brands.map((x) => ({ value: x, label: x }))]}
+                  onChange={(v) => {
                     setBrandFilter(v);
                     go(1, { brand: v }, "push");
                   }}
-                  style={{ colorScheme: "dark" }}
-                  className={`${selectClass} w-[160px] sm:w-[170px] md:w-[190px]`}
-                >
-                  <option value="all">Brand: Tutti</option>
-                  {brands.map((b) => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
+                />
 
-                <select
+                <span aria-hidden="true" className="h-8 w-px shrink-0 bg-white/10" />
+                <FilterDropdown
+                  variant="segment"
+                  icon={<GridIcon />}
+                  className="flex-1 min-w-0"
+                  tone="52, 211, 153"
+                  label="Categoria"
                   value={categoryFilter}
-                  onChange={(e) => {
-                    const v = e.target.value;
+                  neutralValue="all"
+                  align="right"
+                  options={[{ value: "all", label: "Tutte" }, ...categories.map((x) => ({ value: x, label: x }))]}
+                  onChange={(v) => {
                     setCategoryFilter(v);
                     go(1, { category: v }, "push");
                   }}
-                  style={{ colorScheme: "dark" }}
-                  className={`${selectClass} w-[160px] sm:w-[170px] md:w-[190px]`}
-                >
-                  <option value="all">Categoria: Tutte</option>
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
+                />
 
+                <span aria-hidden="true" className="h-8 w-px shrink-0 bg-white/10" />
                 <button
                   type="button"
                   onClick={resetAll}
-                  className={[
-                    btnCompact,
-                    hasFilters ? "border-white/12 bg-white/[0.06]" : "opacity-55 hover:opacity-80",
-                  ].join(" ")}
-                  title="Pulisci filtri"
+                  disabled={!hasFilters}
+                  className="group h-[52px] shrink-0 rounded-[14px] px-3.5 inline-flex items-center gap-2 text-[12.5px] font-medium transition text-rose-200/90 hover:bg-rose-400/10 hover:text-rose-100 disabled:text-white/25 disabled:hover:bg-transparent disabled:cursor-default"
+                  title="Azzera tutti i filtri"
                 >
-                  Reset
+                  <ResetIcon className="h-[17px] w-[17px] transition-transform duration-300 group-enabled:group-hover:-rotate-180" />
+                  <span className="hidden lg:inline">Azzera</span>
                 </button>
               </div>
             </div>
@@ -1105,27 +1250,34 @@ export default function SpreadsheetClient({
             ) : null}
 
             <div className="mt-4 flex items-center justify-between gap-2">
-              <div className="text-[12px] text-white/55">
-                {totalLabel}: <span className="text-white/90 font-semibold">{totalItems}</span>
-                <span className="ml-3 text-white/35">
-                  Pag {page}/{totalPages}
-                </span>
+              <div className="flex items-baseline gap-3">
+                <div className="text-[13px] text-white/55">
+                  <span className="text-white font-semibold tabular-nums">{totalItems.toLocaleString("it-IT")}</span>{" "}
+                  {hasFilters ? (totalItems === 1 ? "risultato" : "risultati") : totalItems === 1 ? "articolo" : "articoli"}
+                </div>
+                {totalPages > 1 ? (
+                  <div className="text-[12px] text-white/35 tabular-nums">
+                    Pagina {page} di {totalPages}
+                  </div>
+                ) : null}
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
                 <Link href="/favorites" className={favoritesPillClass} title="I tuoi preferiti">
-                  <HeartIcon filled={favCount > 0} className={favCount > 0 ? "h-4 w-4 text-rose-300" : "h-4 w-4"} />
+                  <span className="h-7 w-7 rounded-full bg-rose-400/15 ring-1 ring-rose-300/25 inline-flex items-center justify-center transition group-hover:bg-rose-400/25 group-hover:scale-105">
+                    <HeartIcon filled={favCount > 0} className="h-[14px] w-[14px] text-rose-300" />
+                  </span>
                   Preferiti
                   {favCount > 0 ? (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white/15 text-[10px] font-semibold text-white">
+                    <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-400 text-[11px] font-bold text-white tabular-nums shadow-[0_0_12px_rgba(251,113,133,0.5)]">
                       {favCount}
                     </span>
                   ) : null}
                 </Link>
 
-                <button type="button" onClick={shuffleNow} className={shufflePrimaryClass} title="Mischia articoli">
-                  <ShuffleIcon className="h-[18px] w-[18px]" />
-                  Shuffle
+                <button type="button" onClick={shuffleNow} className={shufflePrimaryClass} style={SHUFFLE_STYLE} title="Mischia articoli">
+                  <ShuffleIcon className="h-[17px] w-[17px] text-emerald-200 transition-transform duration-300 group-hover:rotate-180" />
+                  <span className="bg-gradient-to-r from-violet-200 to-emerald-200 bg-clip-text text-transparent">Shuffle</span>
                 </button>
               </div>
             </div>
@@ -1182,11 +1334,15 @@ export default function SpreadsheetClient({
                         router.push(itemHref(x.slug));
                       }
                     }}
+                    style={cardAccentStyle(x.slug)}
                     className={[
-                      "relative group cursor-pointer rounded-3xl border border-white/10 bg-white/[0.04] overflow-hidden cv-auto",
-                      "shadow-[0_40px_140px_rgba(0,0,0,0.55)] transition",
-                      "hover:border-white/20 hover:bg-white/[0.06] hover:-translate-y-[2px]",
-                      "focus:outline-none focus:ring-2 focus:ring-white/20",
+                      "relative group cursor-pointer rounded-3xl border overflow-hidden cv-auto",
+                      "flex flex-col h-full bg-white/[0.03]",
+                      "border-[color:rgba(var(--accent),0.22)]",
+                      "shadow-[0_30px_100px_rgba(0,0,0,0.55)] transition duration-300",
+                      "hover:border-[color:rgba(var(--accent),0.5)] hover:-translate-y-[3px]",
+                      "hover:shadow-[0_24px_70px_rgba(var(--accent),0.22)]",
+                      "focus:outline-none focus:ring-2 focus:ring-[color:rgba(var(--accent),0.5)]",
                     ].join(" ")}
                   >
                     <button
@@ -1203,7 +1359,7 @@ export default function SpreadsheetClient({
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none"
                       style={{
                         background:
-                          "radial-gradient(900px circle at 20% -10%, rgba(255,255,255,0.12), transparent 55%), radial-gradient(650px circle at 80% 0%, rgba(160,140,255,0.14), transparent 55%)",
+                          "radial-gradient(600px circle at 50% 120%, rgba(var(--accent),0.20), transparent 60%)",
                       }}
                     />
 
@@ -1232,18 +1388,42 @@ export default function SpreadsheetClient({
                       ) : null}
                     </div>
 
-                    <div className="relative p-3">
-                      <div className="text-white/92 font-semibold leading-tight line-clamp-2 text-[13px] tracking-[0.01em]">
+                    {/* linea d'accento tra foto e testo */}
+                    <div
+                      className="h-[2px] w-full opacity-70 group-hover:opacity-100 transition"
+                      style={{ background: "linear-gradient(90deg, transparent, rgba(var(--accent),0.9), transparent)" }}
+                    />
+
+                    <div
+                      className="relative p-3 flex flex-col flex-1"
+                      style={{ background: "linear-gradient(180deg, rgba(var(--accent),0.10) 0%, rgba(var(--accent),0.02) 60%, transparent 100%)" }}
+                    >
+                      <div className="text-white/92 font-semibold leading-tight line-clamp-2 min-h-[2.5em] text-[13px] tracking-[0.01em]">
                         {x.title}
                       </div>
 
-                      {meta ? (
-                        <div className="mt-2 text-[11px] text-white/55 truncate">{meta}</div>
-                      ) : (
-                        <div className="mt-2 h-[16px]" />
-                      )}
+                      <div className="mt-2 flex items-center gap-2 text-[11px] text-white/55 min-h-[16px]">
+                        {meta ? (
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <span
+                              className="h-1.5 w-1.5 rounded-full shrink-0"
+                              style={{ background: "rgb(var(--accent))", boxShadow: "0 0 8px rgba(var(--accent),0.8)" }}
+                            />
+                            <span className="truncate">{meta}</span>
+                          </span>
+                        ) : null}
+                        {typeof x.views === "number" ? (
+                          <span className="ml-auto shrink-0 inline-flex items-center gap-1 text-white/60 tabular-nums" title="Visualizzazioni">
+                            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" aria-hidden="true">
+                              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+                            </svg>
+                            {x.views.toLocaleString("it-IT")}
+                          </span>
+                        ) : null}
+                      </div>
 
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-auto pt-3 grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           disabled={!x.vigorbuy}
@@ -1261,13 +1441,14 @@ export default function SpreadsheetClient({
                           }}
                           className="
                             inline-flex items-center justify-center
+                            h-8 w-full
                             rounded-full
                             border border-[#ff6a86]/40
                             bg-gradient-to-r
                             from-[#ff4f70]
                             to-[#f80046]
-                            px-3 py-1.5
-                            text-[11px] font-extrabold text-white
+                            px-2
+                            text-[11px] font-extrabold text-white whitespace-nowrap
                             shadow-[0_8px_24px_rgba(248,0,70,0.24)]
                             transition-all duration-200
                             hover:brightness-110
@@ -1277,6 +1458,30 @@ export default function SpreadsheetClient({
                           "
                         >
                           VigorBuy
+                        </button>
+
+                        {/* Porta alla pagina prodotto, dove ci sono tutti gli agent */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            router.push(`${itemHref(x.slug)}#agenti`);
+                          }}
+                          className="
+                            inline-flex items-center justify-center
+                            h-8 w-full
+                            rounded-full
+                            border border-white/15
+                            bg-white/[0.07]
+                            px-2
+                            text-[11px] font-extrabold text-white/90 whitespace-nowrap
+                            transition-all duration-200
+                            hover:bg-white/[0.12]
+                            hover:border-white/25
+                          "
+                        >
+                          Altri agent
                         </button>
                       </div>
                     </div>
@@ -1376,7 +1581,12 @@ export default function SpreadsheetClient({
                   </div>
                 ) : null}
 
-                <div className="mt-3 max-h-[60vh] overflow-auto -mx-2 px-2 pb-2 [-webkit-overflow-scrolling:touch]">
+                <div
+                  className={[
+                    "mt-3 max-h-[60vh] overflow-auto -mx-2 px-2 pb-2 [-webkit-overflow-scrolling:touch]",
+                    pickerFilteredOptions.length > 10 ? "grid grid-cols-2 gap-1.5 content-start" : "",
+                  ].join(" ")}
+                >
                   {pickerFilteredOptions.map((opt) => {
                     const current = pickerCurrentValue(pickerOpen);
                     const selected = String(current) === String(opt.value);
@@ -1386,19 +1596,21 @@ export default function SpreadsheetClient({
                         type="button"
                         onClick={() => applyPickerValue(pickerOpen, opt.value)}
                         className={[
-                          "w-full h-12 px-4 rounded-2xl flex items-center justify-between text-left transition",
+                          "w-full h-12 px-4 rounded-2xl flex items-center justify-between gap-2 text-left transition",
+                          pickerFilteredOptions.length > 10 && (opt.value === "all" || opt.value === "default") ? "col-span-2" : "",
+                          pickerFilteredOptions.length > 10 ? "h-11 px-3" : "",
                           "border border-transparent",
                           selected ? "bg-white/10 border-white/10" : "hover:bg-white/7",
                         ].join(" ")}
                       >
-                        <span className="text-[15px] text-white/90 truncate">{opt.label}</span>
+                        <span className={`${pickerFilteredOptions.length > 10 ? "text-[13.5px]" : "text-[15px]"} text-white/90 truncate`}>{opt.label}</span>
                         {selected ? <span className="text-white/70 text-[14px]">✓</span> : null}
                       </button>
                     );
                   })}
 
                   {pickerFilteredOptions.length === 0 ? (
-                    <div className="py-10 text-center text-white/45 text-sm">Nessun risultato</div>
+                    <div className="col-span-2 py-10 text-center text-white/45 text-sm">Nessun risultato</div>
                   ) : null}
                 </div>
 

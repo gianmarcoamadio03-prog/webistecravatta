@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
+import HomeButton from "@/components/HomeButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BrandSection } from "@/data/sellerDirectoryFromSheet";
 
@@ -154,9 +155,10 @@ export default function SellersDirectory({ brands }: { brands: BrandSection[] })
     }).filter(brand => !q || brand.name.toLocaleLowerCase("it").includes(q) || brand.sellers.length > 0);
   }, [brands, search]);
   const totalSellers = new Set(brands.flatMap(b => b.sellers.map(s => s.name.trim().toLocaleLowerCase("it")))).size;
-  return <main className="relative min-h-screen bg-[#070709] px-4 pb-28 pt-24 text-white md:px-8 md:pt-32">
+  return <main className="relative min-h-screen bg-[#070709] px-4 pb-28 pt-5 text-white md:px-8 md:pt-7">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[450px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(149,110,255,.17),transparent_65%)]" />
     <div className="relative mx-auto max-w-7xl">
+      <div className="mb-14 flex md:mb-20"><HomeButton /></div>
       <div className="mb-12 text-center">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[.32em] text-violet-300">CRAVATTA DIRECTORY</p>
         <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Seller per <span className="bg-gradient-to-r from-[#c1a3ff] to-[#70d6bd] bg-clip-text text-transparent">brand</span></h1>
