@@ -45,3 +45,15 @@ build.log
 *.pre-colors
 *.pre-masonry
 *.before-*
+
+# file locali da non pubblicare
+*.zip
+*.pre-audit
+*.bak
+*.backup
+*-backup
+scraper/ai_cache.jsonl
+scraper/*_state.json
+service-account.json
+.env*
+!.env.example
