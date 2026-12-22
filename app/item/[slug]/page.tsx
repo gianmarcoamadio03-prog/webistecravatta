@@ -13,6 +13,7 @@ import { cardAccentStyle } from "@/src/lib/cardAccent";
 import HomeButton from "@/components/HomeButton";
 import { getPrimaryAgentHref, getOtherAgentLinks, OTHER_AGENTS } from "@/src/lib/agents";
 import { parseCny, cnyToEur, formatEUR } from "@/src/lib/currency";
+import { getMarketCnyEur, agentPricesEur, type AgentKey } from "@/src/lib/agentPrices";
 import { normalizeSlug } from "@/src/lib/slug";
 
 export const revalidate = 300;
@@ -111,6 +112,8 @@ function AgentBtn({
   variant = "secondary",
   size = "md",
   tone,
+  price,
+  best,
 }: {
   href?: string;
   label: string;
@@ -118,8 +121,13 @@ function AgentBtn({
   variant?: "primary" | "secondary";
   size?: "md" | "sm";
   tone?: string;
+  /** Prezzo dell'articolo su questo agent (già formattato). */
+  price?: string;
+  /** Agent più conveniente: mostra il badge. */
+  best?: boolean;
 }) {
   const disabled = !href;
+  const withPrice = !!price && !disabled;
 
   const h = size === "sm" ? "h-10" : "h-11";
   const px = size === "sm" ? "px-3.5" : "px-4";
@@ -129,7 +137,9 @@ function AgentBtn({
   const icoBox = size === "sm" ? "h-6 w-6 rounded-[7px]" : "h-7 w-7 rounded-[8px]";
   const icoImg = "h-full w-full";
 
-  const base = `inline-flex w-full min-w-0 items-center justify-center gap-2 ${h} ${px} rounded-full border transition ${text} font-semibold whitespace-nowrap`;
+  const base = withPrice
+    ? `relative inline-flex w-full min-w-0 items-center justify-start gap-2.5 h-[58px] pl-3 pr-3 rounded-[20px] border transition ${text} font-semibold whitespace-nowrap`
+    : `inline-flex w-full min-w-0 items-center justify-center gap-2 ${h} ${px} rounded-full border transition ${text} font-semibold whitespace-nowrap`;
   const enabled =
     variant === "primary"
       ? "border-white/25 bg-gradient-to-r from-violet-300 to-emerald-200 text-black font-extrabold ring-1 ring-white/20 shadow-[0_12px_36px_rgba(160,140,255,0.35),0_0_0_1px_rgba(255,255,255,0.06)_inset] hover:brightness-105 hover:shadow-[0_14px_44px_rgba(160,140,255,0.5)] active:brightness-95"
@@ -149,7 +159,19 @@ function AgentBtn({
       <span className={`${icoBox} bg-white overflow-hidden shrink-0 ring-1 ring-black/10 shadow-[0_2px_6px_rgba(0,0,0,0.35)]`}>
         <img src={iconSrc} alt="" className={`${icoImg} object-cover block`} />
       </span>
-      <span className="leading-none truncate">{label}</span>
+      {withPrice ? (
+        <span className="flex min-w-0 flex-col items-start gap-1">
+          <span className="leading-none truncate text-[13px]">{label}</span>
+          <span className="leading-none tabular-nums text-[15px] font-extrabold">{price}</span>
+        </span>
+      ) : (
+        <span className="leading-none truncate">{label}</span>
+      )}
+      {best && withPrice ? (
+        <span className="absolute -top-2 right-2.5 rounded-full bg-emerald-300 px-2 py-[3px] text-[9px] font-extrabold uppercase tracking-[0.08em] text-black shadow-[0_4px_14px_rgba(110,231,183,0.5)]">
+          Più conveniente
+        </span>
+      ) : null}
     </a>
   );
 }
@@ -181,8 +203,13 @@ export default async function ItemPage({
   const p = parseCny(found.source_price_cny);
   const eurFromCny = p != null ? cnyToEur(p) : null;
 
-  const eur = eurFromSheet ?? eurFromCny;
-  const eurLabel = eur != null ? formatEUR(eur) : "—";
+  // Confronto prezzi: stesso prezzo in yuan, cambio diverso per ogni agent.
+  const marketRate = await getMarketCnyEur();
+  const cnyBase = p ?? (eurFromSheet != null ? eurFromSheet / marketRate : null);
+  const perAgent = cnyBase != null && cnyBase > 0 ? agentPricesEur(cnyBase, marketRate) : null;
+
+  const baseEur = eurFromSheet ?? eurFromCny;
+  const eurLabel0 = baseEur != null ? formatEUR(baseEur) : "—";
   const cnyLabel =
     p != null ? `¥ ${p.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "";
 
@@ -203,6 +230,21 @@ export default async function ItemPage({
       tone: a.tone || "",
     })),
   ];
+
+  // Agent più conveniente tra quelli con il link disponibile.
+  let bestKey: AgentKey | null = null;
+  if (perAgent) {
+    for (const a of agentTiles) {
+      if (!a.href) continue;
+      const v = perAgent[a.key as AgentKey];
+      if (v == null) continue;
+      if (bestKey == null || v < perAgent[bestKey]) bestKey = a.key as AgentKey;
+    }
+  }
+  const bestTile = bestKey ? agentTiles.find((a) => a.key === bestKey) : null;
+  const eur = perAgent && bestKey ? perAgent[bestKey] : baseEur;
+  const eurLabel = perAgent && bestKey ? formatEUR(perAgent[bestKey]) : eurLabel0;
+  const priceOf = (key: string) => (perAgent ? formatEUR(perAgent[key as AgentKey]) : undefined);
 
   const rowNumber =
     typeof found.rowNumber === "number" && Number.isFinite(found.rowNumber)
@@ -265,11 +307,13 @@ export default async function ItemPage({
             </div>
             {cnyLabel ? <div className="text-xs text-white/50 tabular-nums">{cnyLabel}</div> : null}
           </div>
-          <div className="mt-2 text-[11px] text-white/40">Prezzo articolo · spedizione esclusa</div>
+          <div className="mt-2 text-[11px] text-white/40">
+            {bestTile ? <>Miglior prezzo con <span className="text-white/70 font-semibold">{bestTile.label}</span> · spedizione esclusa</> : "Prezzo articolo · spedizione esclusa"}
+          </div>
         </div>
 
         <div className={`mt-5 mb-2 ${sectionLabel}`}>Scegli l&apos;agent</div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className={`grid grid-cols-2 ${perAgent ? "gap-x-2 gap-y-3 pt-1" : "gap-2"}`}>
           {agentTiles.map((a) => (
             <AgentBtn
               key={a.key}
@@ -278,9 +322,16 @@ export default async function ItemPage({
               iconSrc={a.icon}
               variant={a.primary ? "primary" : "secondary"}
               tone={a.tone || undefined}
+              price={priceOf(a.key)}
+              best={a.key === bestKey}
             />
           ))}
         </div>
+        {perAgent ? (
+          <div className="mt-2 px-1 text-[10.5px] leading-snug text-white/35">
+            Stima con il cambio di ogni agent, aggiornato ogni giorno. Spedizione in Cina e internazionale escluse.
+          </div>
+        ) : null}
 
         {opts.withFavorite ? (
           <div className="mt-2 grid">
